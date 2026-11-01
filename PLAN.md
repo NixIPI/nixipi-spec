@@ -16,8 +16,8 @@ stale; the books are the specifications.
        merged with the session it shares with Acta.
 4. [x] Acta drops its `toml` dependency and `acta migrate`, and its theme
        sources' notices take `&`.
-5. [ ] The first commit, holding all three books (the user).
-6. [ ] `nixipi/nixipi-spec` on GitLab; no pipeline until the NixIPI group
+5. [x] The first commit, holding all three books (the user).
+6. [x] `nixipi/nixipi-spec` on GitLab; no pipeline until the NixIPI group
        runner exists.
 7. [ ] Acta's repository, then Nihil's, drop their books and take the NixIPI
        spec as an input.
