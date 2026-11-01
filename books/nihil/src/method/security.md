@@ -8,9 +8,15 @@ Nihil is a policy enforcement point. A flaw that lets a subject reach past what
 policy declared into it is not a bug in a feature — it is the failure of the
 thing the project exists to do, and reports of one are wanted.
 
+{{#option O-4e4a6c}}
+
+{{#option O-d6341a}}
+
 This chapter specifies the process. [`SECURITY.md`](security-policy.md) is what
-a reporter actually reads, and it is the same file the repository shows at its
-root; what follows is what that file promises and why.
+a reporter actually reads. It lives beside this book in the NixIPI spec, and
+Nihil's repository carries a short `SECURITY.md` at its root that points to it
+and repeats the key's identity and fingerprints. What follows is what the policy
+promises and why.
 
 ## What counts as a vulnerability
 

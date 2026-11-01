@@ -4,10 +4,10 @@
     "kind",
     "covers"
   ],
-  "description": "Commit subjects take the form `scope[(sub[, sub]...)][, scope...][!]: imperative lowercase summary`. Every scope must appear below; CI lints against this file. Specification changes use `docs(<area>)`, where the area is one of the requirement areas — bare `docs` is the book's own machinery. The documents at the repository root carry a sub-scope of their own, so a change to the rules is never filed as a change to the book. Several sub-scopes go in one pair of parentheses, and a scope appears at most once in each form: `docs(claude, contributing)`, never `docs(claude), docs(contributing)`. CI checks the scope; what stands in parentheses after it is convention, and stays that way while the parts it would name are still being built.",
+  "description": "Commit subjects in Nihil's repository take the form `scope[(sub[, sub]...)][, scope...][!]: imperative lowercase summary`. Every scope must appear below; CI lints against this file. The book lives in the NixIPI spec, and a change to it is committed there under that repository's scopes; here, code takes the scope of the area it implements. The documents at the repository root are `docs` with a sub-scope of their own, so a change to the rules is never filed as a change to the code. Several sub-scopes go in one pair of parentheses, and a scope appears at most once in each form: `docs(agents, contributing)`, never `docs(agents), docs(contributing)`. CI checks the scope; what stands in parentheses after it is convention.",
   "entry": [
     {
-      "covers": "Specification and implementation of the core model",
+      "covers": "The core model",
       "kind": "area",
       "scope": "model"
     },
@@ -62,14 +62,14 @@
       "scope": "system"
     },
     {
-      "covers": "The book's machinery; `docs(<area>)` for specification changes",
-      "kind": "repo",
+      "covers": "The documents at the repository root; the sub-scope names which",
+      "kind": "document",
       "scope": "docs"
     },
     {
-      "covers": "`CLAUDE.md`, the rules an assistant works under here",
+      "covers": "`AGENTS.md`, the rules an agent works under here",
       "kind": "document",
-      "scope": "docs(claude)"
+      "scope": "docs(agents)"
     },
     {
       "covers": "`CONTRIBUTING.md`, the same ground for people",
@@ -77,7 +77,7 @@
       "scope": "docs(contributing)"
     },
     {
-      "covers": "`PLAN.md`, build order, milestones and what is still undecided",
+      "covers": "`PLAN.md`, build order and milestones",
       "kind": "document",
       "scope": "docs(plan)"
     },
@@ -87,9 +87,14 @@
       "scope": "docs(readme)"
     },
     {
-      "covers": "`SECURITY.md`, the reporting key and how to report. The disclosure process itself is specified in the book.",
+      "covers": "`SECURITY.md`, the reporting key and a pointer to the disclosure policy in the book",
       "kind": "document",
       "scope": "docs(security)"
+    },
+    {
+      "covers": "`CHANGELOG.md`, a pointer to the book's Changelog",
+      "kind": "document",
+      "scope": "docs(changelog)"
     },
     {
       "covers": "Repository metadata, ignore rules, attributes",
@@ -97,7 +102,7 @@
       "scope": "git"
     },
     {
-      "covers": "Nix flake, packages, devshell, checks",
+      "covers": "Nix flake, packages, devshell, checks, the NixIPI spec's pin",
       "kind": "repo",
       "scope": "flake"
     },
@@ -105,16 +110,6 @@
       "covers": "Pipeline configuration",
       "kind": "repo",
       "scope": "ci"
-    },
-    {
-      "covers": "Book styling, provenance presentation, the AI notice",
-      "kind": "repo",
-      "scope": "theme"
-    },
-    {
-      "covers": "The data-layer mdBook preprocessor",
-      "kind": "repo",
-      "scope": "preprocessor"
     },
     {
       "covers": "Lint and helper scripts",

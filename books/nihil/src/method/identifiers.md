@@ -131,7 +131,8 @@ credited before Nihil runs is credited in the advisory and nowhere else.
 The option quoted with the table opens *As above*: it extends the option offered
 before it, which set out the rule stated at the head of this section — standing
 until Nihil first runs, a replaced requirement removed rather than superseded,
-and the rule recorded here and in `CLAUDE.md`.
+and the rule recorded here and in `CLAUDE.md`, now the NixIPI spec's
+`AGENTS.md`.
 
 The list is what keeps *never reused* true once the book no longer carries an
 identifier. Allocation draws at random from the shared pool, and a hex that

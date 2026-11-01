@@ -6,6 +6,8 @@
 
 This chapter specifies how a vulnerability in Acta is reported and handled.
 
+{{#option O-4e4a6c}}
+
 [`SECURITY.md`](security-policy.md) is what a reporter reads. It lives beside
 this book in the NixIPI spec, and Acta's repository carries a short
 `SECURITY.md` at its root that points to it and repeats the key's identity and

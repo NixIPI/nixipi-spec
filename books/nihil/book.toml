@@ -12,7 +12,7 @@ src = "src"
 build-dir = "book"
 create-missing = false
 
-# Renders docs/data/*.toml wherever a chapter writes {{#data <name>}}.
+# Renders data/*.kdl wherever a chapter writes {{#data <name>}}.
 [preprocessor.acta]
 before = ["links"]
 

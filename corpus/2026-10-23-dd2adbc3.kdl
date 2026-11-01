@@ -486,6 +486,48 @@ entry "2026-11-01T20:55:06.643Z" {
     }
 }
 
+entry "2026-11-01T21:29:48.613Z" {
+    question #"Acta's book says its SECURITY.md "is the same file the repository shows at its root". With the book in the NixIPI spec, what should Acta's repository keep at its root?"#
+    chosen "Pointer + fingerprint"
+    option "Pointer + fingerprint" recommended=#true {
+        description "A short SECURITY.md linking books/acta/SECURITY.md in the NixIPI spec, with the key's identity and fingerprints, like the spec's root SECURITY.md and the age book's plan for its implementation. One full policy, nothing to drift; the security chapter's sentence is reworded to match."
+    }
+    option "Full copy, checked" {
+        description "Acta keeps the whole policy at its root (MIT notice), and Acta's flake fails if its body differs from the book's copy at the pinned spec revision."
+    }
+    selected O-4e4a6c confidence=confirmed {
+        excerpt "A short SECURITY.md linking books/acta/SECURITY.md in the NixIPI spec, with the key's identity and fingerprints, like the spec's root SECURITY.md and the age book's plan for its implementation. One full policy, nothing to drift; the security chapter's sentence is reworded to match."
+    }
+}
+
+entry "2026-11-01T22:56:25.530Z" {
+    question "Nihil's book holds the commit-scope table its CI lints against (O-83c864). It describes the repository that held the book: docs(<area>), theme, preprocessor, docs(claude). After the move, Nihil's repository has only code and root documents. What happens to the table?"
+    chosen "Rewrite it for Nihil's repo"
+    option "Rewrite it for Nihil's repo" recommended=#true {
+        description "The book keeps the table, rewritten for Nihil's repository after the move: the areas for code, docs(agents, contributing, plan, readme, security, changelog), git, flake, ci, scripts. Nihil's scope lint reads its JSON copy from the pinned spec."
+    }
+    option "Drop it from the book" {
+        description "Remove the table and retire its provenance. Nihil lists its scopes in AGENTS.md, as Acta does, with no lint."
+    }
+    selected O-c71c0d confidence=confirmed {
+        excerpt "The book keeps the table, rewritten for Nihil's repository after the move: the areas for code, docs(agents, contributing, plan, readme, security, changelog), git, flake, ci, scripts. Nihil's scope lint reads its JSON copy from the pinned spec."
+    }
+}
+
+entry "2026-11-01T22:56:25.530Z" {
+    question "Should Nihil follow Acta: a pointer SECURITY.md with the key's fingerprints, and CLAUDE.md becoming AGENTS.md?"
+    chosen "Yes, same as Acta"
+    option "Yes, same as Acta" recommended=#true {
+        description "Nihil's security chapter in the spec is reworded the same way. Nihil's AGENTS.md keeps its commit and license rules, and points to the spec's AGENTS.md for the book."
+    }
+    option "No" {
+        description "Keep a full SECURITY.md and CLAUDE.md in Nihil."
+    }
+    selected O-d6341a confidence=confirmed {
+        excerpt "Nihil's security chapter in the spec is reworded the same way. Nihil's AGENTS.md keeps its commit and license rules, and points to the spec's AGENTS.md for the book."
+    }
+}
+
 derived D-3d6b2c confidence=confirmed {
     statement #"""
         Each prerequisite is checked by one side.

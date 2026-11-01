@@ -29,6 +29,8 @@ name.
 
 ### Commit scopes
 
+{{#option O-c71c0d}}
+
 {{#data scopes}}
 
 ### Retired identifiers
