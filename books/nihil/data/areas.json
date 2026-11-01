@@ -1,0 +1,61 @@
+{
+  "columns": [
+    "area",
+    "covers"
+  ],
+  "description": "Requirement identifiers are `N-<area>-<6 hex>`. The hex is the identity: it is allocated randomly, checked for uniqueness across the whole book, and never reused. The area label is mutable and purely for recognisability — tooling matches on the hex alone, so a requirement that moves between chapters keeps its identity and may have its label corrected. This list grows as Nihil does.",
+  "entry": [
+    {
+      "area": "model",
+      "covers": "Thesis, threat model, subjects, identity, lifetimes, non-subjects"
+    },
+    {
+      "area": "config",
+      "covers": "Ownership, trust classes, front-ends, the interchange format, the compiler"
+    },
+    {
+      "area": "policy",
+      "covers": "Tiers, zero, closures, the lock file, handlers, workspace constraints"
+    },
+    {
+      "area": "isolation",
+      "covers": "Namespaces, UID mapping, seccomp, cgroups, the private home"
+    },
+    {
+      "area": "provision",
+      "covers": "Paths, system sets, devices, network, reach beyond the subject, limits"
+    },
+    {
+      "area": "session",
+      "covers": "D-Bus, portals, prompts, file delivery, PipeWire, XWayland"
+    },
+    {
+      "area": "compositor",
+      "covers": "Layout, zoom and MetaTile, focus, transfer channels, workspaces, input"
+    },
+    {
+      "area": "shell",
+      "covers": "Native components, subject widgets, placements, slots, trust chrome"
+    },
+    {
+      "area": "renderer",
+      "covers": "The presentation seam, backends, quality tiers, software rendering"
+    },
+    {
+      "area": "lifecycle",
+      "covers": "Greeter, lock, autostart, services, crash recovery, control, diagnostics"
+    },
+    {
+      "area": "system",
+      "covers": "Prerequisites, assertions, deployment"
+    }
+  ],
+  "headers": [
+    "Area",
+    "Covers"
+  ],
+  "provenance": {
+    "key": "Q-9f5298"
+  },
+  "title": "Requirement areas"
+}

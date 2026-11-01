@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+
+* text=auto eol=lf
+
+flake.lock linguist-generated=true -diff
+books/*/theme/acta.js linguist-generated=true
+books/*/theme/acta.css linguist-generated=true
+books/*/requirements.json linguist-generated=true
+books/*/data/*.json linguist-generated=true

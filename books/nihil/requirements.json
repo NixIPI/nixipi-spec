@@ -1,0 +1,497 @@
+{
+  "book": "nihil",
+  "requirements": [
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-512187",
+      "statement": "The policy compiler is a Nix flake. Modules evaluated with `lib.evalModules` carry the tier merge and every assertion, and the flake's outputs are one derivation per declared subject and the lock."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-9e878c",
+      "statement": "The NixOS module imports the compiler's modules, so policy declared on NixOS is merged and checked by the same code as policy from every other front-end."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-45fcba",
+      "statement": "The compiler compiles and validates every authority submodule — `policy`, `lock` and `greeter` — through the same modules and the same compile step. Nothing an authority submodule holds reaches Nihil unvalidated."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-b2c994",
+      "statement": "A shipped `nihil-policy` command drives the flake. It invokes Nix, renders assertion failures, and installs the lock; it decides nothing about policy."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-bf153d",
+      "statement": "A subject's derivation takes every path its policy declares as an input, and names each of them in its output."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-0c3e48",
+      "statement": "The subject artifact is built with nixpkgs' `writeText` from the nixpkgs its policy's owner sets, in the owner's flake or in an option of the owner's own; the compiler supplies none. Under `$system`, the system's nixpkgs is the one set. A policy whose owner sets no nixpkgs fails to compile."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-1d1cb9",
+      "statement": "The compile never evaluates impurely. Where the command compiles, it stages the policy source into the store as a locked flake input; with every program a locked reference and group membership declared, every input to evaluation is locked."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-system-4d58b1",
+      "statement": "A condition of the host is checked by whichever side can be certain of it. What a build can determine with absolute certainty from what the configuration declares, the build asserts, and Nihil does not check it again. Every other host condition is checked by Nihil, and the compiled output names the conditions the build left unsettled."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-system-4c7f26",
+      "statement": "No build asserts anything about the kernel. On every platform Nihil probes each kernel feature it depends on and reads the running kernel's version."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-system-986f23",
+      "statement": "Nihil's host checks run once PAM has accepted the user and never before. A failed check refuses the session with the condition named."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-125613",
+      "statement": "Where a submodule is `$system`-owned, its compile is part of the system build. Under any other owner it is an explicit step run by whoever writes it — root by hand, or a provider's apply step — on NixOS as much as off it. Nihil reads only the lock and never builds."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-183afe",
+      "statement": "The command can check a document without realising any derivation. The check evaluates the schema, the merge and every assertion, and is the compile's own evaluation stopped before the build rather than a separate validator. It does not run the closure check."
+    },
+    {
+      "chapter": "configuration/compiler.md",
+      "check": null,
+      "id": "N-config-1eda66",
+      "statement": "Nihil does not repeat a builder's checks. Everything a builder asserts about a configuration is asserted only there, and a configuration written past its builder is checked by nothing."
+    },
+    {
+      "chapter": "configuration/conflicts.md",
+      "check": null,
+      "id": "N-config-3cd82a",
+      "statement": "Where an authority submodule and a preference submodule both declare the same setting, the authority value applies."
+    },
+    {
+      "chapter": "configuration/conflicts.md",
+      "check": null,
+      "id": "N-config-63e752",
+      "statement": "A preference value that loses to an authority value is dropped, logged at startup, named by `nihilctl explain` alongside the submodule that won, and notified on startup and on reload."
+    },
+    {
+      "chapter": "configuration/front-ends.md",
+      "check": null,
+      "id": "N-config-d65fd9",
+      "statement": "A producer other than the NixOS module hands policy to the compiler as interchange: a JSON document carrying policy in its tiers, which the compiler merges. The NixOS module imports the compiler's modules directly and needs no interchange."
+    },
+    {
+      "chapter": "configuration/front-ends.md",
+      "check": null,
+      "id": "N-config-aaa246",
+      "statement": "The contract between front-ends and Nihil is a published, versioned JSON Schema for the interchange, and the compiler flake, which is the schema's only implementation. The fixtures the compiler is tested against are tests: they are not part of the contract and carry no compatibility promise."
+    },
+    {
+      "chapter": "configuration/front-ends.md",
+      "check": null,
+      "id": "N-config-c1612a",
+      "statement": "The interchange names every program by a locked flake reference. A reference that is not locked is refused."
+    },
+    {
+      "chapter": "configuration/front-ends.md",
+      "check": null,
+      "id": "N-config-3d29e0",
+      "statement": "Group membership is part of the interchange. The NixOS module fills it from `config.users.users`; every other front-end states it. Neither Nihil nor its compiler resolves a group on any platform."
+    },
+    {
+      "chapter": "configuration/missing-config.md",
+      "check": null,
+      "id": "N-config-040e06",
+      "statement": "A missing or malformed authority configuration refuses the session and reports the error."
+    },
+    {
+      "chapter": "configuration/missing-config.md",
+      "check": null,
+      "id": "N-config-f61976",
+      "statement": "A missing or malformed preference configuration falls back to the shipped baseline and logs."
+    },
+    {
+      "chapter": "configuration/ownership-map.md",
+      "check": null,
+      "id": "N-config-98afea",
+      "statement": "The ownership map is `/etc/nihil/ownership.conf`. It is root-owned, and it lists each submodule's owner and nothing else."
+    },
+    {
+      "chapter": "configuration/ownership-map.md",
+      "check": null,
+      "id": "N-config-0b9eea",
+      "statement": "The NixOS module generates the map. On other platforms it is written by hand, and Nihil requires nothing else in order to know where to read each submodule from."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-aeec0d",
+      "statement": "Every configuration submodule carries exactly one `configuredBy` value, and the value names the author of that submodule's configuration. Where the artifact lands is decided by the submodule's trust class, not by its owner."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-1b1d96",
+      "statement": "Options under a submodule are settable in the NixOS module only where that submodule's `configuredBy` is `$system`. Setting them under any other owner is a build error."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-ac3909",
+      "statement": "`configuredBy` decides who asserts a submodule as well as who writes it. Under `$system` the NixOS module provides the submodule's options, applies its assertions and compiles it in the system build. Under any other owner, on NixOS as much as off it, the module does none of that, and the owner's own compile step asserts and compiles it."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-09bc86",
+      "statement": "On NixOS, every submodule's `configuredBy` defaults to `$system`."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-0e4bb4",
+      "statement": "The NixOS module is `services.desktopManager.nihil`. It holds the ownership map and every `$system`-owned submodule. The home-manager module is `wayland.windowManager.nihil` and holds the preference submodules it owns."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-db8632",
+      "statement": "`configuredBy` is an open producer set. `$system`, `$user`, `root`, a username and any `$<provider>` are legal values, and Nihil does not validate the producer name: it reads from the path the trust class dictates, whichever producer wrote the file there."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-f0c7d0",
+      "statement": "A reserved provider is a legal `configuredBy` value that produces a build error stating that the provider is not available in this version. NixIPI, Terraform and system-manager are reserved."
+    },
+    {
+      "chapter": "configuration/ownership.md",
+      "check": null,
+      "id": "N-config-f6fee6",
+      "statement": "`$terraform`, `$opentofu`, `$tofu` and `$tf` name one provider. An owner declared under any of them is the same owner, and each is reserved as the others are."
+    },
+    {
+      "chapter": "configuration/trust-classes.md",
+      "check": null,
+      "id": "N-config-7d3d37",
+      "statement": "There are eight configuration submodules: `policy`, `lock`, `greeter`, `keybinds`, `bar`, `layout`, `theme` and `monitors`. Subject declarations and the grants attached to them are one submodule, not two."
+    },
+    {
+      "chapter": "configuration/trust-classes.md",
+      "check": null,
+      "id": "N-config-c6e4f7",
+      "statement": "Every submodule belongs to exactly one trust class. Authority submodules — `policy`, `lock` and `greeter` — accept only `$system`, `root` or a `$<provider>` as owner, never a user, and their artifact always lands at a root-owned path. Preference submodules accept any owner, and their artifact lands in that owner's configuration directory."
+    },
+    {
+      "chapter": "configuration/trust-classes.md",
+      "check": null,
+      "id": "N-config-b80bf6",
+      "statement": "An illegal owner on an authority submodule is a build error naming the class."
+    },
+    {
+      "chapter": "configuration/trust-classes.md",
+      "check": null,
+      "id": "N-config-39c78b",
+      "statement": "`lock` and `greeter` each carry their own appearance as part of their own authority-class submodule, and portal prompts and trust indicators are styled from `lock`'s values. `theme` covers session chrome only and is preference class."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-a28d40",
+      "statement": "A subject's identity is a store path of its own. The policy compiler builds one derivation per declared subject, so two subjects declaring the same program are two different paths."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-f26149",
+      "statement": "A subject's derivation is its compiled policy, and the namespace is built from the closure of that path. The derivation takes every path its policy declares as an input and names each of them in its output, so the closure of a subject's identity is exactly the set of paths its policy declared."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-9e3769",
+      "statement": "Two declared subjects that resolve to one subject store path are a build error naming both, and the resolution is to give one of them a distinct name."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-e39c2d",
+      "statement": "Nihil requires a Nix store on every platform it runs on. It does not require NixOS: who writes the configuration varies by platform, as Ownership describes, but what Nihil reads does not."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-7dc43d",
+      "statement": "The private home is a declarable option under `policy.<subject>`, keyed on the subject's declared name by default. Two subjects of one program do not share a home unless they were declared to."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-14f717",
+      "statement": "A rebuild repoints a subject's declaration at a new store path. The old keeper keeps serving the processes launched from the old path, a new launch creates a keeper for the new one, and the old subject is cleaned up when its last process exits or when it is killed explicitly."
+    },
+    {
+      "chapter": "foundations/identity.md",
+      "check": null,
+      "id": "N-model-08e77c",
+      "statement": "A subject with more than one live generation is addressed as `<name>@<short-hash>`, where the hash is the prefix of its subject store path. A bare name resolves to the newest generation."
+    },
+    {
+      "chapter": "foundations/keeper.md",
+      "check": null,
+      "id": "N-isolation-b8c9a4",
+      "statement": "Every namespace operation happens in the keeper. Nihil forks and execs a helper that creates the subject's namespaces and then remains as its keeper, single-threaded, holding `CAP_SYS_ADMIN` in its own user namespace. Nihil never calls `setns`."
+    },
+    {
+      "chapter": "foundations/keeper.md",
+      "check": null,
+      "id": "N-isolation-ee53f1",
+      "statement": "Later mutations of a subject's namespaces — a portal-granted file, a hotplugged device — are requests sent to that subject's keeper over a control pipe, with the file descriptor attached."
+    },
+    {
+      "chapter": "foundations/keeper.md",
+      "check": null,
+      "id": "N-isolation-55c677",
+      "statement": "The keeper is PID 1 in its subject's PID namespace and implements init semantics: it reaps orphaned children, forwards signals to the processes it started, and handles `SIGTERM` explicitly."
+    },
+    {
+      "chapter": "foundations/keeper.md",
+      "check": null,
+      "id": "N-isolation-e513cc",
+      "statement": "The keeper sets `PR_SET_PDEATHSIG` on itself after exec. Nihil does not set it on the keeper's behalf."
+    },
+    {
+      "chapter": "foundations/lifetimes.md",
+      "check": null,
+      "id": "N-model-5312ab",
+      "statement": "A subject's keeper, namespaces, cgroup and runtime directory are created on first launch and live until the session ends."
+    },
+    {
+      "chapter": "foundations/lifetimes.md",
+      "check": null,
+      "id": "N-model-e7d832",
+      "statement": "A subject's XWayland and its `dbus-daemon` start on first need and are torn down when their last consumer closes, without disturbing the subject's namespaces or its runtime directory."
+    },
+    {
+      "chapter": "foundations/lifetimes.md",
+      "check": null,
+      "id": "N-model-247159",
+      "statement": "A subject's lifetime is inspectable and terminable from the control socket. Listing subjects and tearing one down are available without ending the session."
+    },
+    {
+      "chapter": "foundations/mechanism-and-provision.md",
+      "check": null,
+      "id": "N-model-8d33df",
+      "statement": "Mechanism is what Nihil constructs so that a subject can exist at all: its keeper, its namespaces and its cgroup. Mechanism is not declarable, and policy cannot remove it."
+    },
+    {
+      "chapter": "foundations/mechanism-and-provision.md",
+      "check": null,
+      "id": "N-model-fff9ed",
+      "statement": "Provision is everything mounted, connected or exposed into a subject. Provision is entirely declarable, down to and including the runtime closure."
+    },
+    {
+      "chapter": "foundations/non-subjects.md",
+      "check": null,
+      "id": "N-model-725d9e",
+      "statement": "Nihil's own surfaces — the lock screen, the greeter, the launcher and the bar — are not subjects. They hold no namespace and no Wayland connection, and run as code inside Nihil's process. Policy does not grant to them."
+    },
+    {
+      "chapter": "foundations/non-subjects.md",
+      "check": null,
+      "id": "N-model-0abe32",
+      "statement": "Processes running as the session user outside any subject — systemd `--user` units, SSH sessions, system services — are not subjects and receive nothing from policy."
+    },
+    {
+      "chapter": "foundations/non-subjects.md",
+      "check": null,
+      "id": "N-model-c8c697",
+      "statement": "A subject's runtime directory and Wayland listener live in its pinned mount namespace and are not reachable from the host namespace. A session-external process can neither enumerate subjects nor connect to one's listener."
+    },
+    {
+      "chapter": "foundations/non-subjects.md",
+      "check": null,
+      "id": "N-model-892f6d",
+      "statement": "Nihil is not a service manager. A service supervisor outside Nihil starts a subject and waits on it through the control socket, and nothing in that path is specific to systemd."
+    },
+    {
+      "chapter": "foundations/subjects.md",
+      "check": null,
+      "id": "N-model-aed723",
+      "statement": "A store path is the identity of a program. It is not the identity of a subject: a subject holds many programs, and several subjects may declare the same program."
+    },
+    {
+      "chapter": "foundations/subjects.md",
+      "check": null,
+      "id": "N-model-94d6ac",
+      "statement": "A subject is a keeper process holding a set of namespaces, together with the policy record those namespaces were built from."
+    },
+    {
+      "chapter": "foundations/subjects.md",
+      "check": null,
+      "id": "N-model-717c0e",
+      "statement": "The namespace set is a singleton per subject per session. A second launch of a subject enters the existing namespaces rather than building new ones, so two windows of one program are two processes in one namespace."
+    },
+    {
+      "chapter": "foundations/subjects.md",
+      "check": null,
+      "id": "N-model-686143",
+      "statement": "A subject gets one namespace set, and every `fork` and `exec` below it lives there. Nihil provides no mechanism for a subject to place a child in a different namespace."
+    },
+    {
+      "chapter": "foundations/subjects.md",
+      "check": null,
+      "id": "N-model-562e5e",
+      "statement": "There is no undeclared subject. Every subject comes from policy, and a control-socket request to spawn a store path with no policy record is refused."
+    },
+    {
+      "chapter": "foundations/thesis.md",
+      "check": null,
+      "id": "N-model-03d3c0",
+      "statement": "Where policy has not declared something into a subject, the subject meets absence rather than refusal. The kernel returns `ENOENT` rather than `EACCES`, and the same semantic holds at the protocol layer: a Wayland global a subject may not bind is not in its registry at all."
+    },
+    {
+      "chapter": "foundations/thesis.md",
+      "check": null,
+      "id": "N-model-d48be3",
+      "statement": "Policy is enforced by the compositor itself. Nihil does not delegate enforcement to a sandbox engine, a supervisor or a broker running beside it, and there is no component a subject can reach that is able to grant what Nihil did not."
+    },
+    {
+      "chapter": "foundations/thesis.md",
+      "check": null,
+      "id": "N-model-924500",
+      "statement": "A subject's policy record is the single source every enforcement point reads: the mount namespace it is built from, the Wayland globals it may bind, the portals it may call, the devices bound into it and the control verbs it may use. No component of Nihil can grant what the record does not."
+    },
+    {
+      "chapter": "foundations/thesis.md",
+      "check": null,
+      "id": "N-model-d99240",
+      "statement": "Nihil creates each subject's Wayland listening socket and knows which subject it belongs to, so identity is assigned at spawn rather than inferred at connect. Nihil does not use `SO_PEERCRED`, `/proc` attestation or PID lookup to decide who a client is."
+    },
+    {
+      "chapter": "foundations/thesis.md",
+      "check": null,
+      "id": "N-model-7dbb9d",
+      "statement": "No configuration Nihil reads may widen a subject's isolation. The interface is configurable and scriptable; the boundary is not reachable from anything that configures it, so a mistake in a shell, a widget or a keybind table cannot produce a grant."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "N-model-9a3536",
+      "statement": "Nihil's threat model covers a program the user chose to run reaching beyond what policy declared into it: reading files outside its scope, enumerating what else the user runs, watching another program's surfaces or input, reaching network or devices it has no business touching, or persisting access it was never granted."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "N-model-b904de",
+      "statement": "Code already executing as the session user, outside any subject, is out of scope. Nihil isolates subjects from one another and from what policy did not grant them; it does not defend against something that is already you."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "N-model-5cce90",
+      "statement": "The isolation boundary is the shared kernel rather than a hypervisor. Nihil is a trust-scoping mechanism, not a hostile-code sandbox. Genuinely hostile code belongs under a virtual machine."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "N-model-d7ae1e",
+      "statement": "A compromise of the compositor is a compromise of every subject. Third-party code — PAM modules, namespace construction — runs outside the process holding the framebuffer, the input stream and every subject's socket."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "N-model-2d7c78",
+      "statement": "Subjects may create nested user namespaces by default, and policy may deny it per subject. The widening of kernel attack surface this causes is accepted rather than mitigated."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "N-model-ceeb5b",
+      "statement": "Physical access while the session is locked is in scope, including a subject attempting to drive the lock through injected input. Local code execution as the session user is not in scope, before or after the lock."
+    },
+    {
+      "chapter": "foundations/uid-mapping.md",
+      "check": null,
+      "id": "N-isolation-61175c",
+      "statement": "A subject's user namespace maps the session user's UID to itself and maps nothing else."
+    },
+    {
+      "chapter": "foundations/uid-mapping.md",
+      "check": null,
+      "id": "N-isolation-a2c64c",
+      "statement": "A delegated range is available where a subject declares `subuidRange`, asserted at build time against `/etc/subuid` and the presence of `newuidmap`."
+    },
+    {
+      "chapter": "foundations/uid-mapping.md",
+      "check": null,
+      "id": "N-isolation-37621d",
+      "statement": "Access control uses kernel UIDs, so group-based access is unaffected by the mapping. What the mapping changes is what `stat()` reports and what `setuid`, `setgid` and `chown` may target."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-211298",
+      "statement": "Isolation is escaped one axis at a time. Nihil defines no single option that opts a subject out of isolation as a whole, and no axis implies another."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-4b714a",
+      "statement": "The axes are `unconfined.filesystem`, `unconfined.processTable` and `unconfined.network`. Each is declared per subject and defaults to absent."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-414292",
+      "statement": "An unconfined axis waives kernel isolation only. It grants no Wayland capability: screen capture, clipboard reading, foreign-toplevel listing and input injection remain separately declared capabilities."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-e5ab85",
+      "statement": "`unconfined.processTable` transitively grants read access to every other subject's files, through `/proc/<pid>/root`. Every surface that names the axis states this."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-29870a",
+      "statement": "Nihil ships no setuid helper and no privileged daemon. Where a boundary cannot be closed without one, the boundary is documented rather than closed."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-35aa50",
+      "statement": "A subject holding any unconfined axis carries a marker on its window and on its bar icon. The bar shows an icon for every running subject regardless of whether it has a window, so a headless unconfined subject is visible too."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-1623b7",
+      "statement": "`nihilctl explain` and the session log name every unconfined axis a subject holds."
+    },
+    {
+      "chapter": "foundations/unconfined.md",
+      "check": null,
+      "id": "N-model-b0f6fa",
+      "statement": "No build warning and no session notification is emitted for an unconfined axis. The declaration in the configuration is the developer-facing signal, and the marker is the user-facing one."
+    }
+  ]
+}

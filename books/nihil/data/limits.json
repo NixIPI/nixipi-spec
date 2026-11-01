@@ -1,0 +1,57 @@
+{
+  "columns": [
+    "limit",
+    "bounds"
+  ],
+  "description": "Compositor-side accounting is mandatory rather than defensive. A client's surfaces consume *Nihil's* memory — texture uploads, buffer imports, damage state, mapped `wl_shm` pools — and the subject's cgroup cannot see allocations the compositor makes on its behalf. A boundary that can be exhausted by what it contains is not a boundary, so this is an isolation concern rather than an availability one. Each limit carries a declared response; `terminate` is for things you do not trust, because a limit set too tight is itself a denial of service.",
+  "entry": [
+    {
+      "bounds": "Windows a subject may map",
+      "limit": "toplevels"
+    },
+    {
+      "bounds": "Floating windows, so a misbehaving subject cannot spam dialogs",
+      "limit": "floating.count"
+    },
+    {
+      "bounds": "Largest floating window",
+      "limit": "floating.size"
+    },
+    {
+      "bounds": "Largest surface dimensions",
+      "limit": "surfaceSize"
+    },
+    {
+      "bounds": "Total mapped `wl_shm` pool bytes",
+      "limit": "shmBytes"
+    },
+    {
+      "bounds": "Subsurface nesting depth",
+      "limit": "subsurfaceDepth"
+    },
+    {
+      "bounds": "Protocol requests per second",
+      "limit": "requestRate"
+    },
+    {
+      "bounds": "The private home plus every `rw`-granted path, measured on a slow tick. Detection rather than prevention: no filesystem-independent capacity cap exists short of a loop image.",
+      "limit": "storageBytes"
+    },
+    {
+      "bounds": "Outstanding permission prompts",
+      "limit": "prompts"
+    },
+    {
+      "bounds": "Live portal file mounts. Further grants are refused rather than an in-use mount being removed.",
+      "limit": "fileGrants"
+    }
+  ],
+  "headers": [
+    "Limit",
+    "Bounds"
+  ],
+  "provenance": {
+    "key": "O-0dd101"
+  },
+  "title": "Per-subject limits"
+}

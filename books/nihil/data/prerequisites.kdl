@@ -1,0 +1,76 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "System prerequisites and assertions"
+description "A condition is checked by whichever side can be certain of it. Conditions on policy are asserted by the compiler on every platform. A condition of the host is asserted by the build where the configuration declares it outright, so the build is certain, and is otherwise checked by Nihil once the user has authenticated; off NixOS the compile sees nothing of the host, so all of them are Nihil's. Nothing about the kernel is asserted by any build: Nihil probes it after every login. An assertion refuses — the build, or the session. A warning names a condition of the host that Nihil cannot enforce and did not choose — never a line of policy somebody wrote deliberately, because a declaration is its own signal and a warning that fires on the ordinary case is a warning nobody reads."
+provenance D-e5b9cc
+columns condition kind checked why
+headers "Condition" "Kind" "Checked by" "Why"
+entry checked="Nihil, after login" condition="Unprivileged user namespaces available" kind="assertion" why="The entire design requires them"
+entry condition="cgroup v2 delegated to the user session" kind="assertion" {
+    checked "The build where certain; otherwise Nihil, after login"
+    why "An unprivileged Nihil can only create cgroups inside its delegated subtree, so `nihil.slice` lives under `user@<uid>.service`"
+}
+entry checked="Nihil, after login" condition="Kernel supports `cgroup.kill` (5.14+)" kind="assertion" {
+    why "Subject teardown and compositor-exit cleanup depend on it"
+}
+entry checked="Nihil, after login" kind="assertion" {
+    condition "Landlock ABI sufficient for the declared `net` and `ipc` values"
+    why "A configuration the kernel cannot enforce must not deploy. `ipc.signals` needs ABI 6, `net.ports` ABI 4, `ipc.unixSockets` ABI 9."
+}
+entry condition="Host `/proc` not mounted `hidepid>=1`" kind="assertion" {
+    checked "The build where certain; otherwise Nihil, after login"
+    why "Blocks user namespace creation entirely — once procfs is not fully visible the kernel refuses to create a fresh one"
+}
+entry condition="`kernel.yama.ptrace_scope >= 1`" kind="warning" {
+    checked "The build where certain; otherwise Nihil, after login"
+    why "Below 1 any same-UID process can ptrace the compositor. Note this does not protect subjects from same-UID host processes, which hold capabilities in every userns the session user owns."
+}
+entry condition="Session user not in the `input` group" kind="warning" {
+    checked "The build where certain; otherwise Nihil, after login"
+    why "Makes every host process a potential keylogger, lock screen included"
+}
+entry kind="assertion" why="The grant is inert without system-level access" {
+    checked "The build where certain; otherwise Nihil, after login"
+    condition "`hardware.uinput.enable` set when `input-inject` is granted"
+}
+entry kind="assertion" why="The range grant is inert without them" {
+    checked "The build where certain; otherwise Nihil, after login"
+    condition "`/etc/subuid` delegation and `newuidmap` present when `subuidRange` is granted"
+}
+entry condition="PipeWire present" kind="assertion" why="Audio, camera and screencast grants depend on it" {
+    checked "The build where certain; otherwise Nihil, after login"
+}
+entry condition="setuid `unix_chkpwd` present" kind="assertion" why="The PAM helper verifies passwords unprivileged" {
+    checked "The build where certain; otherwise Nihil, after login"
+}
+entry condition="greetd present" kind="assertion" {
+    checked "The build where certain; otherwise Nihil, after login"
+    why "Nihil runs as a greetd greeter; greetd holds PAM in its privileged daemon"
+}
+entry condition="pasta present" kind="assertion" {
+    checked "The build where certain; otherwise Nihil, after login"
+    why "nihilnet gives each network-granted subject its own netns with real connectivity"
+}
+entry checked="Nihil, after login" condition="seccomp available" kind="assertion" {
+    why "Denying nested user namespaces and the default filter both depend on it"
+}
+entry checked="The compiler" kind="assertion" {
+    condition "Two declared subjects resolving to one subject store path"
+    why "Identity is a subject's own store path, so two declarations that are one path are one subject — the build stops rather than silently serving one where two were written"
+}
+entry checked="The compiler" condition="`zero = true` with any option unset" kind="assertion" {
+    why "Null-as-required: the build fails listing everything missing"
+}
+entry condition="Illegal owner for a submodule's trust class" kind="assertion" {
+    checked "The NixOS module; a hand-written map is not checked"
+    why "Authority submodules accept only `$system`, `root` or a provider — a subject that could rewrite policy could rewrite what constrains it"
+}
+entry checked="The compiler" condition="`portals` declared without `dbus.enable`" kind="assertion" why="Portals ride the subject's own bus"
+entry checked="The compiler" condition="Prompt-mode portal on a headless subject" kind="assertion" {
+    why "A subject with no display cannot be prompted, so the configuration is wrong rather than the runtime"
+}
+entry checked="The compiler" condition="Forbidden path granted" kind="assertion" {
+    why "`~/.local/share/nihil`, `~/.config/nihil`, `/etc/nihil`, `/run/nihil`, `/nix/var/nix`, `/etc/shadow` and the control directory"
+}

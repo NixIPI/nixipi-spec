@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "Portals"
+description "Nihil connects to each subject's own bus and owns `org.freedesktop.portal.Desktop` there. The frontend/backend split collapses: Nihil is the compositor, holds the UI context, and knows the caller's identity from the bus itself rather than from `/proc/<pid>/root/.flatpak-info`. Declaring portals requires `dbus.enable`. Portals not declared for a subject are absent from the interface rather than refused. Headless subjects default every portal to `deny`, since they cannot be prompted."
+provenance O-4803b9
+columns portal default notes
+headers "Portal" "Default" "Notes"
+entry default="allow" portal="Settings" {
+    notes "Appearance and colour scheme, which Nihil already knows"
+}
+entry default="allow" notes="Grants nothing" portal="ProxyResolver"
+entry default="allow" notes="Grants nothing" portal="MemoryMonitor"
+entry default="allow" notes="Grants nothing" portal="PowerProfileMonitor"
+entry default="allow" portal="Trash" {
+    notes "Trashes within the subject's own private home. The native picker provides the unified view across subjects."
+}
+entry default="prompt" portal="Notification" {
+    notes "Nihil renders it. Full action lifecycle, with `ActionInvoked` emitted back on the originating subject's bus."
+}
+entry default="prompt" notes="Reports reachability" portal="NetworkMonitor"
+entry default="prompt" portal="OpenURI" {
+    notes "A spawn primitive: a `file://` URI pushes a file into a handler subject with broader grants. Handlers are declared in policy."
+}
+entry default="prompt" notes="A spawn primitive, as `OpenURI`" portal="Email"
+entry default="prompt" portal="Account" {
+    notes "Its entire purpose is revealing the identity the synthesised `passwd` was hiding"
+}
+entry default="prompt" portal="FileChooser" {
+    notes "Delivers by live bind mount at the file's true path. Save mode creates the target and binds that one file."
+}
+entry default="prompt" portal="Screenshot" {
+    notes "Includes `PickColor`, which reads a pixel from anywhere on screen"
+}
+entry default="prompt" portal="ScreenCast" {
+    notes "Delivered as a restricted PipeWire fd scoped to the chosen nodes"
+}
+entry default="prompt" portal="Camera" {
+    notes "Delivered as a restricted PipeWire fd. No device grant needed."
+}
+entry default="refused" notes="Input injection. Refused by architecture." portal="RemoteDesktop"
+entry default="refused" notes="Pierces focus. Refused by architecture." portal="GlobalShortcuts"
+entry default="refused" notes="Pierces focus. Refused by architecture." portal="InputCapture"
+entry default="refused" portal="Background" {
+    notes "Client-driven autostart. Spawning is Nihil's alone."
+}
+entry default="refused" portal="DynamicLauncher" {
+    notes "Application-installed launchers contradict static policy"
+}
+entry default="refused" portal="Wallpaper" {
+    notes "Wallpaper is shell configuration, not something a subject sets"
+}
+entry default="not viable" portal="Realtime" {
+    notes "Passes a PID to rtkit, resolved in the host namespace. Replaced by `realtime`, which has the keeper set `RLIMIT_RTPRIO`."
+}
+entry default="not viable" notes="No print stack" portal="Print"
+entry default="not viable" notes="No location stack" portal="Location"
+entry default="not viable" notes="Already broken by the PID namespace" portal="GameMode"
+entry default="not viable" notes="Device access is declared through device classes" portal="Usb"

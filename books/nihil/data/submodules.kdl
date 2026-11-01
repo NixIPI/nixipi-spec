@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "Configuration submodules"
+description "Eight units, each with exactly one owner and exactly one trust class. Subject declarations and the grants attached to them are one submodule rather than two, because a grant is not meaningful without the subject it is written about. The class decides which owners are legal and where the artifact lands; the owner decides who writes it. Reserved providers are unimplemented in v1; any other provider name is accepted."
+provenance O-eff8b0
+columns submodule class owners artifact
+headers "Submodule" "Trust class" "Legal owners" "Artifact location"
+entry artifact="Root-owned path" class="Authority" owners="`$system`, `root`, any `$<provider>`" submodule="`policy`"
+entry artifact="Root-owned path" class="Authority" owners="`$system`, `root`, any `$<provider>`" submodule="`lock`"
+entry artifact="Root-owned path" class="Authority" owners="`$system`, `root`, any `$<provider>`" submodule="`greeter`"
+entry artifact="The owner's configuration directory" class="Preference" owners="Any" submodule="`keybinds`"
+entry artifact="The owner's configuration directory" class="Preference" owners="Any" submodule="`bar`"
+entry artifact="The owner's configuration directory" class="Preference" owners="Any" submodule="`layout`"
+entry artifact="The owner's configuration directory" class="Preference" owners="Any" submodule="`theme`"
+entry artifact="The owner's configuration directory" class="Preference" owners="Any" submodule="`monitors`"

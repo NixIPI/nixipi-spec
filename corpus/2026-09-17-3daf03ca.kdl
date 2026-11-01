@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+ */
+
+// Decisions the books quote from one conversation: Nihil's handoff.
+// Written by `acta`; every entry is reproduced from its archive.
+
+entry "2026-09-17T01:28:07.802Z" {
+    text "The corpus file should contain every single piece of information from the root conversation that is to be directly referenced by the mdBook."
+    quote Q-532efb confidence=confirmed {
+        excerpt "The corpus file should contain every single piece of information from the root conversation that is to be directly referenced by the mdBook."
+    }
+}
+
+entry "2026-09-17T01:31:59.988Z" {
+    question "Can the corpus hold assistant prose when the book rests on it?"
+    chosen "Your words, questions and options only"
+    text "#1 because prose is prose. When you write a segment of prose in a section of the mdBook, you're just restating your own self from the root file, which doesn't need quotation because you're the AI."
+    option "Your words, questions and options only" recommended=#true {
+        description "Entries hold what you wrote, plus the questions and options you answered. The corpus stays a record of your decisions, and a Derived requirement still quotes nothing, as the provenance classes already state."
+    }
+    option "Also proposals behind Derived items" {
+        description "A Derived requirement may cite the assistant message that proposed what you accepted, and that message goes in the corpus. Derived provenance becomes checkable too. It changes the provenance classes, which say a Derived requirement quotes nothing, and puts AI prose in the corpus."
+    }
+    quote Q-1c4980 confidence=confirmed {
+        excerpt "[...] prose is prose. When you write a segment of prose in a section of the mdBook, you're just restating your own self from the root file, which doesn't need quotation because you're the AI."
+    }
+}

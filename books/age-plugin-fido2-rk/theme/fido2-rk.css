@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & age-plugin-fido2-rk contributors
+ */
+
+.content .rk-pending {
+    border-inline-start: 3px dashed var(--sidebar-active, #e6b450);
+    padding-inline-start: 0.75rem;
+}

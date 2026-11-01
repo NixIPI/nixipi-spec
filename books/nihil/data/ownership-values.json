@@ -1,0 +1,44 @@
+{
+  "columns": [
+    "value",
+    "author",
+    "artifact"
+  ],
+  "description": "Every configuration submodule has exactly one owner. `configuredBy` names the **author**; the submodule's trust class determines where the artifact lands. The set is open: any provider name is valid, because Nihil reads from the path the trust class dictates and does not care which producer wrote it. The name exists so producers know who owns what.",
+  "entry": [
+    {
+      "artifact": "Store path. Build-time validated.",
+      "author": "The NixOS module; `<sub>.*` is settable",
+      "value": "`$system`"
+    },
+    {
+      "artifact": "That user's configuration directory",
+      "author": "Whichever user runs the session, resolved per session",
+      "value": "`$user`"
+    },
+    {
+      "artifact": "Root-owned path. An authority submodule is validated when it is compiled.",
+      "author": "Root, by hand or by any tool",
+      "value": "`root`"
+    },
+    {
+      "artifact": "That user's configuration directory",
+      "author": "That specific user, for every session on the machine",
+      "value": "`<username>`"
+    },
+    {
+      "artifact": "Per trust class. `$nixipi` and `$terraform`, under any of its names, are reserved and unimplemented in v1.",
+      "author": "An external provider such as `$nixipi` or `$terraform`",
+      "value": "`$<provider>`"
+    }
+  ],
+  "headers": [
+    "Value",
+    "Authored by",
+    "Artifact location"
+  ],
+  "provenance": {
+    "key": "Q-2c4801"
+  },
+  "title": "Configuration ownership values"
+}

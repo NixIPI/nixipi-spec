@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "Path grant modes"
+description "Execute permission is part of the mode rather than a separate flag. Mount flags set from a non-initial user namespace are locked by the kernel, so `noexec` survives into any sandbox a subject builds inside itself — Chromium's renderer and Steam's game containers included."
+provenance O-db1bb2
+columns mode meaning
+headers "Mode" "Meaning"
+entry meaning="Read only, not executable" mode="ro"
+entry mode="rx" {
+    meaning "Read and execute. The runtime closure is bound `rx`."
+}
+entry mode="rw" {
+    meaning "Read and write, not executable. The private home, `/tmp` and `/dev/shm` default here."
+}
+entry mode="rwx" {
+    meaning "Read, write and execute. Required by subjects that compile and run their output."
+}
+entry mode="none" {
+    meaning "Removes a grant made by a broader tier. The subtraction value the tier merge requires."
+}

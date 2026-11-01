@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+
+# Jobs are for the NixIPI group runner (shell executor, tag nix). Until it
+# exists, GitLab runs no pipeline. Every check is a flake-pinned command, so
+# ./ci.sh runs the same jobs locally.
+
+stages:
+  - lint
+  - build
+
+default:
+  tags: [nix]
+  retry:
+    max: 2
+    when: [runner_system_failure]
+
+workflow:
+  rules:
+    - when: never
+
+lint:spdx:
+  stage: lint
+  script:
+    - nix develop --command bash scripts/lint-spdx.sh
+
+lint:shell:
+  stage: lint
+  script:
+    - nix develop --command shellcheck ci.sh scripts/lint-spdx.sh
+
+lint:acta:
+  stage: lint
+  script:
+    - nix develop --command acta check
+
+lint:flake:
+  stage: lint
+  script:
+    - nix flake check
+
+build:site:
+  stage: build
+  script:
+    - nix build .#site
+    - cp -rL result public
+    - chmod -R u+w public
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week

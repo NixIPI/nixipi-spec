@@ -1,0 +1,89 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+ */
+
+corpus {
+    dir "corpus"
+    header #"""
+        /* SPDX-License-Identifier: CC0-1.0
+         * SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+         */
+
+        // Decisions the books quote from one conversation.
+        // Written by `acta`; every entry is reproduced from its archive.
+        """#
+    rename "C4" "Acta"
+    rename "C⁴" "Acta"
+    rename "c4" "acta"
+}
+
+quotes {
+    tight-em-dash #true
+}
+
+data {
+    json #true
+}
+
+book acta {
+    src "books/acta/src"
+    data "books/acta/data"
+    ids {
+        requirement A
+        areas corpus archive excerpt ids render data theme cli config nix project
+        commitment CM
+        retired "books/acta/data/retired.kdl"
+        require-provenance #true
+    }
+    theme {
+        dir "books/acta/theme"
+        header #"""
+            /* SPDX-License-Identifier: CC0-1.0
+             * SPDX-FileContributor: Jaxxen & Acta contributors
+             */
+            """#
+        footer "Quotes authored by Jaxxen & Acta's contributors · Prose written by AI · CC0 1.0"
+    }
+}
+
+book nihil {
+    src "books/nihil/src"
+    data "books/nihil/data"
+    ids {
+        requirement N
+        areas model config policy isolation provision session compositor shell renderer lifecycle system
+        commitment C
+        retired "books/nihil/data/retired.kdl"
+        require-provenance #true
+    }
+    theme {
+        dir "books/nihil/theme"
+        header #"""
+            /* SPDX-License-Identifier: CC0-1.0
+             * SPDX-FileContributor: Jaxxen & Acta contributors
+             */
+            """#
+        footer "Quotes authored by Jaxxen & Nihil's contributors · Prose written by AI · CC0 1.0"
+    }
+}
+
+book age-plugin-fido2-rk {
+    src "books/age-plugin-fido2-rk/src"
+    data "books/age-plugin-fido2-rk/data"
+    ids {
+        requirement RK
+        areas model format ctap attest host platform cli integ eng
+        commitment C
+        retired "books/age-plugin-fido2-rk/data/retired.kdl"
+        require-provenance #true
+    }
+    theme {
+        dir "books/age-plugin-fido2-rk/theme"
+        header #"""
+            /* SPDX-License-Identifier: CC0-1.0
+             * SPDX-FileContributor: Jaxxen & Acta contributors
+             */
+            """#
+        footer "Quotes authored by Jaxxen & age-plugin-fido2-rk's contributors · Prose written by AI · CC0 1.0"
+    }
+}

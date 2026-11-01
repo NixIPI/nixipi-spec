@@ -1,0 +1,33 @@
+{
+  "columns": [
+    "response",
+    "effect"
+  ],
+  "description": "Declared per limit. Detection is the sensible default posture.",
+  "entry": [
+    {
+      "effect": "Log and surface the breach; take no action",
+      "response": "report"
+    },
+    {
+      "effect": "Reject the request that would exceed the limit",
+      "response": "refuse"
+    },
+    {
+      "effect": "Destroy the offending surface, leaving the subject running",
+      "response": "kill-surface"
+    },
+    {
+      "effect": "Tear down the subject. For things you do not trust.",
+      "response": "terminate"
+    }
+  ],
+  "headers": [
+    "Response",
+    "Effect"
+  ],
+  "provenance": {
+    "key": "O-0fa21e"
+  },
+  "title": "Limit breach responses"
+}

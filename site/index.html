@@ -1,0 +1,232 @@
+<!-- SPDX-License-Identifier: CC0-1.0
+  -- SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+  -->
+
+<!doctype html>
+<html lang="en" class="ayu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NixIPI Spec</title>
+<meta name="description" content="The specifications NixIPI's programs are built from">
+<link rel="stylesheet" href="@fonts@">
+<script>
+try {
+    var theme = (localStorage.getItem("mdbook-theme") || "").replace(/^"|"$/g, "");
+    if (["light", "rust", "coal", "navy", "ayu"].indexOf(theme) >= 0) {
+        document.documentElement.className = theme;
+    }
+} catch (e) {}
+</script>
+<style>
+html {
+    color-scheme: dark;
+    --bg: hsl(210, 25%, 8%);
+    --fg: #c5c5c5;
+    --muted: #737480;
+    --links: #0096cf;
+    --card: hsl(210, 25%, 11%);
+    --border: hsl(210, 25%, 16%);
+    --code: #ffb454;
+}
+
+html.coal {
+    --bg: hsl(200, 7%, 8%);
+    --fg: #98a3ad;
+    --muted: #6f7a84;
+    --links: #2b79a2;
+    --card: hsl(200, 7%, 12%);
+    --border: hsl(200, 7%, 18%);
+    --code: #c5c8c6;
+}
+
+html.navy {
+    --bg: hsl(226, 23%, 11%);
+    --fg: #bcbdd0;
+    --muted: #737480;
+    --links: #2b79a2;
+    --card: hsl(226, 23%, 14%);
+    --border: hsl(226, 15%, 22%);
+    --code: #c5c8c6;
+}
+
+html.light {
+    color-scheme: light;
+    --bg: hsl(0, 0%, 100%);
+    --fg: hsl(0, 0%, 0%);
+    --muted: #747474;
+    --links: #20609f;
+    --card: hsl(197, 37%, 97%);
+    --border: hsl(197, 37%, 88%);
+    --code: #301900;
+}
+
+html.rust {
+    color-scheme: light;
+    --bg: hsl(60, 9%, 87%);
+    --fg: #262625;
+    --muted: #5e5e5b;
+    --links: #2b79a2;
+    --card: hsl(60, 9%, 91%);
+    --border: hsl(60, 5%, 72%);
+    --code: #6e6b5e;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Open Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+.page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1rem 2rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.lede {
+    margin: 0.5rem 0 0;
+    font-size: 1.2rem;
+}
+
+.about {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}
+
+code {
+    font-family: "Source Code Pro", Consolas, "Ubuntu Mono", Menlo, monospace;
+    font-size: 0.875em;
+    color: var(--code);
+}
+
+h2 {
+    margin: 3.5rem 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.books {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.books a {
+    display: block;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.books a:hover,
+.books a:focus-visible {
+    border-color: var(--links);
+    outline: none;
+}
+
+.books a:hover {
+    transform: translateY(-1px);
+}
+
+.title {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--links);
+}
+
+.title::after {
+    content: " →";
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.books a:hover .title::after,
+.books a:focus-visible .title::after {
+    opacity: 1;
+}
+
+.summary {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+footer {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75em;
+    opacity: 0.65;
+    text-align: center;
+}
+
+footer p {
+    margin: 0.25rem 0;
+}
+
+footer a {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .books a,
+    .title::after {
+        transition: none;
+    }
+
+    .books a:hover {
+        transform: none;
+    }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+<h1>NixIPI Spec</h1>
+<p class="lede">The specifications NixIPI's programs are built from.</p>
+<p class="about">Every requirement in a book carries the decision it rests on, quoted from the conversation that made it, and every book lists its requirements in <code>requirements.json</code> for an implementation's CI to gate on. NixIPI reads two ways, both meant: Identity &amp; Policy Infrastructure, and Identity, Policy, &amp; Infrastructure, with Nix.</p>
+
+<h2>Books</h2>
+<ul class="books">
+<li><a href="acta/"><span class="title">Acta</span><span class="summary">The tooling that lets a specification quote the decisions it rests on</span></a></li>
+<li><a href="nihil/"><span class="title">Nihil</span><span class="summary">A tiling Wayland compositor that is its own policy enforcement point</span></a></li>
+<li><a href="age-plugin-fido2-rk/"><span class="title">age-plugin-fido2-rk</span><span class="summary">An age plugin whose keys live on a FIDO2 security key as resident credentials</span></a></li>
+</ul>
+</main>
+
+<footer>
+<p><a href="https://gitlab.com/nixipi/nixipi-spec">gitlab.com/nixipi/nixipi-spec</a></p>
+<p>Quotes authored by Jaxxen &amp; NixIPI Spec's contributors · Prose written by AI · CC0 1.0</p>
+</footer>
+</div>
+</body>
+</html>

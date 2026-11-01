@@ -1,0 +1,64 @@
+{
+  "columns": [
+    "class",
+    "nodes",
+    "notes"
+  ],
+  "description": "Named classes map to node sets, keeping evdev renumbering out of configuration and keeping rights that point in opposite directions from sharing a name. A raw path escape hatch exists for anything unclassified. Nihil watches udev and asks a running subject's keeper to bind a matching node in when one appears — device nodes cannot be created inside a user namespace, so bind-mounting is the only mechanism available.",
+  "entry": [
+    {
+      "class": "gpu",
+      "nodes": "`/dev/dri/renderD*`",
+      "notes": "Pulls the `graphics` provision set. A headless subject needs none."
+    },
+    {
+      "class": "input-read",
+      "nodes": "`/dev/input/event*`",
+      "notes": "A total keylogger, including the lock screen. Grant with that in mind."
+    },
+    {
+      "class": "input-inject",
+      "nodes": "`/dev/uinput`",
+      "notes": "Creates kernel devices indistinguishable from hardware, injecting into every subject at once. Administrator's boundary, not Nihil's."
+    },
+    {
+      "class": "camera",
+      "nodes": "`/dev/video*`, `/dev/media*`",
+      "notes": "Portal-mediated access needs no device grant"
+    },
+    {
+      "class": "gamepad",
+      "nodes": "`/dev/input/js*` and matching `event*` nodes",
+      "notes": "udev-matched, hotplug supported"
+    },
+    {
+      "class": "hidraw",
+      "nodes": "`/dev/hidraw*`",
+      "notes": "Required by Steam for controller support"
+    },
+    {
+      "class": "hwmon",
+      "nodes": "`/sys/class/hwmon`",
+      "notes": "Temperatures and fan state for system-monitoring widgets"
+    },
+    {
+      "class": "power",
+      "nodes": "`/sys/class/power_supply`",
+      "notes": "Battery state"
+    },
+    {
+      "class": "backlight",
+      "nodes": "`/sys/class/backlight`",
+      "notes": "Brightness"
+    }
+  ],
+  "headers": [
+    "Class",
+    "Nodes",
+    "Notes"
+  ],
+  "provenance": {
+    "key": "O-05fa04"
+  },
+  "title": "Device classes"
+}

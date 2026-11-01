@@ -1,0 +1,2009 @@
+{
+  "book": "age-plugin-fido2-rk",
+  "requirements": [
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-ade6b4",
+      "statement": "The anchor for a rederived recipient is a recipient the user already has. The plugin stores nothing, on the host or on the authenticator, to remember what it attested."
+    },
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-9a0647",
+      "statement": "`recipients --expect` takes recipient strings and file paths. It reads each file read-only and collects every `age1fido2-rk1…` string in it. It then marks each rederived recipient with one of:"
+    },
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-f84bf8",
+      "statement": "With `--expect` and no argument, the plugin looks for `.sops.yaml` the way sops does: in the current directory, then each parent in turn, stopping at `/`. It names the file it used. If none is found, it fails with a hint to pass a file or recipient."
+    },
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-51c97b",
+      "statement": "Without `--expect`, every rederived recipient is labeled `not attestation-checked: compare with a recipient you published, or use --expect`."
+    },
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-75d40b",
+      "statement": "An expected recipient is reported as tampered when its public key equals this credential's, but its flags byte differs from the credential's `user.id` flags."
+    },
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-592a64",
+      "statement": "Anchoring protects against a rogue *device*, not against an edited `.sops.yaml`. Whoever can edit that file can replace the recipient outright, attested flag and all."
+    },
+    {
+      "chapter": "attestation/anchoring.md",
+      "check": null,
+      "id": "RK-attest-fb3500",
+      "statement": "The plugin checks attestation only at `generate` and in `recipients`. It reads no expected recipients, environment variables or files during age or sops operations."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-ee43f1",
+      "statement": "`generate` attests every credential unless the user passes `--no-attestation`. There is no other way to skip it."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-646940",
+      "statement": "Without `--no-attestation`, every outcome other than a verified attestation is a refusal, never a warning. Each refusal ends with a `hint:` naming `--no-attestation` and how to fix the cause."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-fd48f1",
+      "statement": "When verification fails after the credential was created — a bad signature or chain, an AAGUID mismatch, `none` or self attestation — `generate` deletes the new credential with credential management immediately, then refuses. The failure is reported as a possible rogue device."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-8a155d",
+      "statement": "A credential created with attestation has `user.id` flag bit 1 set, and so does its recipient. A credential created with `--no-attestation` has it clear."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-9b1c43",
+      "statement": "The clientDataHash sent with `authenticatorMakeCredential` is `SHA-256(\"age-plugin-fido2-rk/v1/attest\" ‖ user.id)`."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-8804be",
+      "statement": "The verification line names the model (from the AAGUID map or the leaf certificate subject) and the firmware version from `authenticatorGetInfo`."
+    },
+    {
+      "chapter": "attestation/policy.md",
+      "check": null,
+      "id": "RK-attest-9e7f3d",
+      "statement": "The attestation tests use real, public attestation objects captured from the dev key as fixtures; tampered variants of each (signature, chain, AAGUID, leaf profile); a self-attesting mock; and an end-to-end check that every refusal leaves no credential behind."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-f3f507",
+      "statement": "An attestation verifies when all of these hold:"
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-e39ac7",
+      "statement": "`none` and self attestation never verify."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-7f8837",
+      "statement": "When `generate` used `hmac-secret-mc`, the plugin takes the hmac output from the extension output inside the attested authenticator data, which the attestation signature covers."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-8298d8",
+      "statement": "When `generate` used a follow-up assertion, the plugin verifies that assertion's signature under the credential public key from the attested authenticator data before using its hmac output."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-e57a20",
+      "statement": "A symmetric credential derives nothing at `generate`. Its recipient carries the attested credential public key, and the binding is checked at every encryption instead (see Binding at encryption)."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-24c14c",
+      "statement": "The plugin embeds Yubico's FIDO attestation roots: the original root (serial 457200631) and the root Yubico introduced in 2025 for firmware 5.7.4 and later. Each is embedded as PEM, with its source URL and SHA-256 fingerprint recorded beside it, and each is checked against Yubico's published values when it is added."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-81ea20",
+      "statement": "`generate --attestation-roots FILE` adds the PEM roots in `FILE` to the trust anchors for that run. That is how keys from other vendors verify."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-693b24",
+      "statement": "The plugin keeps a small map from AAGUID to vendor and model name. It is used to print the model on the verification line (falling back to the leaf certificate's subject) and to choose which vendor's tool error hints name (see Messages and errors). It is never consulted for a security decision."
+    },
+    {
+      "chapter": "attestation/verification.md",
+      "check": null,
+      "id": "RK-attest-6d1b5c",
+      "statement": "The plugin does not consult the FIDO Metadata Service (MDS3)."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-3992f1",
+      "statement": "Every authenticator operation takes a cancellation context. While a request is pending, the transport waits on both the hidraw descriptor and an event descriptor that cancellation signals."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-6ab97c",
+      "statement": "On cancellation, the transport sends `CTAPHID_CANCEL` on the request's channel, reads until the authenticator answers (`CTAP2_ERR_KEEPALIVE_CANCEL` or another final status), and only then closes the device."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-d178f8",
+      "statement": "Request, cancellation and close for one device happen on one goroutine. No CTAP state is touched from two threads."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-818593",
+      "statement": "Every wait is cancelable: touch-selection, credential creation, assertions, credential management and fingerprint scans. During touch-selection, every key that was not chosen is canceled the moment one is."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-76f1c7",
+      "statement": "SIGINT, SIGTERM and SIGHUP cancel the current operation, release the key as above, and exit with status 130. A second SIGINT within two seconds exits at once, without waiting for the key."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-97659e",
+      "statement": "The plugin sets `PR_SET_PDEATHSIG` to SIGTERM at start, so it releases the key even when its parent dies without signaling it (SIGKILL, a GUI parent closing)."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-822a04",
+      "statement": "On SIGTERM, the plugin treats the signal as parent death only if `getppid()` has changed since start; otherwise it handles it as an ordinary SIGTERM."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-8a08fa",
+      "statement": "Every wait has a bound, `AGE_FIDO2_RK_TIMEOUT` (default 30 seconds). An authenticator-side user-presence timeout is reported as \"timed out waiting for touch\"."
+    },
+    {
+      "chapter": "authenticator/cancellation.md",
+      "check": null,
+      "id": "RK-ctap-ee4c4d",
+      "statement": "On `CTAP1_ERR_CHANNEL_BUSY`, the plugin retries with backoff for about three seconds, since another plugin process may be using the key legitimately. Only then does it report \"key is still busy with an interrupted request; touch it once to clear it, or wait ~30s\"."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-c73ca6",
+      "statement": "`list` uses credential management (`cm` permission) to read the resident-credential metadata and enumerate this RP's credentials. For each, it shows the label (or `-` when there is none), the creation date and age from `user.id`, the flags decoded (UV, KEM, platform set, attested), and a credential-ID prefix, followed by the free slot count. It needs no touch."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-ab9e8a",
+      "statement": "`list` reports credentials of this RP that fail `user.id` validation as foreign, by credential-ID prefix, without decoding them."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-e82352",
+      "statement": "`recipients` makes the same assertions as decrypting (one per UV group needed by the credentials present) and prints, for every valid credential, its label, fingerprint and recipient. With `--native` it prints the native recipient instead, and skips `--no-uv` and symmetric credentials with a note."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-0ce279",
+      "statement": "When the key holds symmetric credentials, `recipients` also reads their public keys with credential management, so its token carries `cm` as well as `ga`."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-7662cf",
+      "statement": "`recipients` shows a credential's label only when the assertion was user-verified, because CTAP withholds `user.name` otherwise; a `--no-uv` credential listed through a UP-only assertion is shown by credential-ID prefix."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-3e75e0",
+      "statement": "`pinned-identities` makes the same assertions as `recipients` and prints, for every valid credential, its label and its pinned identity: kind `0x02`, or kind `0x03` for a UV credential that is not symmetric."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-ad2cfc",
+      "statement": "`delete` takes an exact label or a credential-ID prefix that matches exactly one credential. An ambiguous prefix is an error listing the matches. A credential without a label can only be named by prefix."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-c5048b",
+      "statement": "`delete` asks for confirmation, warning that files encrypted only to that credential become unrecoverable, and then deletes it with credential management."
+    },
+    {
+      "chapter": "authenticator/credential-management.md",
+      "check": null,
+      "id": "RK-ctap-f0f585",
+      "statement": "Apart from `delete`, the plugin removes a credential in one case only: immediately after `generate` created it, when its attestation failed to verify (see Policy). Nothing else the plugin does changes or removes anything on the authenticator."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-10901c",
+      "statement": "The plugin is written in Go and built with `CGO_ENABLED=0`. It links no C library and contains no C or Rust code."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-903519",
+      "statement": "The plugin implements its own CTAP2 client, limited to what this book uses. It does not depend on libfido2 or on a third-party Go CTAP library."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-0468c7",
+      "statement": "The client implements these CTAP2 commands and no others:"
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-8b0409",
+      "statement": "The client implements the `hmac-secret`, `hmac-secret-mc` and `credProtect` extensions, and no others."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-3c31f1",
+      "statement": "The client uses PIN/UV auth protocol 2 only, and requires an authenticator that reports `FIDO_2_1` among its versions. An authenticator that does not is rejected during device selection with that reason."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-d7934d",
+      "statement": "CBOR is encoded in CTAP2 canonical form and decoded strictly, with `fxamacker/cbor`. A response that fails strict decoding is an error, not a best-effort parse."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-d8214c",
+      "statement": "The client separates CTAP command logic from transport behind a `Transport` interface that sends one CTAP request and returns one response, honoring a cancellation context. v1 has one transport: CTAPHID over Linux `/dev/hidraw*`."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-a3a3c3",
+      "statement": "The client never sends a request larger than the authenticator's reported `maxMsgSize`."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-d6f307",
+      "statement": "Every authenticator response is length-checked and type-checked before use. Malformed responses are errors; no response can cause an unbounded loop, an unbounded allocation, or a panic."
+    },
+    {
+      "chapter": "authenticator/ctap-client.md",
+      "check": null,
+      "id": "RK-ctap-8b9843",
+      "statement": "The plugin requests at most 256 assertions from one `authenticatorGetAssertion`, however many credentials the authenticator claims to hold."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-3c7b7b",
+      "statement": "The plugin claims a stanza when it is a valid `fido2-rk` stanza (see Stanzas), or when it is a native `X25519` or `mlkem768x25519` stanza and the identity opts in to native stanzas (see Identities). Unclaimed stanzas never cause an authenticator request."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-d1ba88",
+      "statement": "Claimed stanzas are grouped by the user verification they need: `uv` stanzas and native stanzas form the UV group; `up` stanzas form the UP group. Only groups with at least one stanza are queried."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-016467",
+      "statement": "The plugin requests the group's salts two at a time, `hmac-secret` accepting up to two salts per assertion. A group with one or two salts — every file without symmetric stanzas, and most with one — costs one assertion, and so one touch."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-89a87b",
+      "statement": "For each assertion a group needs, after device selection and, for the UV group, user verification, the plugin sends an `authenticatorGetAssertion` with:"
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-26a2cc",
+      "statement": "The plugin never sends an assertion with `up = false`."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-8f8ff4",
+      "statement": "For each returned credential the plugin validates its `user.id` (see Credentials) and its hmac output lengths, and skips it if either is invalid. For a default credential it derives the key from the fixed-salt output and tries it against the group's default and native stanzas. For a symmetric credential it derives each stanza's wrapping key from the output under that stanza's salt and tries it against that stanza alone."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-4ecb74",
+      "statement": "The first stanza that unwraps yields the file key, which the plugin returns to age. Every derived key and hmac output is wiped as soon as it has been tried (see Memory)."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-62b8f2",
+      "statement": "If no claimed stanza unwraps, the plugin reports no match, and age moves on to its other identities. The plugin adds one diagnostic line naming the device it asked."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-4e1145",
+      "statement": "If a `up` stanza cannot be unwrapped and the device's `alwaysUv` option is on, the diagnostic names `alwaysUv` as the probable cause (see Generating a credential)."
+    },
+    {
+      "chapter": "authenticator/decrypt.md",
+      "check": null,
+      "id": "RK-ctap-46a332",
+      "statement": "On Windows, decryption follows the stricter rules of Windows, which forbid the empty allow list."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-6ba43f",
+      "statement": "If `FIDO2_TOKEN` is set, the plugin uses exactly that hidraw path and no other device."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-6ed640",
+      "statement": "Otherwise the plugin enumerates `/sys/class/hidraw/*` and keeps each device whose HID report descriptor declares the FIDO usage page `0xF1D0`. It takes product names and USB bus and device numbers from sysfs."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-b55849",
+      "statement": "The plugin never opens a PC/SC reader and never sends an APDU to a smart-card interface. Each physical key therefore appears once, and a gpg or ssh session using the key's OpenPGP or PIV application is never disturbed."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-c87290",
+      "statement": "The plugin queries `authenticatorGetInfo` on each candidate (no touch) and drops any that does not report `FIDO_2_1`, the `rk` option and the `hmac-secret` extension."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-e21e1e",
+      "statement": "With one candidate left, the plugin uses it without asking."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-b4e7e5",
+      "statement": "With several, the plugin sends `authenticatorSelection` to all of them in parallel and shows \"touch the key you want to use\". The first to answer is chosen; every other is sent `CTAPHID_CANCEL`. User verification then happens on the chosen key only."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-caa04d",
+      "statement": "A PIN is never sent to more than one authenticator. A wrong guess on a key the user did not mean would spend that key's retries."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-3781a6",
+      "statement": "With no candidates, the plugin fails with an error that lists every device it found and why each was rejected."
+    },
+    {
+      "chapter": "authenticator/device-selection.md",
+      "check": null,
+      "id": "RK-ctap-f164aa",
+      "statement": "`devices` lists every FIDO HID device found, its firmware, its relevant capabilities, whether a PIN or built-in UV is configured, its free resident-credential slots, and either `← selected` or the reason it was rejected. It needs no touch and no PIN."
+    },
+    {
+      "chapter": "authenticator/encrypt.md",
+      "check": null,
+      "id": "RK-ctap-50c0e6",
+      "statement": "To wrap a file key for a symmetric recipient, the plugin:"
+    },
+    {
+      "chapter": "authenticator/encrypt.md",
+      "check": null,
+      "id": "RK-ctap-8fbb72",
+      "statement": "If the selected authenticator does not hold the recipient's credential, the plugin fails with an error naming the credential's label (or credential-ID prefix) and the device it asked, and a hint to plug in the key that holds it."
+    },
+    {
+      "chapter": "authenticator/encrypt.md",
+      "check": null,
+      "id": "RK-ctap-21a987",
+      "statement": "If the assertion's signature does not verify under the recipient's credential public key, the plugin refuses, wipes the output, and reports a possible rogue device. Nothing is encrypted."
+    },
+    {
+      "chapter": "authenticator/encrypt.md",
+      "check": null,
+      "id": "RK-ctap-b67c70",
+      "statement": "One encryption to several symmetric recipients on the same authenticator asks for one touch per recipient: each needs its own salt and names its own credential."
+    },
+    {
+      "chapter": "authenticator/encrypt.md",
+      "check": null,
+      "id": "RK-ctap-195fa5",
+      "statement": "The plugin uses the same display, PIN and confirmation requests during encryption as during decryption. When the client cannot carry a prompt the plugin needs, it fails immediately with an error saying symmetric recipients need a client that supports plugin prompts during encryption."
+    },
+    {
+      "chapter": "authenticator/encrypt.md",
+      "check": null,
+      "id": "RK-ctap-830c3d",
+      "statement": "Encryption is cancellable exactly as decryption is (see Cancellation and robustness), and a canceled encryption produces no stanza."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-a1bade",
+      "statement": "`generate` validates everything it can before asking for user verification: the label (encoding and length; uniqueness is checked once a token is held), any `--display-name`, the option combination, and the device's state."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-99e349",
+      "statement": "Without `--name`, and with a terminal, `generate` asks for the label before anything else: `label (optional, up to 25 bytes):`. An empty answer means no label."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-98c567",
+      "statement": "`generate` refuses, before any prompt:"
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-25aae8",
+      "statement": "The plugin never creates a `--no-uv` credential on a device with `alwaysUv` enabled, and when a `--no-uv` stanza cannot be decrypted on a device that has since enabled `alwaysUv`, it names that as the cause."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-c0ee04",
+      "statement": "`generate` obtains one token with `mc` and `cm` permissions, checks the label's uniqueness with credential management, then sends `authenticatorMakeCredential` with the parameters in Credentials and the clientDataHash `SHA-256(\"age-plugin-fido2-rk/v1/attest\" ‖ user.id)`."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-a6bc3c",
+      "statement": "For a UV credential on a device that advertises `hmac-secret-mc`, `generate` requests the hmac output in the same `authenticatorMakeCredential` call. One touch creates the credential and yields its recipient."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-21242e",
+      "statement": "For a UV credential on a device without `hmac-secret-mc`, `generate` follows the creation with an `authenticatorGetAssertion` naming the new credential, with UV. That costs a second touch."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-3635fd",
+      "statement": "For a `--no-uv` credential, `generate` never uses `hmac-secret-mc`. It follows the creation with an `authenticatorGetAssertion` naming the new credential, with user presence only and no pinUvAuthParam, and derives the recipient from that output."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-bdbc80",
+      "statement": "For a symmetric credential, `generate` requests no `hmac-secret` output at all: there is no long-term key to derive. Its recipient is built from the credential ID and the credential public key in the makeCredential response's authenticator data. Generating a symmetric credential always takes one touch, `--no-uv` included."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-82d2cb",
+      "statement": "Unless `--no-attestation` is given, `generate` verifies the attestation before printing anything. If verification fails, it deletes the new credential with credential management and refuses. Attestation specifies the check, the binding and the policy."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-0b7f6a",
+      "statement": "On success `generate` prints: the device used; the display name, with the note that it can be changed but that keeping its technical details is recommended; the attestation result; the new slot count; the recipient and its fingerprint; how to decrypt; the sops key line; and a reminder that the key is the only copy of this credential, with how to add a backup. `--windows` adds the platform warning and the credential's pinned identity. `--identity` adds the pinned identity for any credential."
+    },
+    {
+      "chapter": "authenticator/generate.md",
+      "check": null,
+      "id": "RK-ctap-a304f1",
+      "statement": "If anything fails after the credential exists and attestation passed (or was skipped), `generate` says \"credential created; run `recipients` to get its recipient\". Recipients are rederivable, so nothing is lost."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-4689c7",
+      "statement": "The plugin chooses the UV method per device, before any prompt, from the `uv` option in `authenticatorGetInfo`:"
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-3f8deb",
+      "statement": "In fingerprint mode, the word \"PIN\" never appears in the flow, with one exception: when built-in UV is blocked after too many failed scans, the authenticator itself requires the PIN, and the plugin says so — \"fingerprint locked after too many failed attempts; enter the key's PIN to unlock\"."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-5a901d",
+      "statement": "A failed scan (`CTAP2_ERR_UV_INVALID`) is reported as \"fingerprint not recognized (N tries left)\", using `getUVRetries`, and the scan is retried."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-336206",
+      "statement": "`AGE_FIDO2_RK_UV=auto|pin|builtin` overrides the choice. The default is `auto`. `builtin` on a device without built-in UV is an error."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-82be84",
+      "statement": "The plugin obtains UV as a pinUvAuthToken, with `getPinUvAuthTokenUsingUvWithPermissions` in fingerprint mode and `getPinUvAuthTokenUsingPinWithPermissions` in PIN mode, scoped to RP ID `age-plugin-fido2-rk`."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-b59862",
+      "statement": "Each command obtains at most one token, carrying every permission the command needs: `mc` and `cm` for `generate`, `ga` for decrypting and for `recipients` and `pinned-identities`, `cm` for `list` and `delete`."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-601c1c",
+      "statement": "A token obtained by built-in UV also counts as user presence for the command that consumes it, so after a fingerprint scan the flow never also says \"touch your key\"."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-2d9e8b",
+      "statement": "Before prompting for a PIN, the plugin reads `getPINRetries`. If `powerCycleState` is set, it does not prompt; it says \"replug your key; it blocks PIN entry after 3 wrong attempts\" and fails."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-49ce12",
+      "statement": "After a wrong PIN, the plugin shows the retries left. It prompts at most twice per run."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-8de201",
+      "statement": "When three or fewer retries remain, every PIN attempt requires an explicit confirmation first. When two or fewer remain, the prompt also warns: \"a blocked FIDO PIN can only be fixed by a reset, which destroys every credential and every file encrypted only to them\"."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-7ac654",
+      "statement": "`CTAP2_ERR_PIN_AUTH_BLOCKED` is reported as its own condition (\"replug your key\"), never as a wrong PIN."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-9083a9",
+      "statement": "When a PIN is needed and no prompt can be shown — in plugin mode, the client does not support `request-secret`; in command mode, there is no controlling terminal — the plugin fails immediately with \"PIN required but no terminal\". It never waits for input that cannot arrive."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-2da578",
+      "statement": "The plugin never accepts a PIN from a command-line flag or an environment variable. Both are readable by other processes through `/proc/<pid>/cmdline` and `/proc/<pid>/environ`."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-de919c",
+      "statement": "Every check is a `script:` in `.gitlab-ci.yml` that runs `nix develop --command …`, `nix build` or `nix flake check`, with every tool pinned by `flake.lock`. CI, `ci.sh` and a developer's shell run identical tool versions."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-865ead",
+      "statement": "The pipeline uses none of GitLab's template scanners."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-92009e",
+      "statement": "Jobs run on a NixIPI group runner on the author's NixOS machine (`services.gitlab-runner`), with the shell executor, as a dedicated `gitlab-runner` system user, tagged `nix` and `kvm`, with untagged jobs disabled."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-c79298",
+      "statement": "The runner user is not in `nix.settings.trusted-users` (a trusted user is root-equivalent); its service runs with `ProtectHome`, `PrivateTmp`, `NoNewPrivileges` and write access limited to its builds directory; and it is in no device group."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-bd10b8",
+      "statement": "Pipelines for merge requests from forks never run on this runner. Running a fork's pipeline in the parent project is never done for untrusted forks."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-ac7c26",
+      "statement": "Jobs declare capability tags only (`nix`, `kvm`), never a host, and retry on `runner_system_failure`. Moving to other runners later changes no job."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-9944ea",
+      "statement": "The implementation's pipeline has these stages and jobs:"
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-571235",
+      "statement": "The specification's pipeline has these jobs: `lint:book` (identifiers, the requirement index, SPDX headers, shellcheck), `build:book` (warnings fail it), `lint:vectors` (the generator reproduces the committed vectors), `test:contract` (the contract suite against the mock), `lint:reuse`, `lint:format`, and `sast:secrets`."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-9baac3",
+      "statement": "A failing `test:conformance` blocks an implementation merge request, including one that only bumps the specification pin."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-057f21",
+      "statement": "`sast:semgrep` runs with `--metrics=off` and with rules vendored in `.semgrep/`."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-668b56",
+      "statement": "A SAST or secret-detection finding fails the pipeline unless it is baselined in the repository with a justification: a `#nosec` comment with its reason, or a `.gitleaks.toml` allowlist entry. `vendor/` is excluded from gosec, semgrep and gitleaks."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-b1dee7",
+      "statement": "`vuln:go` fails only on vulnerabilities reachable from the plugin's code. `vuln:nix` scans the *build* closure — the Go toolchain and build inputs — with entries in `vulnix-whitelist.toml` each carrying a reason and an expiry date."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-48a59e",
+      "statement": "`dast:vm` is allowed to fail until spike `passless` passes."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-0ba43f",
+      "statement": "A nightly schedule runs the vuln and dast stages and 10-minute fuzzing. `workflow: rules` run merge-request pipelines when a merge request exists and branch pipelines otherwise, never both."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-3858ab",
+      "statement": "`ci.sh` runs, locally, exactly the jobs `.gitlab-ci.yml` defines whose tags this machine provides, by extracting each job's `script:` with `nix run --inputs-from . nixpkgs#yq-go`. No check is defined in `ci.sh` itself."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-fd1302",
+      "statement": "`ci.sh` provides the tag `nix` always and `kvm` when `/dev/kvm` is writable. It skips jobs carrying `rules:` and lists every skipped job at the end."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-7d4329",
+      "statement": "When `.gitlab-ci.yml` differs from `origin/main`, `ci.sh` shows the commands it would run and requires confirmation; run non-interactively, it refuses."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
+      "id": "RK-eng-8173cc",
+      "statement": "`ci.sh --hardware` appends the hardware suite."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-573865",
+      "statement": "The conformance suite consists of:"
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-8d4232",
+      "statement": "The vector generator computes every vector from this book's definitions alone: the salt, HKDF derivations, bech32 encodings, `user.id` and display-name encodings, platform-set rendering, symmetric sealing, and the identity constants. Where a value needs an age primitive — the ML-KEM public key from a seed, for instance — the generator obtains it from a pinned `age` binary (`age-keygen -y` on the derived identity string), never from an implementation."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-639f37",
+      "statement": "Vectors are frozen with the format (see Versioning). The specification's pipeline regenerates them and fails if they differ from the committed files."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-688b10",
+      "statement": "A test build of an implementation, and only a test build, reads `AGE_FIDO2_RK_MOCK`: a colon-separated list of Unix socket paths. When it is set, the implementation enumerates exactly those sockets as its devices, consults no hidraw device, and treats each socket as one authenticator."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-6df931",
+      "statement": "Each socket is a `SOCK_SEQPACKET` connection carrying CTAPHID exactly as hidraw does: every packet is one 64-byte HID report, without a report ID, in either direction. Channel allocation, keepalives, cancellation and errors behave as on hidraw. The implementation runs its real CTAPHID framing and CTAP code over the socket; only the device is replaced."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-82ee2e",
+      "statement": "Over the seam, a device's display name is `mock authenticator (<socket path>)`. Everything else the implementation learns about a mock device — capabilities, AAGUID, firmware — it learns through CTAP, as from real hardware."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-382e86",
+      "statement": "Release builds ignore `AGE_FIDO2_RK_MOCK`, and the suite checks that they do (see Process hardening)."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-9c21bc",
+      "statement": "To be checked, an implementation's flake provides two packages: its release build, and a test build that honors the test seam. The harness takes both as inputs and needs nothing else from the implementation."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-1476a0",
+      "statement": "The hardware suite drives the same harness against a real security key instead of the mock, interactively, and is never part of a pipeline (see Testing)."
+    },
+    {
+      "chapter": "engineering/dependencies.md",
+      "check": null,
+      "id": "RK-eng-0ce88a",
+      "statement": "The plugin's Go dependencies are limited to: `filippo.io/age` (the plugin framework and all age cryptography), `golang.org/x/sys` (system calls), `golang.org/x/crypto` where the standard library lacks a primitive (ChaCha20-Poly1305 for symmetric stanzas), `github.com/fxamacker/cbor` (CTAP encoding), and a Landlock binding (`github.com/landlock-lsm/go-landlock` or direct system calls). Test-only dependencies (testscript) are not linked into the binary."
+    },
+    {
+      "chapter": "engineering/dependencies.md",
+      "check": null,
+      "id": "RK-eng-6e4f52",
+      "statement": "Spec tooling (the vector generator, the mock and the harness) has dependencies of its own, pinned by the specification repository's flake and shared with no implementation (see Repositories)."
+    },
+    {
+      "chapter": "engineering/dependencies.md",
+      "check": null,
+      "id": "RK-eng-1a254d",
+      "statement": "Dependency updates come from Renovate, run by a scheduled pipeline with nixpkgs' `renovate`, authenticated as a dedicated bot user with the Developer role. Its token is a masked, protected CI variable."
+    },
+    {
+      "chapter": "engineering/dependencies.md",
+      "check": null,
+      "id": "RK-eng-afcd24",
+      "statement": "Renovate manages `gomod` (with `gomodTidy`; it regenerates the committed `vendor/` itself) and `nix` (`lockFileMaintenance`, weekly)."
+    },
+    {
+      "chapter": "engineering/dependencies.md",
+      "check": null,
+      "id": "RK-eng-235955",
+      "statement": "Nothing that ships is merged automatically. Go modules and nixpkgs updates wait for review, and for `minimumReleaseAge` of three days. Updates to `filippo.io/age` are always flagged for review."
+    },
+    {
+      "chapter": "engineering/dependencies.md",
+      "check": null,
+      "id": "RK-eng-29881f",
+      "statement": "The GitHub mirror's Dependabot alerts stay on, as a passive second signal. GitHub Actions stay off there, so the mirror never runs a second, divergent CI."
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-1bbe2e",
+      "statement": "Within `nixipi/nixipi-spec`, this book and its conformance suite are laid out as follows:"
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-713752",
+      "statement": "The specification repository's flake exports the book, the vectors, the transcripts, the mock, the harness and the VM test, so that an implementation can run the suite from its pinned input."
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-f0a034",
+      "statement": "`nixipi/age-plugin-fido2-rk` is laid out as follows:"
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-94de37",
+      "statement": "The implementation's flake takes the specification repository as an input, and provides a release build and a test build that honors the test seam."
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-c6f198",
+      "statement": "`vendor/` is committed, and the Nix package uses `vendorHash = null`."
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-23e2e0",
+      "statement": "The implementation's devShell sets `GOTOOLCHAIN=local` and `GOEXPERIMENT=runtimesecret`, and pins every tool the implementation uses through `flake.lock`: Go, gopls, golangci-lint, delve, age, rage, sops, yubikey-manager, gosec, govulncheck, semgrep, gitleaks, reuse, vulnix, sbomnix, cyclonedx-gomod, gocover-cobertura, shellcheck, nixpkgs-fmt and yq-go."
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-1a6bdd",
+      "statement": "Every source file carries an SPDX header with `SPDX-License-Identifier: MIT`. `REUSE.toml` annotates generated and comment-less files (`flake.lock`, and in the implementation `vendor/` and `go.sum`; in the specification `testdata/`), so `reuse lint` passes over each whole tree."
+    },
+    {
+      "chapter": "engineering/layout.md",
+      "check": null,
+      "id": "RK-eng-2049de",
+      "statement": "Both flakes support `x86_64-linux` and `aarch64-linux`, use `nixos-unstable`, and format with `nixpkgs-fmt`."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-9aed3f",
+      "statement": "This book is released by signed tags of the form `age-plugin-fido2-rk-vMAJOR.MINOR` in the NixIPI spec. A minor release adds or clarifies without changing what an existing conformant implementation does; a major release changes required behavior. The format freeze is tied to the first specification release (see Versioning)."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-b1e05e",
+      "statement": "An implementation release is a signed tag (`git tag -s`). The tag pipeline creates the GitLab release with `glab release create`, carrying the CHANGELOG section for the version, the specification revision it conforms to, the SBOMs, static `linux-amd64` and `linux-arm64` binaries (arm64 marked untested), and a `SHA256SUMS` file with its SSH signature."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-31b6f9",
+      "statement": "Implementation releases follow semantic versioning. A release is only tagged from a revision that passes the conformance suite of the specification release it pins."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-b323a0",
+      "statement": "Builds are reproducible. `build:repro` rebuilds every pipeline's output and fails if it differs, and the README shows how to rebuild a release and compare."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-7e8f6b",
+      "statement": "Both repositories are canonical on gitlab.com under `NixIPI`, public, with `main` protected and \"pipelines must succeed\" enabled."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-d63138",
+      "statement": "Each has a push mirror of its protected branches on github.com under the same name. A mirror's description points to GitLab; issues, wiki and Actions are disabled; a pull-request template and the README direct contributors to GitLab; Dependabot alerts and private vulnerability reporting are enabled."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-de9cfa",
+      "statement": "Each mirror pushes with a fine-grained GitHub token limited to that repository's contents. Token expiry dates are recorded in each repository's `CLAUDE.md` until the shared infrastructure declares the mirrors (see Repositories)."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-737695",
+      "statement": "Commits and tags are signed with the author's SSH signing key, so they are made by the author. An assistant proposes commit messages and never runs `git commit`, `git tag -s` or any command that rewrites signed history."
+    },
+    {
+      "chapter": "engineering/releases.md",
+      "check": null,
+      "id": "RK-eng-913570",
+      "statement": "Specification changes land in the specification repository before the implementation commit that implements them."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-869ce8",
+      "statement": "The specification and the implementation are separate repositories:"
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-d72f0b",
+      "statement": "The implementation pins the specification as a flake input. Its `flake.lock` records exactly which revision of the book it implements, and `--version` reports that revision."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-9aa507",
+      "statement": "An implementation conforms to the specification revision it pins exactly when it passes that revision's conformance suite. Its own tests are quality work, not proof of conformance."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-6fb49e",
+      "statement": "Every change to behavior lands in the specification repository first. The implementation follows by bumping its pin and passing the suite at the new revision. A gap found while implementing is raised against the specification, never filled in the implementation alone."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-e4a4c4",
+      "statement": "Spec tooling shares no code with any implementation."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-c8e5c9",
+      "statement": "Other implementations — in another language, or for another platform — may pin the same specification and run the same suite. The author's separate Android app uses this book as its reference, though its formats are its own."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-0b141b",
+      "statement": "Once the shared NixIPI infrastructure flake exists, each repository takes its pipeline definition, Renovate configuration and release job from it as a flake input, and keeps only project-specific glue: its build and test commands, and (for the implementation) its specification pin. Files generated from the input, such as `.gitlab-ci.yml`, are checked for freshness in CI, so `ci.sh` still runs exactly what the pipeline runs."
+    },
+    {
+      "chapter": "engineering/repositories.md",
+      "check": null,
+      "id": "RK-eng-85d2d8",
+      "statement": "Repository settings that are not files — push mirrors, protected branches, runners, schedules — are declared from the infrastructure project, not configured by hand."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-24ea0d",
+      "statement": "The harness checks every vector black-box: it configures the mock to return a vector's hmac outputs, runs the implementation, and compares what the implementation prints and writes — recipients, identities, display names, stanzas — with the vector. This covers encodings, the rejection of hmac outputs that are not 32 bytes, platform-set rendering and its consistency with the flag bits, different recipients for the same hmac output under different flags, symmetric sealing, and the identity constants."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-b7b1ab",
+      "statement": "One test table checks the authenticator behaviors this book relies on. It runs against the mock always, against the virtual key in the VM test, and against a real key in the hardware suite:"
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-f707c0",
+      "statement": "The harness runs real `age`, `rage` and `sops` with the implementation's test build on `PATH` and the mock behind the test seam: generate, encrypt, decrypt with `-j` and no identity file, multiple credentials, mixed UV, wrong PINs and retry handling, pinned identities, native recipients, symmetric recipients (encrypting with prompts, a missing credential, a forged assertion signature refused, altered flags refused), the platform refusals, sops encrypt, decrypt and edit, and every transcript as a golden file."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-aee684",
+      "statement": "The full loop of Getting started is one ordered golden test against two mock keys."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-6867f4",
+      "statement": "Cancellation is checked through the mock, which records the CTAPHID traffic it receives: interrupting the plugin while the mock waits for a touch makes the plugin send `CTAPHID_CANCEL` before closing; touch-selection cancels every mock key not chosen; killing the plugin's parent with SIGKILL still gets the mock a cancel; and a SIGTERM while the parent lives is not treated as parent death."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-d185e8",
+      "statement": "A canary run makes the mock return hmac outputs containing a known canary and uses a known canary PIN. Every flow runs with `HOME`, `TMPDIR`, every `XDG_*` directory and the working directory pointing at empty directories. The harness asserts that those directories stay empty, and that no standard output, standard error, debug log or `-o` file contains the canary or any key derived from it, in raw, hexadecimal, base64 or bech32 form."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-c01f64",
+      "statement": "The harness also asserts, from outside the process: that a sibling process cannot `ptrace` the plugin while it waits on the mock; that `-o` refuses an existing file without `--force`; and that a release build ignores `AGE_FIDO2_RK_MOCK`."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-208726",
+      "statement": "In the VM test and the hardware suite, a syscall audit (`strace -f -e trace=%file`) shows no open of a regular file for writing, and no file creation, other than the `-o` path."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-6c6867",
+      "statement": "A NixOS VM test boots a VM with the `uhid` module and passless (in nixpkgs), using its file backend and `PASSLESS_INTERACTION_MODE=automatic`. It installs the implementation's release build through `environment.systemPackages` and runs generate, encrypt, decrypt with `-j`, cancellation and the contract suite through the real kernel HID path."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-15f54a",
+      "statement": "The hardware suite runs the harness interactively against a plugged-in YubiKey 5, and against a YubiKey Bio when one is available. It is never part of a pipeline, because it needs touches. It covers:"
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-039c6b",
+      "statement": "The implementation unit-tests what the harness cannot reach from outside: the platform rules as pure functions (the empty identity refused on Windows, a Linux-only pinned identity refused before any device call, a mismatched returned platform set wiped and reported, WSL detected from fixture `/proc` trees), and its identity constants against age's own encoding (the empty identity equals `plugin.EncodeIdentity(\"fido2-rk\", nil)`)."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-0b804b",
+      "statement": "The implementation tests its host-security internals: a file creation after the sandbox is applied fails with `EACCES`; an outbound TCP connection fails; `PR_GET_DUMPABLE` is 0; secret buffers read as zero after release; the `memfd_secret` path is taken on a kernel that has it, and the fallback path works when forced."
+    },
+    {
+      "chapter": "engineering/testing.md",
+      "check": null,
+      "id": "RK-eng-1c4b18",
+      "statement": "The implementation fuzzes the recipient, identity and stanza decoders, `user.id` parsing, crafted age headers, and authenticator responses from a hostile device (lengths, `user.id`, credential IDs, hmac outputs). Each target runs for 30 seconds in every pipeline and 10 minutes nightly."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-ec1ec2",
+      "statement": "Every credential is created under the RP ID `age-plugin-fido2-rk`, with RP name `age-plugin-fido2-rk`."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-e56b21",
+      "statement": "The RP ID is not, and must never become, a registrable domain name."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-3b367d",
+      "statement": "A credential is created with `rk = true`, the `hmac-secret` extension enabled, and `pubKeyCredParams` listing ES256 (−7), EdDSA (−8) and ES384 (−35), in that order."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-a42dcb",
+      "statement": "A UV credential is created with `credProtect = 3` (userVerificationRequired). A `--no-uv` credential is created with `credProtect = 1` (userVerificationOptional)."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-5517b1",
+      "statement": "A credential's `user.id` is, byte for byte:"
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-cf62af",
+      "statement": "`generate` sets the creation date from the host clock. It is informational: `list` shows it so that credentials can be audited for rotation from the key alone, and no decision the plugin makes reads it."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-e31a4c",
+      "statement": "The flags byte is defined bit by bit:"
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-2bb6ae",
+      "statement": "The KEM, and whether the credential is symmetric, are properties of the credential: one credential produces exactly one recipient, of exactly one kind."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-a39c02",
+      "statement": "The plugin treats a credential as foreign, and skips it with a debug note, when its version byte is not `0x01`, when any reserved bit is set, when bit 4 is set (in v1), when bits 3 and 5 are both set, or when its platform set does not equal the rendering of its flag bits exactly."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-854f85",
+      "statement": "The platform set is rendered from the flag bits: the members present, in the fixed order `macOS`, `Windows`, `Linux`, joined by `+`. `Linux` is always present."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-b8b932",
+      "statement": "A credential's `user.name` is its label when it has one, and is omitted when it does not. A label is valid UTF-8, has no control characters, is at most 25 bytes, and is unique among this RP's labeled credentials on the authenticator."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-23139e",
+      "statement": "There is no default label. With `--name`, `generate` uses that label. Without it, `generate` asks for one when it has a terminal (`label (optional, up to 25 bytes):`), and an empty answer means no label. Without `--name` and without a terminal, the credential has no label."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-d22f1d",
+      "statement": "A credential without a label is referred to by a prefix of its credential ID wherever a label would otherwise identify it."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-5a01df",
+      "statement": "A credential's `user.displayName` is, by default, `<label> - Age - <platform> - <KEM>`, followed by ` - no-UV` for a `--no-uv` credential. Without a label it is `Age - <platform> - <KEM>[ - no-UV]`, with no leading separator. `<KEM>` is `PQ`, `X25519`, or `Sym` for a symmetric credential; `<platform>` abbreviates the platform set:"
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-cbe6a4",
+      "statement": "The display name is at most 64 bytes, so no authenticator truncates it. The label budget is 25 bytes for every credential: 64 bytes minus the longest suffix any platform set can produce, ` - Age - mac+Win+Linux - X25519 - no-UV` (39 bytes), as if macOS had been supported from the start."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-3c2f7e",
+      "statement": "`generate --display-name TEXT` replaces the whole display name with `TEXT` (valid UTF-8, no control characters, at most 64 bytes). In that case, and whenever it composes the default, `generate` notes that the display name can be changed later — with `--display-name` at creation or with tools such as ykman afterwards — and recommends keeping the technical details, because on Windows they are what tells a legitimate prompt from a suspicious one."
+    },
+    {
+      "chapter": "format/credentials.md",
+      "check": null,
+      "id": "RK-format-bda105",
+      "statement": "The display name is informational. Other tools can rename it, so no decision the plugin makes reads it; enforcement uses `user.id` alone."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-02bfd1",
+      "statement": "An identity is the age plugin identity string with HRP `AGE-PLUGIN-FIDO2-RK-`, whose bech32 data is either empty or begins with a format version byte `0x01` followed by a kind byte:"
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-74c3d4",
+      "statement": "The empty identity is `AGE-PLUGIN-FIDO2-RK-1PE25CT`. It is exactly what `age -d -j fido2-rk` passes to the plugin."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-2b671a",
+      "statement": "The empty identity claims only `fido2-rk` stanzas. It never claims a native stanza."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-8a8222",
+      "statement": "The empty identity asks the authenticator for every credential of this RP (an empty allow list)."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-319829",
+      "statement": "The native opt-in identity is `AGE-PLUGIN-FIDO2-RK-1QYQSGJ26WG` (data `0x01 0x01`). It behaves as the empty identity, and additionally claims native `X25519` and `mlkem768x25519` stanzas, which it unwraps with a UV assertion."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-333fe4",
+      "statement": "A pinned identity names one credential. Its flags byte is a copy of that credential's `user.id` flags, and its credential ID is the credential's CTAP credential ID. The plugin asks the authenticator for that credential only (a one-entry allow list)."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-3013a0",
+      "statement": "A pinned identity of kind `0x02` claims `fido2-rk` stanzas. Kind `0x03` additionally claims native stanzas, and is issued only for UV credentials that are not symmetric (a symmetric credential has no native recipient)."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-16235a",
+      "statement": "Pinned identities are rederivable from the authenticator: `pinned-identities` prints one for every credential (see Commands). Losing one loses nothing."
+    },
+    {
+      "chapter": "format/identities.md",
+      "check": null,
+      "id": "RK-format-f368d2",
+      "statement": "Encrypting *to* an identity (`age -e -i`) is not supported. The plugin refuses with an error naming the recipient to use instead."
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-93d5b5",
+      "statement": "Every `hmac-secret` request uses exactly one salt: `SHA-256(\"age-plugin-fido2-rk/v1/salt\")`, the ASCII string hashed with no terminator."
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-525291",
+      "statement": "The secret depends on whether the request carried user verification: CTAP keeps separate `CredRandomWithUV` and `CredRandomWithoutUV` values. A UV credential's secret is always the with-UV output; a `--no-uv` credential's secret is always the without-UV output."
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-00cc5f",
+      "statement": "The plugin rejects any `hmac-secret` output that is not exactly 32 bytes, and treats the credential as unusable for that request."
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-b3019b",
+      "statement": "For a post-quantum credential (flag bit 3 clear):"
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-e3816b",
+      "statement": "For a classic credential (flag bit 3 set):"
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-13948b",
+      "statement": "`F` enters `info` as text: exactly two lowercase, zero-padded hexadecimal digits. Every `info` string is therefore printable ASCII, for example `age-plugin-fido2-rk/v1/mlkem768x25519/flags=0b`."
+    },
+    {
+      "chapter": "format/key-derivation.md",
+      "check": null,
+      "id": "RK-format-455490",
+      "statement": "Because `F` is bound into the derivation, a recipient whose flags byte was altered encodes a public key that the authenticator will never derive. Flags therefore cannot be edited in a recipient without detection."
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-9377b4",
+      "statement": "A recipient is the age plugin recipient string with HRP `age1fido2-rk`, whose bech32 data is, byte for byte:"
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-ebc600",
+      "statement": "There is no separate KEM byte. The KEM is flag bit 3, so no redundant field can disagree with it."
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-0693e3",
+      "statement": "Flags are public, not encrypted. A recipient is a public key, and bech32 is an encoding."
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-72d342",
+      "statement": "A recipient's fingerprint is `fp:` followed by the first 16 bytes of `SHA-256` of the recipient string as printed (lower case ASCII), written as 32 lowercase hexadecimal digits in eight space-separated groups of four:"
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-2248d5",
+      "statement": "Fingerprints are informational. No decision the plugin makes compares fingerprints; comparisons are of full recipient strings."
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-9aaf1a",
+      "statement": "A post-quantum recipient carries the age recipient label `postquantum`. A classic recipient carries no label."
+    },
+    {
+      "chapter": "format/recipients.md",
+      "check": null,
+      "id": "RK-format-fea2ef",
+      "statement": "A credential's native recipient is its public key in plain age form: `age1pq1…` for post-quantum, `age1…` for classic. It is printed only on request (`--native`), and only for UV credentials."
+    },
+    {
+      "chapter": "format/stanzas.md",
+      "check": null,
+      "id": "RK-format-774d61",
+      "statement": "Wrapping a file key for a recipient produces one stanza:"
+    },
+    {
+      "chapter": "format/stanzas.md",
+      "check": null,
+      "id": "RK-format-88a651",
+      "statement": "The UV bit is the only metadata a default stanza carries. The KEM, the platform set and the attestation bit are never written into a file."
+    },
+    {
+      "chapter": "format/stanzas.md",
+      "check": null,
+      "id": "RK-format-c2a94c",
+      "statement": "To unwrap, the plugin rebuilds the inner stanza with type `X25519` (classic credential) or `mlkem768x25519` (post-quantum credential), taking the type from the returned credential's flags and the arguments from `<inner args…>`, and passes it to the corresponding age identity."
+    },
+    {
+      "chapter": "format/stanzas.md",
+      "check": null,
+      "id": "RK-format-90e32b",
+      "statement": "A `fido2-rk` stanza whose version argument is not `1`, or whose `<uv>` argument is neither `uv` nor `up`, is not claimed and does not cause an authenticator request."
+    },
+    {
+      "chapter": "format/stanzas.md",
+      "check": null,
+      "id": "RK-format-b867d7",
+      "statement": "Native stanzas are claimed only by identities that opt in to them (see Identities), and they are always unwrapped with a UV assertion."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-23041b",
+      "statement": "`generate --symmetric` creates a symmetric credential: flag bit 5 is set, and the credential is otherwise created exactly as any other (see Credentials)."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-935211",
+      "statement": "A symmetric credential has no KEM. `--symmetric` cannot be combined with `--classic` or `--native`, and a credential with both bit 3 and bit 5 set is treated as foreign."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-8756e8",
+      "statement": "A symmetric credential's display name uses `Sym` in place of the KEM, for example `vault - Age - Linux - Sym`."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-825634",
+      "statement": "A symmetric recipient is the plugin recipient string with HRP `age1fido2-rk` whose bech32 data is, byte for byte:"
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-e5aa76",
+      "statement": "A symmetric recipient carries the age recipient label `postquantum`."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-4625a4",
+      "statement": "Each encryption draws a fresh 32-byte salt `S` from a CSPRNG, and asks the authenticator for the credential's `hmac-secret` output `H` under `S`. The wrapping key is:"
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-86021a",
+      "statement": "The file key is sealed with ChaCha20-Poly1305 under `K` with an all-zero nonce, giving a 32-byte body (16-byte file key and 16-byte tag). `K` is used for exactly one file key, so the fixed nonce never repeats under a key."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-911a70",
+      "statement": "Wrapping a file key for a symmetric recipient produces:"
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-dad107",
+      "statement": "A symmetric stanza names no credential. Like every other stanza, it carries only the UV bit and what is needed to unwrap — here, the salt — so files stay unlinkable to their credential."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-b1c1b4",
+      "statement": "At every encryption, the plugin verifies the assertion's signature over the authenticator data and clientDataHash with the credential public key carried in the recipient, and checks that the authenticator data's RP ID hash is `SHA-256(\"age-plugin-fido2-rk\")` and that its UV flag matches the recipient's flags. Only then does it use `H`."
+    },
+    {
+      "chapter": "format/symmetric.md",
+      "check": null,
+      "id": "RK-format-8e76c9",
+      "statement": "A symmetric recipient is rederivable from the authenticator: the credential ID comes back with any assertion, and the public key from credential management. `recipients` prints it (see Credential management)."
+    },
+    {
+      "chapter": "format/versioning.md",
+      "check": null,
+      "id": "RK-format-ee76ed",
+      "statement": "From the first specification release (`age-plugin-fido2-rk-v1.0`, see Releases), the following are frozen: the RP ID, the salt, every HKDF `info` string, the `user.id` layout and flag assignments, the platform-set rendering, the recipient, stanza and identity encodings, and the identity constants."
+    },
+    {
+      "chapter": "format/versioning.md",
+      "check": null,
+      "id": "RK-format-b96d2d",
+      "statement": "A change to anything frozen introduces a new version: a new version byte in `user.id`, recipients and identities, a new stanza version argument, and new `/v2/` `info` strings. Every earlier version remains decryptable by every later conformant implementation."
+    },
+    {
+      "chapter": "format/versioning.md",
+      "check": null,
+      "id": "RK-format-e855a1",
+      "statement": "Until the first specification release, the format may change without a version bump. No file encrypted with an implementation of an unreleased specification is promised to decrypt with a later one."
+    },
+    {
+      "chapter": "format/versioning.md",
+      "check": null,
+      "id": "RK-format-1ec65c",
+      "statement": "Every encoding and derivation in this part has test vectors in `testdata/vectors/`, as language-agnostic JSON: hmac output and flags to seed or scalar, to recipient, to stanza; identity encodings; `user.id` and display-name encodings; platform-set rendering; symmetric sealing. They are part of the conformance suite, generated independently of any implementation, and frozen with the format."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-e89fd1",
+      "statement": "Decryption requires no identity file. `age -d -j fido2-rk` decrypts any file encrypted to any of this plugin's credentials on the connected key."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-712991",
+      "statement": "Encryption requires no security key, by default. A default recipient is a public key; encrypting to it is ordinary public-key age encryption. The opt-in symmetric credentials trade this away for per-file secrets."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-c0ab10",
+      "statement": "Recipients are post-quantum hybrid (`mlkem768x25519`) by default. Classic X25519 is an explicit, per-credential opt-out."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-1b8537",
+      "statement": "Every recipient can be rederived from the security key alone. Losing every file on the host loses nothing that the key does not hold."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-460254",
+      "statement": "A single physical key is listed once, without configuration. The plugin never requires `FIDO2_TOKEN` or any other setting to choose between two views of the same device."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-36eb3c",
+      "statement": "Interrupting the plugin (Ctrl+C, SIGTERM, the parent dying) releases the security key immediately. The key is usable by the next request without waiting for a timeout and without being replugged."
+    },
+    {
+      "chapter": "foundations/goals.md",
+      "check": null,
+      "id": "RK-model-7789bf",
+      "statement": "The plugin writes nothing to disk unless the user names an output file, and never writes secret material anywhere. No persistence makes this precise."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-f93758",
+      "statement": "The `hmac-secret` output of a credential is treated as that credential's long-term private key material. Every requirement on how the plugin handles it follows from that classification."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-ad6302",
+      "statement": "The plugin protects encrypted files against an attacker who holds the files but not the security key, including one who also holds the host's disk."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-8cbac8",
+      "statement": "The plugin protects against harvest-now-decrypt-later attacks by a future quantum computer, for files encrypted to post-quantum recipients."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-0b40d7",
+      "statement": "The plugin protects against a rogue device impersonating a FIDO2 authenticator at credential creation, by verifying hardware attestation before a recipient is ever printed."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-827145",
+      "statement": "The plugin leaves no secret on the host after it exits: not on disk, not in a core dump, not in swap where the kernel offers a way to prevent it. Host security specifies the measures."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-13fe79",
+      "statement": "Malware running as the user on an unlocked host while the key is plugged in is out of scope. It can request this relying party's assertion when the user touches the key for something else (\"touch confusion\"), and it can record the PIN as it is typed."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-1fcbcd",
+      "statement": "A host compromised during a decryption is out of scope. For a default credential it can capture the derived private key, which decrypts every file encrypted to that credential's recipient. For a symmetric credential it can capture only the wrapping keys of the files decrypted or encrypted while it was compromised."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-36ec13",
+      "statement": "Loss of the security key, or a FIDO reset, destroys its credentials and therefore every file encrypted only to them. The plugin mitigates this by guidance, not by mechanism: it pushes the user to enroll a second key or an offline recipient, and encrypt to both."
+    },
+    {
+      "chapter": "foundations/threat-model.md",
+      "check": null,
+      "id": "RK-model-091625",
+      "statement": "The authenticator is trusted to keep credential secrets inside it and to enforce user presence and user verification as CTAP specifies. A genuine authenticator that fails at this is out of scope."
+    },
+    {
+      "chapter": "host/beyond-the-plugin.md",
+      "check": null,
+      "id": "RK-host-7836ba",
+      "statement": "The README carries a \"Hardening your system\" section with a NixOS configuration that addresses these. The plugin recommends; it never changes system configuration."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-d63a6f",
+      "statement": "Secret byte buffers are allocated outside the Go heap, in a `memfd_secret(2)` mapping. Where `memfd_secret` is unavailable, they fall back to an anonymous mapping that is `mlock`ed and marked `MADV_DONTDUMP` and `MADV_WIPEONFORK`."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-cd2389",
+      "statement": "Every secret buffer is zeroed with a write the compiler may not elide, then unmapped, as soon as it is no longer needed."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-6d1fca",
+      "statement": "The CTAP client builds every PIN-protocol plaintext (the PIN hash, the hmac salt encryption input) in a secret buffer, and decrypts every PIN-protocol response (the token, the hmac output) into one."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-567037",
+      "statement": "Code that can copy a secret onto the Go heap runs inside `secret.Do` from Go 1.26's `runtime/secret`, built with `GOEXPERIMENT=runtimesecret`. After the decrypt phase, the plugin calls `runtime.GC()` so that unreachable allocations are erased promptly."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-531266",
+      "statement": "A binary built without `GOEXPERIMENT=runtimesecret` prints, on every run, one line to standard error — \"built without runtimesecret: reduced memory hygiene; see README\" — and `--version` shows the same."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-7de2af",
+      "statement": "The PIN exists from the prompt until the token has been obtained. Each credential's hmac output exists from the assertion response until its key has been tried against the stanzas; it is then wiped before the next credential's is used. Nothing secret survives one invocation."
+    },
+    {
+      "chapter": "host/memory.md",
+      "check": null,
+      "id": "RK-host-696538",
+      "statement": "`mlockall` is used only when `AGE_FIDO2_RK_MLOCKALL=1` is set, and only when `RLIMIT_MEMLOCK` allows it. It is never the default."
+    },
+    {
+      "chapter": "host/no-persistence.md",
+      "check": null,
+      "id": "RK-host-25c51d",
+      "statement": "The plugin creates, writes, renames or deletes no file, unless the user passes `-o`/`--output PATH`."
+    },
+    {
+      "chapter": "host/no-persistence.md",
+      "check": null,
+      "id": "RK-host-ff289e",
+      "statement": "The output file receives only public data: recipients, identities, labels and fingerprints. It is opened with `O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC` and mode `0644` (subject to the umask). An existing file is refused unless `--force` is given, in which case it is opened with `O_TRUNC` instead of `O_EXCL`."
+    },
+    {
+      "chapter": "host/no-persistence.md",
+      "check": null,
+      "id": "RK-host-e63f7a",
+      "statement": "The plugin keeps no logs, caches, state, temporary files or lock files. Diagnostic output goes to standard error only."
+    },
+    {
+      "chapter": "host/no-persistence.md",
+      "check": null,
+      "id": "RK-host-b341bc",
+      "statement": "Standard output and standard error carry only non-secret data: recipients, identities, labels, credential-ID prefixes, fingerprints, prompts and messages."
+    },
+    {
+      "chapter": "host/no-persistence.md",
+      "check": null,
+      "id": "RK-host-a083f7",
+      "statement": "Nothing secret is ever placed in the plugin's command line or environment."
+    },
+    {
+      "chapter": "host/process-hardening.md",
+      "check": null,
+      "id": "RK-host-90a957",
+      "statement": "At start, before anything secret exists, the plugin sets `PR_SET_DUMPABLE` to 0 and `RLIMIT_CORE` to 0."
+    },
+    {
+      "chapter": "host/process-hardening.md",
+      "check": null,
+      "id": "RK-host-09bf58",
+      "statement": "Immediately after parsing its arguments — with the `-o` file, if any, already open — the plugin applies a Landlock ruleset that leaves the whole filesystem readable and makes nothing writable or creatable except read-write access to `/dev/hidraw*`, `/dev/tty` and `/dev/null`."
+    },
+    {
+      "chapter": "host/process-hardening.md",
+      "check": null,
+      "id": "RK-host-997562",
+      "statement": "Where the kernel's Landlock ABI is 4 or later, the ruleset also denies all TCP bind and connect. The plugin needs no network, so this only limits what a compromised dependency could do."
+    },
+    {
+      "chapter": "host/process-hardening.md",
+      "check": null,
+      "id": "RK-host-d59dfd",
+      "statement": "The ruleset is applied to every thread of the process: with `LANDLOCK_RESTRICT_SELF_TSYNC` where the kernel provides it, otherwise with Go's `syscall.AllThreadsSyscall`."
+    },
+    {
+      "chapter": "host/process-hardening.md",
+      "check": null,
+      "id": "RK-host-f030ea",
+      "statement": "On a kernel without Landlock, the plugin continues unsandboxed and says so in its debug output."
+    },
+    {
+      "chapter": "host/process-hardening.md",
+      "check": null,
+      "id": "RK-host-471981",
+      "statement": "Support for the test seam, `AGE_FIDO2_RK_MOCK`, exists only in test builds. A release build ignores the variable, and the conformance suite checks that it does."
+    },
+    {
+      "chapter": "index.md",
+      "check": null,
+      "id": "RK-model-f63e31",
+      "statement": "Every behavior of the plugin that is observable by a user, by another program, or on the authenticator is specified in this book. Behavior that is not specified here is a defect in the book, and is fixed here before it is implemented."
+    },
+    {
+      "chapter": "integrations/age-rage.md",
+      "check": null,
+      "id": "RK-integ-4dbc6e",
+      "statement": "The plugin works with age 1.1 or later for `-j`, and with rage, through the standard age plugin protocol. Both find it as `age-plugin-fido2-rk` on `PATH`."
+    },
+    {
+      "chapter": "integrations/age-rage.md",
+      "check": null,
+      "id": "RK-integ-8ade63",
+      "statement": "Native post-quantum recipients (`age1pq1…`) need native ML-KEM support in whichever client *encrypts*: age 1.3 or later."
+    },
+    {
+      "chapter": "integrations/age-rage.md",
+      "check": null,
+      "id": "RK-integ-e3e095",
+      "statement": "The interoperability tests run real `age` and `rage` binaries against the plugin, and record:"
+    },
+    {
+      "chapter": "integrations/age-rage.md",
+      "check": null,
+      "id": "RK-integ-5cf37d",
+      "statement": "Encrypting to a symmetric recipient needs the plugin, the key and the client's support for plugin prompts during encryption, in age and in rage alike. Pending spike `encrypt-prompts`."
+    },
+    {
+      "chapter": "integrations/installation.md",
+      "check": null,
+      "id": "RK-integ-9e51ef",
+      "statement": "The flake exports `packages.<system>.default` (the plugin, `meta.mainProgram = \"age-plugin-fido2-rk\"`) and `overlays.default` (adding `pkgs.age-plugin-fido2-rk`)."
+    },
+    {
+      "chapter": "integrations/installation.md",
+      "check": null,
+      "id": "RK-integ-7fd8fb",
+      "statement": "The package is built with `buildGoModule`, the committed `vendor/` directory and `vendorHash = null`, `CGO_ENABLED=0` and `GOEXPERIMENT=runtimesecret`. The result is a static binary with no runtime dependencies, which includes no reference to the Nix store but its own path."
+    },
+    {
+      "chapter": "integrations/installation.md",
+      "check": null,
+      "id": "RK-integ-edad6d",
+      "statement": "The project ships no wrapper bundling age with the plugin. `nix shell gitlab:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk FILE` serves one-off use at the same cost."
+    },
+    {
+      "chapter": "integrations/installation.md",
+      "check": null,
+      "id": "RK-integ-67c3c0",
+      "statement": "Each release carries static `linux-amd64` and `linux-arm64` binaries (arm64 marked untested), SBOMs, and a `SHA256SUMS` file signed with the author's SSH signing key. The README shows how to verify it:"
+    },
+    {
+      "chapter": "integrations/installation.md",
+      "check": null,
+      "id": "RK-integ-fc317b",
+      "statement": "The README documents `GOEXPERIMENT=runtimesecret go install gitlab.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@<version>`, which needs only Go 1.26 or later and no system libraries."
+    },
+    {
+      "chapter": "integrations/sops-nix.md",
+      "check": null,
+      "id": "RK-integ-13ea63",
+      "statement": "sops-nix is in scope as a workflow: a plugin recipient as the administrator's key in `.sops.yaml`, next to the hosts' keys, with secrets created, edited and rekeyed (`sops updatekeys`) using the sops CLI. That is plain sops, and sops applies."
+    },
+    {
+      "chapter": "integrations/sops-nix.md",
+      "check": null,
+      "id": "RK-integ-4da166",
+      "statement": "Decryption by sops-nix at activation — at boot, or by its home-manager user service at login — is out of scope. The README says so, and recommends a host age key for secrets that must decrypt unattended, with the plugin's recipient as the human administrator's copy."
+    },
+    {
+      "chapter": "integrations/sops-nix.md",
+      "check": null,
+      "id": "RK-integ-9e2422",
+      "statement": "Host keys converted with `ssh-to-age` are classic. The README states that a `.sops.yaml` mixing a post-quantum plugin recipient with classic host keys protects its files only as well as the classic keys, unless the hosts also use post-quantum (`age1pq1…`) keys."
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-5a53b3",
+      "statement": "The plugin supports sops 3.10 or later, used with the empty identity:"
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-b8db5d",
+      "statement": "With other identities in the same variable, the README recommends listing native age keys before the plugin's identity, so files those keys can open never reach the plugin's prompts."
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-b02a4f",
+      "statement": "sops starts one plugin process per encrypted blob, and stanzas do not say which credential they are for. So a blob for a different `fido2-rk` credential costs a prompt and a touch before it is rejected. The README states this, and recommends listing the everyday key's recipient first in `.sops.yaml`."
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-2abb01",
+      "statement": "sops wraps the data key separately for each recipient, so age's `postquantum` label check never spans the keys of a `.sops.yaml`. The README states that a post-quantum recipient next to classic ones protects a file only as well as the weakest of them."
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-059e36",
+      "statement": "Encrypting with sops to a plugin recipient needs the plugin on `PATH` wherever sops encrypts, including `sops edit` and `sops updatekeys`. Native recipients remove that need for encryptors who cannot install the plugin."
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-ca49fe",
+      "statement": "A symmetric recipient works in `.sops.yaml` only for people who hold its key: every encryption — `sops encrypt`, each save in `sops edit`, every `sops updatekeys` — asks for a touch and, for a UV credential, user verification. The README states this, and that nobody else (a colleague, CI) can encrypt to it."
+    },
+    {
+      "chapter": "integrations/sops.md",
+      "check": null,
+      "id": "RK-integ-82a015",
+      "statement": "The mock end-to-end tests run real `sops` for encrypt, decrypt and `sops edit` with `SOPS_AGE_KEY` set to the empty identity."
+    },
+    {
+      "chapter": "interface/commands.md",
+      "check": null,
+      "id": "RK-cli-397ef0",
+      "statement": "The command-mode surface is exactly:"
+    },
+    {
+      "chapter": "interface/commands.md",
+      "check": null,
+      "id": "RK-cli-5df208",
+      "statement": "`--no-uv` prints a warning and requires confirmation before anything touches the device. The warning states that anyone holding the key can decrypt with a touch alone, and states the finding of spike `silent-hmac`."
+    },
+    {
+      "chapter": "interface/commands.md",
+      "check": null,
+      "id": "RK-cli-219af9",
+      "statement": "`identity` prints `AGE-PLUGIN-FIDO2-RK-1PE25CT`; with `--native`, `AGE-PLUGIN-FIDO2-RK-1QYQSGJ26WG`. It needs no device."
+    },
+    {
+      "chapter": "interface/commands.md",
+      "check": null,
+      "id": "RK-cli-e7fc88",
+      "statement": "`generate`, `recipients`, `identity` and `pinned-identities` accept `-o`/`--output PATH`, with `--force` to overwrite. It is the only way the plugin writes a file (see No persistence)."
+    },
+    {
+      "chapter": "interface/commands.md",
+      "check": null,
+      "id": "RK-cli-48b375",
+      "statement": "Every command that talks to a device accepts the same device selection as plugin mode (see Device selection), including `FIDO2_TOKEN`."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-8735ba",
+      "statement": "The plugin reads exactly these environment variables:"
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-83ef83",
+      "statement": "`--help` and the README list every variable above."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-03c757",
+      "statement": "`AGE_FIDO2_RK_TIMEOUT` accepts a positive whole number followed by `s` (seconds) or `m` (minutes), or a bare positive whole number, which means seconds. Any other value is a usage error."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-6d73ed",
+      "statement": "No variable carries a secret, and none can make the plugin write a file."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-cceddc",
+      "statement": "With `AGE_FIDO2_RK_DEBUG=1`, the plugin writes a structured log to standard error: device enumeration and selection decisions, CTAP command codes and status codes, credential validation decisions, and the sandbox state."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-af8f9a",
+      "statement": "The debug log never contains a PIN, an hmac output, a derived key, a token, a file key, or any decrypted PIN-protocol payload. A test asserts this with the canary run (see Testing)."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-c9219f",
+      "statement": "In command mode the plugin exits with 0 on success, 1 on error, 2 on a usage error, and 130 when canceled. In plugin mode, exit status follows the age plugin framework, except that cancellation exits 130."
+    },
+    {
+      "chapter": "interface/environment.md",
+      "check": null,
+      "id": "RK-cli-40a1f9",
+      "statement": "`--version` prints the version, the specification revision the implementation conforms to, and whether the binary was built with `runtimesecret`, for example `age-plugin-fido2-rk v1.0.0 (age-plugin-fido2-rk-v1.0, pure Go, runtimesecret: on)`."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-152bd7",
+      "statement": "Messages are lower case and end without a full stop, following age's convention for plugin messages."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-5bf62a",
+      "statement": "Every error is followed by a line beginning `hint:` that names the command, flag or action that addresses it."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-77c43f",
+      "statement": "A hint that names a tool chooses it by the authenticator's vendor, from the AAGUID map: `ykman` commands for Yubico keys, `fido2-token` commands for other keys where `fido2-token` can do the job, and a plain description of the action otherwise."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-ac51b4",
+      "statement": "An operation that needs one touch says `touch your key…`. An operation that needs more than one numbers each prompt and states its purpose, in the form `[n/N] touch your key to <purpose>…`:"
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-3ca1cf",
+      "statement": "The user-verification prompt always comes before \"touch your key\". A PIN is entered before the authenticator starts waiting for a touch, so the user is never asked to touch first and type afterwards."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-a26641",
+      "statement": "In fingerprint mode the text says \"scan your fingerprint\", and the word \"PIN\" appears only when the authenticator itself requires the PIN (see User verification)."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-d63c8b",
+      "statement": "Every printed recipient is accompanied by its fingerprint."
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-718f89",
+      "statement": "Device references name the product and the hidraw path, for example `Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)`."
+    },
+    {
+      "chapter": "interface/plugin-mode.md",
+      "check": null,
+      "id": "RK-cli-38514c",
+      "statement": "Plugin mode is implemented with age's Go plugin framework, `filippo.io/age/plugin` (age 1.3 or later): `plugin.New(\"fido2-rk\")`, recipient and identity handlers, and `Main`."
+    },
+    {
+      "chapter": "interface/plugin-mode.md",
+      "check": null,
+      "id": "RK-cli-a932fe",
+      "statement": "In plugin mode the plugin writes nothing to standard output except the protocol. All messages go to standard error or through the protocol's display commands."
+    },
+    {
+      "chapter": "interface/plugin-mode.md",
+      "check": null,
+      "id": "RK-cli-f2ea88",
+      "statement": "In plugin mode, the plugin informs the user with the framework's `DisplayMessage`, asks for the PIN with `RequestValue` marked secret, and asks for confirmation with `Confirm`."
+    },
+    {
+      "chapter": "interface/plugin-mode.md",
+      "check": null,
+      "id": "RK-cli-21e143",
+      "statement": "Messages tell the user what the key is waiting for *before* it starts waiting: \"touch your key…\" is shown before the request that needs the touch is sent."
+    },
+    {
+      "chapter": "interface/plugin-mode.md",
+      "check": null,
+      "id": "RK-cli-4f2e0c",
+      "statement": "The plugin's post-quantum and symmetric recipients implement `age.RecipientWithLabels` and return `postquantum`, so the framework enforces label consistency across the recipients of one file."
+    },
+    {
+      "chapter": "interface/plugin-mode.md",
+      "check": null,
+      "id": "RK-cli-e84254",
+      "statement": "Encrypting to one of the plugin's identities is refused with an error that names `recipients` as the way to obtain the recipient (see Identities)."
+    },
+    {
+      "chapter": "interface/transcripts.md",
+      "check": null,
+      "id": "RK-cli-e25e74",
+      "statement": "Each transcript below is normative for its lines, their order, and their wording, except: device names, paths, counts, dates, versions, labels, recipients and fingerprints vary with the run; the `age: fido2-rk:` prefix is age's own and is normalized; and long recipients are shortened here with `…`."
+    },
+    {
+      "chapter": "interface/transcripts.md",
+      "check": null,
+      "id": "RK-cli-288114",
+      "statement": "Every transcript in this chapter has a golden test, and the golden tests cover nothing this chapter does not show."
+    },
+    {
+      "chapter": "platforms/linux.md",
+      "check": null,
+      "id": "RK-platform-85871d",
+      "statement": "On Linux the plugin may request the secret of every credential, since every platform set includes `Linux`."
+    },
+    {
+      "chapter": "platforms/linux.md",
+      "check": null,
+      "id": "RK-platform-ab5dcc",
+      "statement": "x86_64 Linux is tested in CI and on hardware. aarch64 Linux is built and released as best effort, and the README says it is untested."
+    },
+    {
+      "chapter": "platforms/linux.md",
+      "check": null,
+      "id": "RK-platform-bcafb3",
+      "statement": "The plugin relies on systemd's `60-fido-id.rules` to grant the logged-in user access to FIDO hidraw devices (the `uaccess` tag). It ships no udev rules and needs no NixOS module."
+    },
+    {
+      "chapter": "platforms/macos.md",
+      "check": null,
+      "id": "RK-platform-cb7f46",
+      "statement": "Flag bit 4 and the platform-set member `macOS` are reserved for macOS. v1 never sets them and treats a credential that has bit 4 set as foreign."
+    },
+    {
+      "chapter": "platforms/platform-sets.md",
+      "check": null,
+      "id": "RK-platform-9107eb",
+      "statement": "A credential's platform set is fixed at creation and stored in its `user.id` (see Credentials). `Linux` is always a member; every other platform is an explicit opt-in at `generate`."
+    },
+    {
+      "chapter": "platforms/platform-sets.md",
+      "check": null,
+      "id": "RK-platform-8d6c3c",
+      "statement": "The plugin never requests the secret of a credential whose platform set does not include the platform it is running on, whether it is decrypting or, for a symmetric credential, encrypting."
+    },
+    {
+      "chapter": "platforms/platform-sets.md",
+      "check": null,
+      "id": "RK-platform-bb21d6",
+      "statement": "The invariant holds *before* the request. The authenticator returns a credential's secret in the same response that reveals its `user.id`, so checking afterwards is too late."
+    },
+    {
+      "chapter": "platforms/platform-sets.md",
+      "check": null,
+      "id": "RK-platform-0bd693",
+      "statement": "A Linux kernel running under WSL counts as Windows. The Linux build detects WSL (from `/proc/sys/fs/binfmt_misc/WSLInterop`, the `WSL_DISTRO_NAME` variable, or \"microsoft\" in `/proc/version`) and applies Windows' rules there."
+    },
+    {
+      "chapter": "platforms/platform-sets.md",
+      "check": null,
+      "id": "RK-platform-13b258",
+      "statement": "The display name states the platform set, so a request for a credential appears in every credential list and account picker with the platforms it was created for."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-894561",
+      "statement": "Windows uses only credentials whose platform set includes `Windows`, created on Linux with `generate --windows`."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-c6ed91",
+      "statement": "`generate --windows` warns that the credential's secret will be exposed to Windows, explains that files meant for Windows should be encrypted to this credential only, and prints the credential's pinned identity."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-cff622",
+      "statement": "On Windows the plugin never makes an assertion with an empty allow list. The empty identity and the native opt-in identity are refused there, with a hint to use the Windows credential's pinned identity."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-22c9ba",
+      "statement": "On Windows the plugin decrypts only with a pinned identity whose flags include the `Windows` bit, and asks for exactly that credential. A pinned identity without the bit is refused before any request is made."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-91da5a",
+      "statement": "If, after the response, the returned `user.id` does not include `Windows` in its platform set — which only a hand-forged identity could cause — the plugin does not use the output. It wipes its copy as it would any secret after use, refuses, and reports the event as a violation of the platform invariant. Nothing on the authenticator or on disk is changed."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-988898",
+      "statement": "Any other Windows software, malware included, can ask the plugged-in key for any credential through `webauthn.dll`, given the user's touch and PIN in Windows' dialog. The README and the `generate --windows` warning state this, with the two mitigations:"
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-96f4b9",
+      "statement": "On Windows the plugin decrypts only: with age, rage, and sops given the pinned identity. `generate`, `list`, `delete`, `recipients`, `pinned-identities` and `devices` report that they are Linux-only."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-f56849",
+      "statement": "The Windows backend is pure Go, calling `webauthn.dll` through `golang.org/x/sys/windows`. Cancellation uses `WebAuthNCancelCurrentOperation`."
+    },
+    {
+      "chapter": "platforms/windows.md",
+      "check": null,
+      "id": "RK-platform-7e153c",
+      "statement": "Windows has no CI runners and no hardware tests. Linux CI compiles the `GOOS=windows` build and unit-tests the refusal rules above, which are pure functions of an identity and a platform."
+    }
+  ]
+}

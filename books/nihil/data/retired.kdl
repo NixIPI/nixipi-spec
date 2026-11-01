@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "Retired identifiers"
+description "Identifiers removed from the book. A retired hex is never allocated again, whatever prefix would wear it: the identifier lint and `nihil-corpus` both refuse a hex listed here. Until Nihil first runs, a replaced requirement is removed rather than superseded and leaves no Changelog entry behind, so this list is what keeps its hex spent."
+provenance O-c27f52
+columns identifier retired reason
+headers "Identifier" "Retired" "Why"
+entry identifier="`N-model-f694bd`" retired="2026-09-25" {
+    reason "Explained a subject's closure by a reference scan over every path its text names, which is not how Nix behaves. Replaced by `N-model-f26149`."
+}
+entry identifier="`C-f6da94`" retired="2026-11-01" {
+    reason "Required a replacement key to be published in a commit signed by the key it replaces; aligned with the other books on a commit signed with the author's SSH commit-signing key. Replaced by `C-0c2dce`."
+}

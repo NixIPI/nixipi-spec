@@ -1,0 +1,116 @@
+{
+  "columns": [
+    "identifier",
+    "replaced"
+  ],
+  "description": "Every identifier removed from the book. Its hex is never allocated again.",
+  "entry": [
+    {
+      "identifier": "A-ids-b302a5",
+      "replaced": "A-ids-e92aa2"
+    },
+    {
+      "identifier": "A-project-fd4e2d",
+      "replaced": "A-project-7f6b52"
+    },
+    {
+      "identifier": "A-nix-376f37",
+      "replaced": "A-nix-47ff9d"
+    },
+    {
+      "identifier": "A-project-1700e5",
+      "replaced": "A-project-8a8b9c"
+    },
+    {
+      "identifier": "A-cli-6e2edf",
+      "replaced": "A-cli-984011"
+    },
+    {
+      "identifier": "A-cli-d77d92",
+      "replaced": "A-cli-f02792"
+    },
+    {
+      "identifier": "A-cli-960a25",
+      "replaced": "A-cli-d719b2"
+    },
+    {
+      "identifier": "A-corpus-747ccf",
+      "replaced": "A-corpus-e5c1c4"
+    },
+    {
+      "identifier": "A-corpus-665325",
+      "replaced": [
+        "A-corpus-c58fb0",
+        "A-corpus-9f200b"
+      ]
+    },
+    {
+      "identifier": "A-corpus-6aae80",
+      "replaced": "A-corpus-b10633"
+    },
+    {
+      "identifier": "A-corpus-19db4b",
+      "replaced": "A-corpus-edfa1e"
+    },
+    {
+      "identifier": "A-corpus-fa76ca",
+      "replaced": "A-corpus-46f639"
+    },
+    {
+      "identifier": "A-excerpt-cd4df6",
+      "replaced": "A-excerpt-256804"
+    },
+    {
+      "identifier": "A-excerpt-9921bf",
+      "replaced": "A-excerpt-43726e"
+    },
+    {
+      "identifier": "A-render-8dcd0d",
+      "replaced": [
+        "A-render-a510ba",
+        "A-render-9523c4"
+      ]
+    },
+    {
+      "identifier": "A-project-a02153",
+      "replaced": "A-project-c8ff61"
+    },
+    {
+      "identifier": "O-51ef88",
+      "replaced": "Q-5dca89"
+    },
+    {
+      "identifier": "A-render-a510ba",
+      "replaced": [
+        "A-render-5a841b",
+        "A-render-f0e111"
+      ]
+    },
+    {
+      "identifier": "A-theme-3d39ec",
+      "replaced": "A-theme-9a12d7"
+    },
+    {
+      "identifier": "A-corpus-98de21",
+      "replaced": "A-corpus-c6c2af"
+    },
+    {
+      "identifier": "A-corpus-5d9b7b"
+    },
+    {
+      "identifier": "A-nix-69ff7b",
+      "replaced": "A-nix-fbfb75"
+    },
+    {
+      "identifier": "D-ccf5e0"
+    }
+  ],
+  "headers": [
+    "Identifier",
+    "Replaced by"
+  ],
+  "provenance": {
+    "key": "O-c27f52"
+  },
+  "title": "Retired identifiers"
+}

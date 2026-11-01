@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Acta contributors
+ */
+
+title "Retired identifiers"
+description "Every identifier removed from the book. Its hex is never allocated again."
+provenance O-c27f52
+columns identifier replaced
+headers "Identifier" "Replaced by"
+entry identifier="A-ids-b302a5" replaced="A-ids-e92aa2"
+entry identifier="A-project-fd4e2d" replaced="A-project-7f6b52"
+entry identifier="A-nix-376f37" replaced="A-nix-47ff9d"
+entry identifier="A-project-1700e5" replaced="A-project-8a8b9c"
+entry identifier="A-cli-6e2edf" replaced="A-cli-984011"
+entry identifier="A-cli-d77d92" replaced="A-cli-f02792"
+entry identifier="A-cli-960a25" replaced="A-cli-d719b2"
+entry identifier="A-corpus-747ccf" replaced="A-corpus-e5c1c4"
+entry {
+    identifier "A-corpus-665325"
+    replaced "A-corpus-c58fb0" "A-corpus-9f200b"
+}
+entry identifier="A-corpus-6aae80" replaced="A-corpus-b10633"
+entry identifier="A-corpus-19db4b" replaced="A-corpus-edfa1e"
+entry identifier="A-corpus-fa76ca" replaced="A-corpus-46f639"
+entry identifier="A-excerpt-cd4df6" replaced="A-excerpt-256804"
+entry identifier="A-excerpt-9921bf" replaced="A-excerpt-43726e"
+entry {
+    identifier "A-render-8dcd0d"
+    replaced "A-render-a510ba" "A-render-9523c4"
+}
+entry identifier="A-project-a02153" replaced="A-project-c8ff61"
+entry identifier="O-51ef88" replaced="Q-5dca89"
+entry {
+    identifier "A-render-a510ba"
+    replaced "A-render-5a841b" "A-render-f0e111"
+}
+entry identifier="A-theme-3d39ec" replaced="A-theme-9a12d7"
+entry identifier="A-corpus-98de21" replaced="A-corpus-c6c2af"
+entry identifier="A-corpus-5d9b7b"
+entry identifier="A-nix-69ff7b" replaced="A-nix-fbfb75"
+entry identifier="D-ccf5e0"

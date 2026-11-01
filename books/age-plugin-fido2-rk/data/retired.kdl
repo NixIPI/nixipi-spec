@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & age-plugin-fido2-rk contributors
+ */
+
+title "Retired identifiers"
+description "Every identifier removed from the book. Its hex is never allocated again."
+columns identifier replaced
+headers "Identifier" "Replaced by"

@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileContributor: Jaxxen & age-plugin-fido2-rk contributors
+
+[book]
+title = "age-plugin-fido2-rk"
+description = "Specification for age-plugin-fido2-rk, an age plugin backed by resident FIDO2 credentials"
+authors = ["Jaxxen"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[preprocessor.acta]
+before = ["links"]
+
+[output.html]
+default-theme = "ayu"
+preferred-dark-theme = "ayu"
+additional-css = ["theme/acta.css", "theme/fido2-rk.css"]
+additional-js = ["theme/acta.js", "theme/spikes.js"]
+git-repository-url = "https://gitlab.com/nixipi/nixipi-spec"
+# GitLab is a Font Awesome *brands* icon, so it needs the fab prefix.
+git-repository-icon = "fab-gitlab"
+edit-url-template = "https://gitlab.com/nixipi/nixipi-spec/-/edit/main/books/age-plugin-fido2-rk/{path}"
+
+[output.html.search]
+enable = true
+limit-results = 30

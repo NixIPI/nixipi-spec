@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "provider",
+    "names",
+    "v1"
+  ],
+  "description": "Provider names Nihil holds for a provider that does not exist yet. Each is a legal `configuredBy` value that fails the build as unimplemented in v1, so a configuration naming one is never silently managed by something else. Where a provider has several names they are one owner, reserved alike. Any other `$<provider>` name is accepted.",
+  "entry": [
+    {
+      "names": "`$nixipi`",
+      "provider": "NixIPI",
+      "v1": "Reserved. Fails the build as unimplemented."
+    },
+    {
+      "names": "`$terraform`, `$opentofu`, `$tofu`, `$tf`",
+      "provider": "Terraform and OpenTofu",
+      "v1": "Reserved. Fails the build as unimplemented."
+    },
+    {
+      "names": "`$system-manager`",
+      "provider": "system-manager",
+      "v1": "Reserved. Fails the build as unimplemented."
+    }
+  ],
+  "headers": [
+    "Provider",
+    "Named by",
+    "In v1"
+  ],
+  "provenance": {
+    "key": "Q-c65689"
+  },
+  "title": "Reserved providers"
+}

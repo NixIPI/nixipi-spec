@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "Commit scopes"
+description "Commit subjects take the form `scope[(sub[, sub]...)][, scope...][!]: imperative lowercase summary`. Every scope must appear below; CI lints against this file. Specification changes use `docs(<area>)`, where the area is one of the requirement areas — bare `docs` is the book's own machinery. The documents at the repository root carry a sub-scope of their own, so a change to the rules is never filed as a change to the book. Several sub-scopes go in one pair of parentheses, and a scope appears at most once in each form: `docs(claude, contributing)`, never `docs(claude), docs(contributing)`. CI checks the scope; what stands in parentheses after it is convention, and stays that way while the parts it would name are still being built."
+provenance O-83c864
+columns scope kind covers
+headers "Scope" "Kind" "Covers"
+entry kind="area" scope="model" {
+    covers "Specification and implementation of the core model"
+}
+entry kind="area" scope="config" {
+    covers "Configuration ownership, interchange format, policy compiler"
+}
+entry kind="area" scope="policy" {
+    covers "Policy semantics, tiers, zero, closures, the lock file"
+}
+entry covers="Namespaces, cgroups, seccomp, UID mapping" kind="area" scope="isolation"
+entry covers="Paths, system sets, devices, network, limits" kind="area" scope="provision"
+entry covers="D-Bus, portals, PipeWire, XWayland" kind="area" scope="session"
+entry covers="Layout, zoom, focus, workspaces, input" kind="area" scope="compositor"
+entry kind="area" scope="shell" {
+    covers "Native components, widgets, placements, trust chrome"
+}
+entry covers="Presentation seam, backends, quality tiers" kind="area" scope="renderer"
+entry kind="area" scope="lifecycle" {
+    covers "Greeter, lock, autostart, crash recovery, control"
+}
+entry covers="Prerequisites, assertions, deployment" kind="area" scope="system"
+entry kind="repo" scope="docs" {
+    covers "The book's machinery; `docs(<area>)` for specification changes"
+}
+entry kind="document" scope="docs(claude)" {
+    covers "`CLAUDE.md`, the rules an assistant works under here"
+}
+entry covers="`CONTRIBUTING.md`, the same ground for people" kind="document" scope="docs(contributing)"
+entry kind="document" scope="docs(plan)" {
+    covers "`PLAN.md`, build order, milestones and what is still undecided"
+}
+entry covers="`README.md`, the front page" kind="document" scope="docs(readme)"
+entry kind="document" scope="docs(security)" {
+    covers "`SECURITY.md`, the reporting key and how to report. The disclosure process itself is specified in the book."
+}
+entry covers="Repository metadata, ignore rules, attributes" kind="repo" scope="git"
+entry covers="Nix flake, packages, devshell, checks" kind="repo" scope="flake"
+entry covers="Pipeline configuration" kind="repo" scope="ci"
+entry kind="repo" scope="theme" {
+    covers "Book styling, provenance presentation, the AI notice"
+}
+entry covers="The data-layer mdBook preprocessor" kind="repo" scope="preprocessor"
+entry covers="Lint and helper scripts" kind="repo" scope="scripts"

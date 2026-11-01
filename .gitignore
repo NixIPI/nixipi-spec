@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+
+/result
+/result-*
+/public
+/books/*/book
+.direnv/
+
+# Claude Code per-machine permissions. Personal by design.
+.claude/settings.local.json

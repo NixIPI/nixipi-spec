@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & Nihil contributors
+ */
+
+title "Limit breach responses"
+description "Declared per limit. Detection is the sensible default posture."
+provenance O-0fa21e
+columns response effect
+headers "Response" "Effect"
+entry effect="Log and surface the breach; take no action" response="report"
+entry effect="Reject the request that would exceed the limit" response="refuse"
+entry response="kill-surface" {
+    effect "Destroy the offending surface, leaving the subject running"
+}
+entry response="terminate" {
+    effect "Tear down the subject. For things you do not trust."
+}

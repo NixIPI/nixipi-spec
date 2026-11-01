@@ -1,0 +1,13 @@
+{
+  "columns": [
+    "identifier",
+    "replaced"
+  ],
+  "description": "Every identifier removed from the book. Its hex is never allocated again.",
+  "entry": [],
+  "headers": [
+    "Identifier",
+    "Replaced by"
+  ],
+  "title": "Retired identifiers"
+}
