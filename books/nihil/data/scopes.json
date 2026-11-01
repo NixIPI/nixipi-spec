@@ -115,6 +115,11 @@
       "covers": "Lint and helper scripts",
       "kind": "repo",
       "scope": "scripts"
+    },
+    {
+      "covers": "A commit that touches the whole repository",
+      "kind": "repo",
+      "scope": "all"
     }
   ],
   "headers": [

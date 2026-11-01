@@ -37,6 +37,12 @@ stale; the books are the specifications.
 - The GitHub mirrors, none of which exist yet: `github.com/nixipi/nixipi-spec`
   and `github.com/nixipi/acta`, then Nihil's and the plugin's once they are
   hosted. README.md and AGENTS.md name a mirror once it exists.
+- acta-mcp, the next iteration of Acta, and with it linked prose: every block
+  of AI-written prose links to a statement Acta provides, paragraph by
+  paragraph, even where it states no requirement, and no AI-written prose is
+  exempt. As with unconfirmed derived statements, a book can choose to fail CI
+  on unlinked prose. Decided in the conversation whose corpus is
+  `corpus/2026-10-23-dd2adbc3.kdl`, and quoted when acta-mcp's book is written.
 - Where the site is published. Before the move, Nihil's pipeline deployed its
   book to Cloudflare Pages with `wrangler pages deploy`, taking
   `CF_PAGES_PROJECT`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as

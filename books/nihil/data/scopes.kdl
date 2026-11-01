@@ -47,3 +47,4 @@ entry kind="repo" scope="flake" {
 }
 entry covers="Pipeline configuration" kind="repo" scope="ci"
 entry covers="Lint and helper scripts" kind="repo" scope="scripts"
+entry covers="A commit that touches the whole repository" kind="repo" scope="all"

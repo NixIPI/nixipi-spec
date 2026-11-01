@@ -528,6 +528,18 @@ entry "2026-11-01T22:56:25.530Z" {
     }
 }
 
+entry "2026-11-01T23:37:27.623Z" {
+    text #"""
+        <!-- attach -->
+        > The title below uses only scopes from that table, so Nihil’s scope lint will accept it. It can’t use all
+
+        add all
+        """#
+    quote Q-a4e6bc confidence=confirmed {
+        excerpt "[...] add all"
+    }
+}
+
 derived D-3d6b2c confidence=confirmed {
     statement #"""
         Each prerequisite is checked by one side.
