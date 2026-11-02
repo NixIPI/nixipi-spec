@@ -21,7 +21,7 @@ stale; the books are the specifications.
        runner exists.
 7. [x] Acta's repository, then Nihil's, drop their books and take the NixIPI
        spec as an input.
-8. [ ] `age-plugin-fido2-rk-spec` removed, and `age-plugin-fido2-rk` recreated
+8. [x] `age-plugin-fido2-rk-spec` removed, and `age-plugin-fido2-rk` recreated
        as the implementation.
 
 ## Later
