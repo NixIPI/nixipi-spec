@@ -19,8 +19,8 @@ stale; the books are the specifications.
 5. [x] The first commit, holding all three books (the user).
 6. [x] `nixipi/nixipi-spec` on GitLab; no pipeline until the NixIPI group
        runner exists.
-7. [ ] Acta's repository (done), then Nihil's, drop their books and take the
-       NixIPI spec as an input.
+7. [x] Acta's repository, then Nihil's, drop their books and take the NixIPI
+       spec as an input.
 8. [ ] `age-plugin-fido2-rk-spec` removed, and `age-plugin-fido2-rk` recreated
        as the implementation.
 
@@ -34,9 +34,9 @@ stale; the books are the specifications.
 - A core shared between books, cited across them.
 - Named subsets of a book's requirements, such as a minimal Nihil.
 - The NixIPI group runner, and the pipeline rules restored.
-- The GitHub mirrors, none of which exist yet: `github.com/nixipi/nixipi-spec`
-  and `github.com/nixipi/acta`, then Nihil's and the plugin's once they are
-  hosted. README.md and AGENTS.md name a mirror once it exists.
+- The GitHub mirrors, none of which exist yet: `github.com/nixipi/nixipi-spec`,
+  `github.com/nixipi/acta` and `github.com/nixipi/nihil`, then the plugin's
+  once it is hosted. README.md and AGENTS.md name a mirror once it exists.
 - acta-mcp, the next iteration of Acta, and with it linked prose: every block
   of AI-written prose links to a statement Acta provides, paragraph by
   paragraph, even where it states no requirement, and no AI-written prose is
