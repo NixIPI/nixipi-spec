@@ -15,7 +15,7 @@ file key for.
 
 <!-- provenance pending -->
 
-**RK-ctap-50c0e6** — To wrap a file key for a symmetric recipient, the plugin:
+**RK-ctap-9d3d7c** — To wrap a file key for a symmetric recipient, the plugin:
 
 1. checks that the recipient's platform set includes the platform it is running
    on, and refuses before any device call otherwise (see [Platform
@@ -26,7 +26,7 @@ file key for.
    require it (see [User verification](user-verification.md));
 4. draws a fresh 32-byte salt and sends `authenticatorGetAssertion` naming
    exactly the recipient's credential, with `up = true`, `hmac-secret` with that
-   salt, and a random clientDataHash;
+   salt as both of its salts, and a random clientDataHash;
 5. verifies the assertion as [Binding at
    encryption](../format/symmetric.md#binding-at-encryption) requires, and
    checks that the returned `user.id` is valid and that its flags byte equals
@@ -60,10 +60,10 @@ requests during encryption as during decryption. When the client cannot carry a
 prompt the plugin needs, it fails immediately with an error saying symmetric
 recipients need a client that supports plugin prompts during encryption.
 
-Pending spike [`encrypt-prompts`](../reference/spikes.md#encrypt-prompts):
-confirms that age, rage and sops — including `sops edit` on save and `sops
-updatekeys` — pass the plugin's messages, PIN requests and confirmations through
-while encrypting.
+Spike [`encrypt-prompts`](../reference/spikes.md#encrypt-prompts) found age
+1.3.2 and rage 0.11.4 passing the plugin's messages, PIN requests and
+confirmations through while encrypting, and sops 3.13.3 passing PIN requests and
+confirmations but no messages.
 
 ## Cancellation
 

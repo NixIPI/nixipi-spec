@@ -21,24 +21,26 @@ last column are normative; this table collects them for implementers.
 | Stanza version argument | `1` | [Stanzas](../format/stanzas.md#encoding) |
 | Stanza UV argument | `uv` or `up` | [Stanzas](../format/stanzas.md#encoding) |
 | hmac-secret salt | `SHA-256("age-plugin-fido2-rk/v1/salt")` | [Key derivation](../format/key-derivation.md#the-salt) |
-| PQ HKDF info | `"age-plugin-fido2-rk/v1/mlkem768x25519/flags=<hh>"` (flags as two lowercase hex digits) | [Key derivation](../format/key-derivation.md#derivation) |
-| Classic HKDF info | `"age-plugin-fido2-rk/v1/x25519/flags=<hh>"` | [Key derivation](../format/key-derivation.md#derivation) |
+| mlkem1024p384 HKDF info | `"age-plugin-fido2-rk/v1/mlkem1024p384/flags=<hh>"` (flags as two lowercase hex digits) | [Key derivation](../format/key-derivation.md#derivation) |
+| mlkem1024p384 HPKE suite | KEM `0x0051` (ML-KEM-1024 with P-384), KDF HKDF-SHA384, AEAD AES-256-GCM, base mode | [Stanzas](../format/stanzas.md#encoding) |
+| mlkem1024p384 HPKE info | `"age-plugin-fido2-rk/v1/mlkem1024p384/file-key"` | [Stanzas](../format/stanzas.md#encoding) |
+| mlkem768x25519 HKDF info | `"age-plugin-fido2-rk/v1/mlkem768x25519/flags=<hh>"` | [Key derivation](../format/key-derivation.md#derivation) |
+| X25519 HKDF info | `"age-plugin-fido2-rk/v1/x25519/flags=<hh>"` | [Key derivation](../format/key-derivation.md#derivation) |
 | makeCredential clientDataHash | `SHA-256("age-plugin-fido2-rk/v1/attest" ‖ user.id)` | [Policy](../attestation/policy.md#replay) |
 | getAssertion clientDataHash | `SHA-256("age-plugin-fido2-rk/v1/assert" ‖ 32 random bytes)` | [Decrypting](../authenticator/decrypt.md#asking-the-authenticator) |
 | Flag bit 0 (`0x01`) | UV required | [Credentials](../format/credentials.md#flags) |
 | Flag bit 1 (`0x02`) | attested | [Credentials](../format/credentials.md#flags) |
-| Flag bit 2 (`0x04`) | `Windows` | [Credentials](../format/credentials.md#flags) |
-| Flag bit 3 (`0x08`) | classic X25519 | [Credentials](../format/credentials.md#flags) |
-| Flag bit 4 (`0x10`) | `macOS` (reserved) | [macOS](../platforms/macos.md) |
-| Flag bit 5 (`0x20`) | symmetric | [Symmetric credentials](../format/symmetric.md) |
+| Flag bit 2 (`0x04`) | `Windows` (reserved) | [Windows](../platforms/windows.md) |
+| Flag bit 3 (`0x08`) | `macOS` (reserved) | [macOS](../platforms/macos.md) |
+| Flag bits 4–5 (`0x30`) | kind: `0x00` mlkem1024p384, `0x10` mlkem768x25519, `0x20` X25519, `0x30` symmetric | [Credentials](../format/credentials.md#flags) |
 | Flag bits 6–7 | reserved, zero | [Credentials](../format/credentials.md#flags) |
 | Symmetric HKDF info | `"age-plugin-fido2-rk/v1/symmetric/flags=<hh>"` | [Symmetric credentials](../format/symmetric.md#derivation) |
 | Symmetric stanza | `-> fido2-rk 1 <uv\|up> sym <salt>`, 32-byte ChaCha20-Poly1305 body, all-zero nonce | [Symmetric credentials](../format/symmetric.md#the-stanza) |
 | Symmetric recipient algorithm byte | `0x01` ES256, `0x02` EdDSA, `0x03` ES384 | [Symmetric credentials](../format/symmetric.md#the-recipient) |
 | Platform-set order | `macOS`, `Windows`, `Linux` | [Credentials](../format/credentials.md#platform-set) |
-| Recipient label (PQ) | `postquantum` | [Recipients](../format/recipients.md#labels) |
+| Recipient label (both post-quantum kinds and symmetric) | `postquantum` | [Recipients](../format/recipients.md#labels) |
 | Fingerprint | `fp:` + first 16 bytes of SHA-256(recipient) as 8 groups of 4 lowercase hex digits | [Recipients](../format/recipients.md#fingerprint) |
-| Display name | `[<label> - ]Age - <Linux\|Win+Linux> - <PQ\|X25519\|Sym>[ - no-UV]` | [Credentials](../format/credentials.md#userdisplayname) |
+| Display name | `[<label> - ]Age - Linux - <PQ1024\|PQ768\|X25519\|Sym>[ - no-UV]` | [Credentials](../format/credentials.md#userdisplayname) |
 | Display-name limit | 64 bytes | [Credentials](../format/credentials.md#userdisplayname) |
 | Label limit | 25 bytes, optional | [Credentials](../format/credentials.md#username) |
 | `user.id` layout | version, flags, 14 random bytes, creation day (2 bytes), platform set | [Credentials](../format/credentials.md#userid) |

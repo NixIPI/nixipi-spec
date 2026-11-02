@@ -38,8 +38,12 @@ limits what a compromised dependency could do.
 **RK-host-f030ea** — On a kernel without Landlock, the plugin continues
 unsandboxed and says so in its debug output.
 
-Pending spike [`landlock`](../reference/spikes.md#landlock): confirms the
-ruleset applies to every thread and that hidraw I/O still works inside it.
+Spike [`landlock`](../reference/spikes.md#landlock) found the dev kernel at
+Landlock ABI 10, with `LANDLOCK_RESTRICT_SELF_TSYNC` restricting every thread.
+hidraw I/O works inside it: the dev key's node, opened after the ruleset was
+applied, answered CTAPHID INIT and getInfo. Where the ruleset also
+handles device ioctls (ABI 5 and later), its rules for `/dev/hidraw*` and
+`/dev/tty` allow them: the PIN prompt turns off echo with one.
 
 ## Test-only code
 

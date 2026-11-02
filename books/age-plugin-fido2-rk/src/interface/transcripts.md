@@ -9,11 +9,11 @@ The text of each interaction. These are the targets of the golden tests (see
 
 <!-- provenance pending -->
 
-**RK-cli-e25e74** — Each transcript below is normative for its lines, their
+**RK-cli-ee6feb** — Each transcript below is normative for its lines, their
 order, and their wording, except: device names, paths, counts, dates, versions,
-labels, recipients and fingerprints vary with the run; the `age: fido2-rk:`
-prefix is age's own and is normalized; and long recipients are shortened here
-with `…`.
+labels, recipients and fingerprints vary with the run; whatever prefix the
+client puts on a plugin message is normalized to `age: fido2-rk: `; and long
+recipients are shortened here with `…`.
 
 **RK-cli-288114** — Every transcript in this chapter has a golden test, and the
 golden tests cover nothing this chapter does not show.
@@ -23,7 +23,7 @@ golden tests cover nothing this chapter does not show.
 ```
 $ age-plugin-fido2-rk generate --name laptop
 using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-display name: "laptop - Age - Linux - PQ"
+display name: "laptop - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
@@ -35,9 +35,9 @@ fp: 9f3a 1c4e 77b0 2d8a e51c 06fb 3a92 c4d1
 
 decrypt with:   age -d -j fido2-rk FILE
 sops key line:  export SOPS_AGE_KEY=AGE-PLUGIN-FIDO2-RK-1PE25CT
-backup:         this key is the only copy of this credential. Add a second key
+backup:         this key is the only copy of this credential; add a second key
                 (age-plugin-fido2-rk generate on another YubiKey) or an offline
-                age1pq1… recipient, and encrypt to both.
+                age1pq1… recipient, and encrypt to both
 ```
 
 ## generate without --name
@@ -46,7 +46,7 @@ backup:         this key is the only copy of this credential. Add a second key
 $ age-plugin-fido2-rk generate
 label (optional, up to 25 bytes):
 using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-display name: "Age - Linux - PQ"
+display name: "Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
@@ -62,7 +62,7 @@ A credential without a label is named by a credential-ID prefix.
 ```
 $ age-plugin-fido2-rk generate --name travel
 using Yubico YubiKey Bio Series - FIDO Edition (/dev/hidraw5)
-display name: "travel - Age - Linux - PQ"
+display name: "travel - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 scan your fingerprint…
 attestation: Yubico YubiKey Bio Series (fw 5.7.4) ✓
@@ -78,9 +78,10 @@ No "PIN", and no "touch your key" after the scan.
 ## generate --no-uv
 
 ```
-$ age-plugin-fido2-rk generate --name ci-touch --no-uv --classic
+$ age-plugin-fido2-rk generate --name ci-touch --no-uv --kem x25519
 warning: --no-uv means anyone holding this key can decrypt with a touch alone
-         <the finding of spike silent-hmac goes here>
+         a touch is still needed: a YubiKey 5 (firmware 5.8.0) refuses hmac-secret
+         without one; other keys may differ
 continue? [y/N] y
 using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
 display name: "ci-touch - Age - Linux - X25519 - no-UV"
@@ -98,25 +99,6 @@ fp: 2e8f a4c3 6d09 b71e 58fa 0c3d e692 47a1
 The PIN is asked for even here, because creating a resident credential requires
 it. The second touch derives the touch-only secret (see [Generating a
 credential](../authenticator/generate.md#obtaining-the-secret)).
-
-## generate --windows
-
-```
-$ age-plugin-fido2-rk generate --name travel --windows
-warning: this credential's secret will be exposed to Windows, which lacks this
-         plugin's memory protections. Encrypt to it only what you need on
-         Windows. Any Windows program can ask your key for any credential given
-         your touch and PIN: if a Windows prompt ever names a credential with
-         "Age - Linux", refuse it. For full isolation, use a separate key.
-continue? [y/N] y
-…
-✓ created "travel" (83 slots left)
-
-age1fido2-rk1qvqs…p0d3ks
-fp: c7d1 52aa 0f9e 3b46 d8e0 61c2 9a7f 15bd
-pinned identity (use this on Windows):
-AGE-PLUGIN-FIDO2-RK-1…
-```
 
 ## generate --symmetric
 
@@ -150,7 +132,7 @@ age: error: incompatible recipients: can't mix post-quantum and classic recipien
 ```
 $ age -r age1fido2-rk1qyp…k3m8sa -o vault.age notes.txt
 age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
 age: fido2-rk: touch your key…
 ```
 
@@ -169,10 +151,21 @@ decrypting any other.
 ```
 $ age -d -j fido2-rk notes.age
 age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
 age: fido2-rk: touch your key…
 my secret notes
 ```
+
+## Decrypting a file for a touch-only and a PIN-protected credential
+
+```
+$ age -d -j fido2-rk shared.age
+age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
+age: fido2-rk: touch your key to read touch-only credentials…
+my shared notes
+```
+
+The touch-only credential opened the file, so the PIN was never asked for.
 
 ## Decrypting on a Bio, with a missed finger
 
@@ -191,7 +184,7 @@ my secret notes
 $ age -d -j fido2-rk notes.age
 age: fido2-rk: 2 keys found; touch the key you want to use…
 age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
 age: fido2-rk: touch your key…
 my secret notes
 ```
@@ -220,10 +213,9 @@ age: error: no identity matched any of the recipients
 $ age-plugin-fido2-rk list
 PIN: ••••••
 LABEL      CREATED     AGE    UV   KEM     PLATFORMS       ATTESTED  CRED-ID
-laptop     2026-10-18  2d     yes  PQ      Linux           yes       9f3a1c…
-travel     2026-10-18  2d     yes  PQ      Windows+Linux   yes       2b77e0…
+laptop     2026-10-18  2d     yes  PQ1024  Linux           yes       9f3a1c…
 ci-touch   2025-03-02  1y 7m  no   X25519  Linux           yes       41be07…
--          2026-10-20  0d     yes  PQ      Linux           yes       7c2e90…
+-          2026-10-20  0d     yes  PQ1024  Linux           yes       7c2e90…
 83 of 100 slots free
 ```
 
@@ -251,9 +243,9 @@ touch your key…
 laptop   ✓ matches attested recipient (from ~/infra/.sops.yaml)
   fp: 9f3a 1c4e 77b0 2d8a e51c 06fb 3a92 c4d1
   age1fido2-rk1qvqs…3xk9w2
-travel   no match in ~/infra/.sops.yaml
-  fp: c7d1 52aa 0f9e 3b46 d8e0 61c2 9a7f 15bd
-  age1fido2-rk1qvqs…p0d3ks
+7c2e90…  no match in ~/infra/.sops.yaml
+  fp: 5e08 b3f1 9c27 d460 1a8e 7f35 c2b9 0d6e
+  age1fido2-rk1qvqs…m7h4ty
 ```
 
 ## delete
@@ -280,10 +272,11 @@ AGE-PLUGIN-FIDO2-RK-1PE25CT
 
 $ export SOPS_AGE_KEY=AGE-PLUGIN-FIDO2-RK-1PE25CT
 $ sops edit secrets.yaml
-age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
-age: fido2-rk: touch your key…
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
 ```
+
+sops shows none of the plugin's messages, so the PIN prompt is all that appears
+before the editor opens.
 
 ## Errors
 
@@ -293,7 +286,7 @@ describe the action (see [Messages and errors](messages.md)).
 ```
 $ age-plugin-fido2-rk generate
 error: Yubico YubiKey OTP+FIDO+CCID has no PIN set and no fingerprint enrolled
-hint:  set a PIN with `ykman fido access change-pin`, or pass --no-uv (not recommended)
+hint:  set a PIN with `ykman fido access change-pin`
 ```
 
 ```
@@ -317,8 +310,8 @@ hint:  turn off alwaysUv with `ykman fido config toggle-always-uv`
 $ age -d -j fido2-rk notes.age
 age: fido2-rk: 3 PIN tries left before the key's PIN locks for good
 confirm another PIN attempt? [y/N] y
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
-age: fido2-rk: wrong PIN (2 tries left). A blocked FIDO PIN can only be fixed by a reset, which destroys every credential and every file encrypted only to them
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
+age: fido2-rk: wrong PIN (2 tries left); a blocked FIDO PIN can only be fixed by a reset, which destroys every credential and every file encrypted only to them
 ```
 
 ```
@@ -333,12 +326,11 @@ error: attestation failed: certificate chain does not reach a trusted root; the 
 hint:  if this is a genuine key from another vendor, pass --attestation-roots FILE; to skip the check, pass --no-attestation
 ```
 
-## Windows refusals
-
 ```
-C:\> age -d -j fido2-rk notes.age
-age: fido2-rk: on Windows, only a pinned identity of a Windows credential can be used
-hint:  on Linux, run `age-plugin-fido2-rk pinned-identities` and use the Windows+Linux one here
+$ age-plugin-fido2-rk generate --name laptop
+…
+error: the key returned different outputs for the same salt; the new credential was deleted (possible relay between this computer and the key)
+hint:  plug the key in directly, without a hub or adapter you do not trust, and run generate again
 ```
 
 ## A build without runtimesecret

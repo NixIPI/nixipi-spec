@@ -21,8 +21,14 @@ The identity is a constant — the same for every user and key, and not secret �
 so it can live in a shell profile or be committed. Nothing per-device has to be
 stored, which keeps the "no identity file" goal intact for sops.
 
-Pending spike [`sops-pin`](../reference/spikes.md#sops-pin): confirms that sops
-3.10 or later passes the plugin's PIN prompt through to the terminal.
+Spike [`sops-pin`](../reference/spikes.md#sops-pin) found sops 3.13.3 passing
+the plugin's PIN prompt and confirmations through to the terminal. It shows none
+of the plugin's messages, not even with `--verbose`, so under sops nothing says
+"touch your key".
+
+**RK-integ-f41d8f** — The README states that sops shows none of the plugin's
+messages: under sops the PIN prompt is what names the touch, and a touch-only
+credential's request shows only as the key blinking.
 
 **RK-integ-b8db5d** — With other identities in the same variable, the README
 recommends listing native age keys before the plugin's identity, so files those
@@ -48,12 +54,12 @@ age's `postquantum` label check never spans the keys of a `.sops.yaml`. The
 README states that a post-quantum recipient next to classic ones protects a file
 only as well as the weakest of them.
 
-Pending spike [`sops-pin`](../reference/spikes.md#sops-pin) also confirms the
-per-recipient wrapping, which this statement relies on.
+Spike [`sops-pin`](../reference/spikes.md#sops-pin) found sops 3.13.3 wrapping
+the data key separately for each recipient, which this statement relies on.
 
-**RK-integ-059e36** — Encrypting with sops to a plugin recipient needs the
-plugin on `PATH` wherever sops encrypts, including `sops edit` and `sops
-updatekeys`. Native recipients remove that need for encryptors who cannot
+**RK-integ-2b86eb** — Encrypting with sops to a plugin recipient needs the
+plugin on `PATH` wherever sops wraps a data key: `sops encrypt`, `sops
+updatekeys`, and `sops edit` creating a new file. Native recipients remove that need for encryptors who cannot
 install the plugin.
 
 ## Symmetric recipients
@@ -62,10 +68,11 @@ install the plugin.
 
 <!-- provenance pending -->
 
-**RK-integ-ca49fe** — A [symmetric recipient](../format/symmetric.md) works in
-`.sops.yaml` only for people who hold its key: every encryption — `sops
-encrypt`, each save in `sops edit`, every `sops updatekeys` — asks for a touch
-and, for a UV credential, user verification. The README states this, and that
+**RK-integ-f434de** — A [symmetric recipient](../format/symmetric.md) works in
+`.sops.yaml` only for people who hold its key: `sops encrypt`, every `sops
+updatekeys`, and `sops edit` creating a new file ask for a touch and, for a UV
+credential, user verification. Saving an existing file in `sops edit` does not,
+because sops keeps its data key. The README states this, and that
 nobody else (a colleague, CI) can encrypt to it.
 
 ## Tests

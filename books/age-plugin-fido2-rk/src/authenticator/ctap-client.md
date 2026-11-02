@@ -29,6 +29,8 @@ That buys:
 
 {{#option O-a7f5ad}}
 
+{{#option O-3ddcbb}}
+
 <!-- provenance pending -->
 
 **RK-ctap-903519** — The plugin implements its own CTAP2 client, limited to what
@@ -43,15 +45,15 @@ are references for this implementation, not dependencies of it. A small client
 that does exactly what this book needs is a smaller supply chain for a security
 tool than a large, fast-moving one.
 
-**RK-ctap-0468c7** — The client implements these CTAP2 commands and no others:
+**RK-ctap-70a021** — The client implements these CTAP2 commands and no others:
 
 | Command | Used for |
 |---|---|
-| `authenticatorGetInfo` (0x04) | capabilities, options, AAGUID, firmware |
+| `authenticatorGetInfo` (0x04) | capabilities, options, AAGUID, firmware, free slots |
 | `authenticatorClientPIN` (0x06) | `getPINRetries`, `getUVRetries`, `getKeyAgreement`, `getPinUvAuthTokenUsingPinWithPermissions`, `getPinUvAuthTokenUsingUvWithPermissions` |
 | `authenticatorMakeCredential` (0x01) | `generate` |
 | `authenticatorGetAssertion` (0x02), `authenticatorGetNextAssertion` (0x08) | decrypting, `recipients`, `pinned-identities`, the `--no-uv` generate step |
-| `authenticatorCredentialManagement` (0x0A) | metadata, enumerate RPs and credentials, delete |
+| `authenticatorCredentialManagement` (0x0A) | enumerating and deleting this RP's credentials |
 | `authenticatorSelection` (0x0B) | choosing among several keys |
 
 **RK-ctap-8b0409** — The client implements the `hmac-secret`, `hmac-secret-mc`
@@ -83,7 +85,7 @@ Linux `/dev/hidraw*`.
 
 CTAPHID framing — `INIT`, `CBOR`, `CANCEL`, `KEEPALIVE`, `ERROR` on a channel
 allocated per open — is the transport's job. Keeping it behind an interface
-costs nothing now, and it is what a Windows backend, a future PC/SC or NFC
+costs nothing now, and it is what a future Windows backend, PC/SC or NFC
 transport, or a port to another codebase plugs into.
 
 **RK-ctap-a3a3c3** — The client never sends a request larger than the

@@ -34,9 +34,11 @@ its wording in a later release does not affect any existing credential's keys.
 <!-- provenance pending -->
 
 **RK-format-1ec65c** — Every encoding and derivation in this part has test
-vectors in `testdata/vectors/`, as language-agnostic JSON: hmac output and flags
-to seed or scalar, to recipient, to stanza; identity encodings; `user.id` and
-display-name encodings; platform-set rendering; symmetric sealing. They are part
+vectors in the conformance suite's `testdata/vectors/`
+(`conformance/age-plugin-fido2-rk/testdata/vectors/` in the NixIPI spec), as
+language-agnostic JSON: hmac output and flags to seed, key pair or scalar, to
+recipient, to stanza; identity encodings; `user.id` and display-name encodings;
+platform-set rendering; symmetric sealing. They are part
 of the [conformance suite](../engineering/conformance.md), generated
 independently of any implementation, and frozen with the format.
 

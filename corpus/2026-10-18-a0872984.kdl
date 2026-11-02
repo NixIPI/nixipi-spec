@@ -1704,6 +1704,97 @@ entry "2026-10-22T06:12:51.855Z" {
     }
 }
 
+entry "2026-10-23T03:09:43.716Z" {
+    question "Credentials: which statements do you confirm? Anything left unselected stays pending."
+    chosen "Relying party, creation" "user.id, flags, platforms" "user.name" "user.displayName"
+    text #"""
+        I did some research and found that mlkem1024p384 can be done natively with Go's `crypto/hpke`: `hpke.MLKEM1024P384()`. Given the way Age handles kem configuration (the lack thereof), and also given that this stronger kem can be used relatively trivially, and since we're already making an age plugin, I think it only makes sense to include kem options and have this one be the default. Public key would be 1665 bytes, which isn't drastically more than mlkem768x25519's 1216 bytes. Overkill? Yes—but it's free.
+
+        Also found out a caveat with age: without compromised secrets, regardless of the secrets' kems, age hard-caps the real security to 128 bits.
+
+        Adjustment to user.displayName: think on how we can better include the kem in the name. It's a valuable piece of information, but putting the whole "MLKEM1024P384" may be a bit much.
+
+        ...Much more has also been thought of out-of-band. Pause the MCQs and let me show you.
+        """#
+    option "Relying party, creation" {
+        description #"""
+            Every credential is created under the RP ID `age-plugin-fido2-rk`, with RP name `age-plugin-fido2-rk`.
+
+            The RP ID is not, and must never become, a registrable domain name.
+
+            A credential is created with `rk = true`, the `hmac-secret` extension enabled, and `pubKeyCredParams` listing ES256 (−7), EdDSA (−8) and ES384 (−35), in that order.
+
+            A UV credential is created with `credProtect = 3` (userVerificationRequired). A `--no-uv` credential is created with `credProtect = 1` (userVerificationOptional).
+            """#
+    }
+    option "user.id, flags, platforms" {
+        description #"""
+            A credential's `user.id` is, byte for byte:
+            | Offset | Length | Content |
+            |---|---|---|
+            | 0 | 1 | Format version, `0x01` |
+            | 1 | 1 | Flags (below) |
+            | 2 | 14 | Random bytes from a CSPRNG, fresh per credential |
+            | 16 | 2 | Creation date: days since 1970-01-01 UTC, big-endian unsigned |
+            | 18 | 5–19 | Platform set, ASCII (below) |
+
+            `generate` sets the creation date from the host clock. It is informational: `list` shows it so that credentials can be audited for rotation from the key alone, and no decision the plugin makes reads it.
+
+            The flags byte is defined bit by bit:
+            | Bit | Mask | Meaning when set |
+            |---|---|---|
+            | 0 | `0x01` | UV required: the secret is derived with user verification |
+            | 1 | `0x02` | Created with attestation, and the attestation verified |
+            | 2 | `0x04` | Platform set includes `Windows` |
+            | 3 | `0x08` | KEM is classic X25519 (clear: post-quantum `mlkem768x25519`) |
+            | 4 | `0x10` | Platform set includes `macOS` (reserved; never set in v1) |
+            | 5 | `0x20` | Symmetric: a fresh secret per file (see [Symmetric credentials](symmetric.md)) |
+            | 6–7 | `0xC0` | Reserved; zero |
+
+            The KEM, and whether the credential is symmetric, are properties of the credential: one credential produces exactly one recipient, of exactly one kind.
+
+            The plugin treats a credential as foreign, and skips it with a debug note, when its version byte is not `0x01`, when any reserved bit is set, when bit 4 is set (in v1), when bits 3 and 5 are both set, or when its platform set does not equal the rendering of its flag bits exactly.
+
+            The platform set is rendered from the flag bits: the members present, in the fixed order `macOS`, `Windows`, `Linux`, joined by `+`. `Linux` is always present.
+            """#
+    }
+    option "user.name" {
+        description #"""
+            A credential's `user.name` is its label when it has one, and is omitted when it does not. A label is valid UTF-8, has no control characters, is at most 25 bytes, and is unique among this RP's labeled credentials on the authenticator.
+
+            There is no default label. With `--name`, `generate` uses that label. Without it, `generate` asks for one when it has a terminal (`label (optional, up to 25 bytes):`), and an empty answer means no label. Without `--name` and without a terminal, the credential has no label.
+
+            A credential without a label is referred to by a prefix of its credential ID wherever a label would otherwise identify it.
+            """#
+    }
+    option "user.displayName" {
+        description #"""
+            A credential's `user.displayName` is, by default, `<label> - Age - <platform> - <KEM>`, followed by ` - no-UV` for a `--no-uv` credential. Without a label it is `Age - <platform> - <KEM>[ - no-UV]`, with no leading separator. `<KEM>` is `PQ`, `X25519`, or `Sym` for a [symmetric credential](symmetric.md); `<platform>` abbreviates the platform set:
+            | Platform set (`user.id`) | `<platform>` |
+            |---|---|
+            | `Linux` | `Linux` |
+            | `Windows+Linux` | `Win+Linux` |
+            | `macOS+Linux` | `mac+Linux` (not issued in v1) |
+            | `macOS+Windows+Linux` | `mac+Win+Linux` (not issued in v1) |
+
+            The display name is at most 64 bytes, so no authenticator truncates it. The label budget is 25 bytes for every credential: 64 bytes minus the longest suffix any platform set can produce, ` - Age - mac+Win+Linux - X25519 - no-UV` (39 bytes), as if macOS had been supported from the start.
+
+            `generate --display-name TEXT` replaces the whole display name with `TEXT` (valid UTF-8, no control characters, at most 64 bytes). In that case, and whenever it composes the default, `generate` notes that the display name can be changed later — with `--display-name` at creation or with tools such as ykman afterwards — and recommends keeping the technical details, because on Windows they are what tells a legitimate prompt from a suspicious one.
+
+            The display name is informational. Other tools can rename it, so no decision the plugin makes reads it; enforcement uses `user.id` alone.
+            """#
+    }
+    quote Q-e1df64 confidence=confirmed {
+        excerpt "I did some research and found that mlkem1024p384 can be done natively with Go's `crypto/hpke`: `hpke.MLKEM1024P384()`. Given the way Age handles kem configuration (the lack thereof), and also given that this stronger kem can be used relatively trivially, and since we're already making an age plugin, I think it only makes sense to include kem options and have this one be the default. Public key would be 1665 bytes, which isn't drastically more than mlkem768x25519's 1216 bytes. Overkill? Yes—but it's free. [...]"
+    }
+    quote Q-24a03d confidence=confirmed {
+        excerpt "[...] Also found out a caveat with age: without compromised secrets, regardless of the secrets' kems, age hard-caps the real security to 128 bits. [...]"
+    }
+    quote Q-5eb1af confidence=confirmed {
+        excerpt #"[...] Adjustment to user.displayName: think on how we can better include the kem in the name. It's a valuable piece of information, but putting the whole "MLKEM1024P384" may be a bit much. [...]"#
+    }
+}
+
 derived D-00d682 confidence=confirmed {
     statement "`c4` writes corpus files itself rather than through a serializer, so the author's words sit in the file unescaped wherever KDL allows: multi-line text as an indented raw block, text holding quotes or backslashes as a raw string. A string is written in a form only after that form is proven to parse back to the same text; otherwise it is fully escaped. Every write is read back whole and compared, and a write that would not reproduce its records is refused. An existing corpus file keeps its leading comment block. A new one opens with `corpus` → `header` from `c4.kdl`, which is where a book puts its license header. Timestamps are kept as the archive wrote them. Two timestamps are the same moment when they differ only in trailing zeros of their fractional seconds."
     time "2026-10-21T23:49:25.715Z"

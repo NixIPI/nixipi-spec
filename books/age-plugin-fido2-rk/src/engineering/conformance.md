@@ -15,7 +15,7 @@ implementation from the outside, as a black box.
 **RK-eng-573865** — The conformance suite consists of:
 
 - **test vectors** in `testdata/vectors/*.json`, produced by a generator in the
-  specification repository;
+  NixIPI spec;
 - **golden transcripts** in `testdata/transcripts/`, one per transcript in
   [Transcripts](../interface/transcripts.md), plus [Getting
   started](../guides/getting-started.md);
@@ -36,12 +36,15 @@ implementation's pipeline runs them from its pinned input.
 
 <!-- provenance pending -->
 
-**RK-eng-8d4232** — The vector generator computes every vector from this book's
+**RK-eng-6b57db** — The vector generator computes every vector from this book's
 definitions alone: the salt, HKDF derivations, bech32 encodings, `user.id` and
 display-name encodings, platform-set rendering, symmetric sealing, and the
 identity constants. Where a value needs an age primitive — the ML-KEM public key
 from a seed, for instance — the generator obtains it from a pinned `age` binary
-(`age-keygen -y` on the derived identity string), never from an implementation.
+(`age-keygen -y` on the derived identity string). Where it needs `mlkem1024p384`
+— the HPKE key pair from a seed, and the sealed stanza — it obtains it from an
+HPKE implementation pinned by the NixIPI spec's flake. Never from an
+implementation.
 
 **RK-eng-639f37** — Vectors are frozen with the format (see
 [Versioning](../format/versioning.md)). The specification's pipeline regenerates
@@ -84,9 +87,10 @@ hardening](../host/process-hardening.md#test-only-code)).
 
 <!-- provenance pending -->
 
-**RK-eng-9c21bc** — To be checked, an implementation's flake provides two
-packages: its release build, and a test build that honors the test seam. The
-harness takes both as inputs and needs nothing else from the implementation.
+**RK-eng-3e2027** — To be checked, an implementation's flake provides two
+packages: its release build as `packages.<system>.default`, and a test build
+that honors the test seam as `packages.<system>.test`. The harness takes both as
+inputs and needs nothing else from the implementation.
 
 ## Hardware
 

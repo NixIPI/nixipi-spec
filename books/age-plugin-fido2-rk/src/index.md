@@ -19,9 +19,9 @@ post-quantum by default, and anyone can encrypt to it.
 
 **This is a specification, not documentation of existing code.** The plugin is
 compiled from this book, and the executable from the plugin. The book lives in
-its own repository with the conformance suite that judges implementations;
-implementations live elsewhere and pin a revision of it. A behavior change lands
-here first, before anything implements it.
+the NixIPI spec, beside the conformance suite that judges implementations;
+implementations live in repositories of their own and pin a revision of it. A
+behavior change lands here first, before anything implements it.
 
 The test of the book is whether a competent implementer who never saw the
 conversations behind it could build a conformant plugin from these pages alone.
@@ -60,8 +60,8 @@ fails.
   genuine hardware.
 - **[Host security](host/index.md)** — what the plugin guarantees about the
   machine it runs on: no persistence, memory hygiene, a sandboxed process.
-- **[Platforms](platforms/index.md)** — Linux, and the narrower support for
-  Windows and (later) macOS.
+- **[Platforms](platforms/index.md)** — Linux, and what is reserved for Windows
+  and macOS after v1.
 - **[Interface](interface/index.md)** and
   **[Integrations](integrations/index.md)** — what a user types and sees, and
   how age, rage, sops and sops-nix fit in.
@@ -75,11 +75,13 @@ fails.
 
 ## Honesty
 
-The prose in this book was written with AI assistance from a recorded design
-conversation and reviewed by the author. It does not carry per-statement
-provenance: unlike some of its sibling projects, this book does not quote its
-decisions. The notice at the foot of every page means what it says —
-**fact-check against the code and the tests.**
+The prose in this book was written with AI assistance from recorded design
+conversations. The decisions are the author's: a requirement's section quotes
+the author's words, the option the author chose, or the statement the author
+confirmed, each marked as such and checked against the conversation it came
+from. Many requirements still wait for that: where a section cites no decision,
+read its requirements as the book's proposal, not yet the author's ruling. The
+notice at the foot of every page says who wrote what.
 
 The decisions that were made without the author, because the conversation did
 not settle them, are listed in [Open questions](reference/open-questions.md)

@@ -14,8 +14,8 @@ differs.
 The author decided that [symmetric credentials](../format/symmetric.md) ship in
 v1 as an opt-in. The details below are the book's.
 
-1. **Flag bit 5 and the `Sym` token.** A symmetric credential sets flag bit 5
-   (`0x20`), cannot also be classic, and shows `Sym` where the display name
+1. **The symmetric kind and the `Sym` token.** A symmetric credential is kind
+   `11` (`0x30`), which no KEM shares, and shows `Sym` where the display name
    shows the KEM.
 2. **The recipient names the credential.** Encryption must ask one specific
    credential, so the symmetric recipient carries an algorithm byte, a
@@ -66,7 +66,7 @@ infrastructure intent. The details below are the book's.
     transcripts, end-to-end, cancellation through the mock's recorded traffic,
     the canary run, `ptrace` refusal, `-o` behavior) moved to the conformance
     suite. Checks only reachable from inside (Landlock, `PR_GET_DUMPABLE`,
-    secret-buffer zeroing, `memfd_secret`, the Windows refusal rules, fuzzing)
+    secret-buffer zeroing, `memfd_secret`, the platform rules, fuzzing)
     stay the implementation's own.
 13. **`SECURITY.md` in the implementation repository** is a short pointer to the
     specification's `SECURITY.md` with the key fingerprint, rather than a second

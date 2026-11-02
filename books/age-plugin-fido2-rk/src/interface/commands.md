@@ -23,7 +23,7 @@
 ## generate
 
 ```
-age-plugin-fido2-rk generate [--name LABEL] [--display-name TEXT] [--windows] [--symmetric] [--no-uv] [--classic]
+age-plugin-fido2-rk generate [--name LABEL] [--display-name TEXT] [--symmetric] [--no-uv] [--kem NAME]
                              [--native] [--identity] [--no-attestation]
                              [--attestation-roots FILE] [-o PATH [--force]]
 ```
@@ -32,11 +32,10 @@ age-plugin-fido2-rk generate [--name LABEL] [--display-name TEXT] [--windows] [-
 |---|---|
 | `--name LABEL` | the label, up to 25 bytes; without it, `generate` asks when it has a terminal, and an empty answer means no label |
 | `--display-name TEXT` | replace the whole display name (see [Credentials](../format/credentials.md#userdisplayname)) |
-| `--windows` | platform set `Windows+Linux` (see [Windows](../platforms/windows.md)) |
 | `--no-uv` | touch-only credential; asks for confirmation after a warning |
-| `--classic` | X25519 instead of post-quantum |
+| `--kem NAME` | the KEM: `mlkem1024p384` (the default), `mlkem768x25519` or `x25519` (see [Credentials](../format/credentials.md#flags)) |
 | `--symmetric` | a fresh secret per file; encrypting needs the key (see [Symmetric credentials](../format/symmetric.md)) |
-| `--native` | also print the native recipient (UV credentials only) |
+| `--native` | also print the native recipient (UV credentials of kind `mlkem768x25519` or X25519 only) |
 | `--identity` | also print the pinned identity |
 | `--no-attestation` | skip attestation (see [Policy](../attestation/policy.md)) |
 | `--attestation-roots FILE` | trust additional PEM roots for this run |

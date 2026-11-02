@@ -68,23 +68,24 @@ are planned in a separate `nixipi/ci-infra` project; see
 
 <!-- provenance pending -->
 
-**RK-eng-9944ea** — The implementation's pipeline has these stages and jobs:
+**RK-eng-751b2b** — The implementation's pipeline has these stages and jobs:
 
 | Stage | Jobs |
 |---|---|
 | lint | `lint:go` (golangci-lint, including staticcheck and errcheck), `lint:format` (gofmt, nixpkgs-fmt), `lint:reuse`, `lint:shell` (shellcheck), `lint:flake` (`nix flake check`), `lint:vendor` (`go mod vendor` leaves no diff) |
 | test | `test:unit` (with `-race`; Cobertura coverage), `test:fuzz-smoke`, `test:conformance` (the specification's harness at the pinned revision, against this repository's release and test builds) |
 | sast | `sast:gosec`, `sast:semgrep`, `sast:secrets` (gitleaks over the full history) |
-| build | `build:x86_64` (`nix build`), `build:repro` (`nix build --rebuild`), `build:windows` (compile `GOOS=windows`) |
+| build | `build:x86_64` (`nix build`), `build:repro` (`nix build --rebuild`) |
 | vuln | `vuln:go` (govulncheck), `vuln:nix` (vulnix), `vuln:sbom` (cyclonedx-gomod, sbomnix) |
 | dast | `dast:vm` (the specification's virtual-key VM test; tags `nix` and `kvm`) |
 | release | tags only: the release |
 
-**RK-eng-571235** — The specification's pipeline has these jobs: `lint:book`
-(identifiers, the requirement index, SPDX headers, shellcheck), `build:book`
-(warnings fail it), `lint:vectors` (the generator reproduces the committed
-vectors), `test:contract` (the contract suite against the mock), `lint:reuse`,
-`lint:format`, and `sast:secrets`.
+**RK-eng-6ee1be** — The NixIPI spec's pipeline checks this book with the jobs
+it runs for every book: `acta check` (provenance, identifiers, the requirement
+list), the notices, the flake, and the site build, whose warnings fail it. Once
+the conformance suite exists, it adds `lint:vectors` (the generator reproduces
+the committed vectors) and `test:contract` (the contract suite against the
+mock).
 
 **RK-eng-9baac3** — A failing `test:conformance` blocks an implementation merge
 request, including one that only bumps the specification pin.
@@ -108,12 +109,18 @@ expiry date.
 The plugin is a static binary with no runtime closure, so the build closure is
 what actually produces it. govulncheck covers the Go standard library.
 
-**RK-eng-48a59e** — `dast:vm` is allowed to fail until spike
-[`passless`](../reference/spikes.md#passless) passes.
+**RK-eng-5520cd** — Until the NixIPI group runner exists, GitLab runs no
+pipeline: the pipeline's `workflow` rules create none, `.gitlab-ci.yml` keeps
+every job, and `ci.sh` runs them locally.
 
-**RK-eng-0ba43f** — A nightly schedule runs the vuln and dast stages and
-10-minute fuzzing. `workflow: rules` run merge-request pipelines when a merge
-request exists and branch pipelines otherwise, never both.
+A pipeline nothing can run fails every push. Keeping the jobs in the file keeps
+`ci.sh` and the pipeline one list, so turning pipelines on changes only the
+`workflow` rules.
+
+**RK-eng-9b2087** — Once the runner exists, a nightly schedule runs the vuln and
+dast stages and 10-minute fuzzing, and `workflow: rules` run merge-request
+pipelines when a merge request exists and branch pipelines otherwise, never
+both.
 
 New vulnerabilities appear against unchanged code, so the scans cannot depend on
 someone pushing.

@@ -12,13 +12,15 @@ authenticator.
 
 {{#quote Q-96216a}}
 
+{{#option O-3ddcbb}}
+
 <!-- provenance pending -->
 
-**RK-ctap-c73ca6** — `list` uses credential management (`cm` permission) to read
-the resident-credential metadata and enumerate this RP's credentials. For each,
-it shows the label (or `-` when there is none), the creation date and age from
-`user.id`, the flags decoded (UV, KEM, platform set, attested), and a
-credential-ID prefix, followed by the free slot count. It needs no touch.
+**RK-ctap-57f2c0** — `list` uses credential management (`cm` permission) to
+enumerate this RP's credentials. For each, it shows the label (or `-` when there
+is none), the creation date and age from `user.id`, the flags decoded (UV, KEM,
+platform set, attested), and a credential-ID prefix, followed by the free slot
+count when `authenticatorGetInfo` reports one. It needs no touch.
 
 The creation date makes `list` a rotation audit read from the key alone: which
 credentials exist, where they may be used, and how old each one is.
@@ -32,11 +34,11 @@ validation as foreign, by credential-ID prefix, without decoding them.
 
 <!-- provenance pending -->
 
-**RK-ctap-e82352** — `recipients` makes the same assertions as decrypting (one
+**RK-ctap-327586** — `recipients` makes the same assertions as decrypting (one
 per UV group needed by the credentials present) and prints, for every valid
 credential, its label, fingerprint and recipient. With `--native` it prints the
-native recipient instead, and skips `--no-uv` and symmetric credentials with a
-note.
+native recipient instead, and skips `--no-uv`, symmetric and `mlkem1024p384`
+credentials with a note.
 
 **RK-ctap-0ce279** — When the key holds [symmetric
 credentials](../format/symmetric.md), `recipients` also reads their public keys
@@ -75,7 +77,8 @@ matches. A credential without a label can only be named by prefix.
 encrypted only to that credential become unrecoverable, and then deletes it with
 credential management.
 
-**RK-ctap-f0f585** — Apart from `delete`, the plugin removes a credential in one
-case only: immediately after `generate` created it, when its attestation failed
-to verify (see [Policy](../attestation/policy.md)). Nothing else the plugin does
-changes or removes anything on the authenticator.
+**RK-ctap-59933e** — Apart from `delete`, the plugin removes a credential only
+immediately after `generate` created it: when its attestation failed to verify
+(see [Policy](../attestation/policy.md)), or when `generate` detected a relay
+(see [Generating a credential](generate.md#detecting-a-relay)). Nothing else the
+plugin does changes or removes anything on the authenticator.

@@ -38,11 +38,13 @@ documents nothing about whether that is safe.
 creation, assertions, credential management and fingerprint scans. During
 touch-selection, every key that was not chosen is canceled the moment one is.
 
-Pending spike [`ctaphid-cancel`](../reference/spikes.md#ctaphid-cancel):
-confirms on the dev key that Ctrl+C mid-touch produces
-`CTAP2_ERR_KEEPALIVE_CANCEL` and that the next request is served immediately.
+Spike [`ctaphid-cancel`](../reference/spikes.md#ctaphid-cancel) found the dev
+key answering `CTAPHID_CANCEL` with `CTAP2_ERR_KEEPALIVE_CANCEL` within 4 ms
+while it waited for a touch, and serving the next request at once.
 
 ## Signals
+
+{{#option O-e511cd}}
 
 <!-- provenance pending -->
 
@@ -53,25 +55,28 @@ seconds exits at once, without waiting for the key.
 In plugin mode, age and the plugin share the terminal's foreground process
 group, so both receive Ctrl+C.
 
-**RK-ctap-97659e** — The plugin sets `PR_SET_PDEATHSIG` to SIGTERM at start, so
+**RK-ctap-179069** — The plugin sets `PR_SET_PDEATHSIG` to SIGUSR1 at start, so
 it releases the key even when its parent dies without signaling it (SIGKILL, a
 GUI parent closing).
 
-**RK-ctap-822a04** — On SIGTERM, the plugin treats the signal as parent death
-only if `getppid()` has changed since start; otherwise it handles it as an
-ordinary SIGTERM.
+**RK-ctap-906e63** — On SIGUSR1, the plugin cancels as it would on SIGTERM only
+if `getppid()` has changed since start; otherwise it ignores the signal. SIGINT,
+SIGTERM and SIGHUP always cancel.
 
 The parent-death signal fires when the parent *thread* that spawned the process
 exits, not the parent process. Go programs such as age and sops can retire
-threads, so the signal can arrive while the parent is alive and well.
+threads, so the signal can arrive while the parent is alive and well. A signal
+of its own is what lets the plugin tell that case from a real request to stop:
+any other process can send SIGTERM, and the plugin must always honor it.
 
 ## Timeouts and busy keys
 
 <!-- provenance pending -->
 
-**RK-ctap-8a08fa** — Every wait has a bound, `AGE_FIDO2_RK_TIMEOUT` (default 30
-seconds). An authenticator-side user-presence timeout is reported as "timed out
-waiting for touch".
+**RK-ctap-8a08fa** — Every wait for the authenticator has a bound,
+`AGE_FIDO2_RK_TIMEOUT` (default 30 seconds). Waiting for the user to type a PIN
+or answer a confirmation is not bounded. An authenticator-side user-presence
+timeout is reported as "timed out waiting for touch".
 
 **RK-ctap-ee4c4d** — On `CTAP1_ERR_CHANNEL_BUSY`, the plugin retries with
 backoff for about three seconds, since another plugin process may be using the

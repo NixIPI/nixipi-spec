@@ -19,4 +19,4 @@ decryption.
   and the hardening this book recommends for it.
 
 These guarantees are Linux guarantees. [Windows](../platforms/windows.md) cannot
-give them, which is why it gets separate credentials.
+give them, which is one reason its credentials would be separate ones.

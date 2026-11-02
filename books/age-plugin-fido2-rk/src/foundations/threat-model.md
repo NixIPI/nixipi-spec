@@ -58,6 +58,14 @@ prevent it. [Host security](../host/index.md) specifies the measures.
 
 ## Out of scope
 
+{{#option O-9689f2}}
+
+{{#option O-9676ec}}
+
+{{#option O-6f813b}}
+
+{{#quote Q-87043c}}
+
 <!-- provenance pending -->
 
 **RK-model-13fe79** — Malware running as the user on an unlocked host while the
@@ -76,21 +84,52 @@ credential](../format/symmetric.md) it can capture only the wrapping keys of the
 files decrypted or encrypted while it was compromised.
 
 This is why [platform sets](../platforms/platform-sets.md) exist: a credential
-that is ever used on a weaker host should be a separate credential, so that a
-compromise there exposes only what was encrypted to it. Making that credential
-symmetric narrows the exposure further, to the files actually handled there.
+that is ever used on a weaker host should be a separate credential, on a
+separate key, so that a compromise there exposes only what was encrypted to it.
+The key matters as much as the credential: a compromised host given one PIN and
+touch for this RP obtains the secret of every PIN-protected credential on the key
+in front of it, whatever its platform set. On Windows the plugin's own prompts
+look the same as such a request, so Windows credentials need keys of their own,
+which is why Windows is deferred until after v1 (see
+[Windows](../platforms/windows.md#why-it-needs-separate-keys)).
+Making that credential symmetric narrows the exposure further, to the files
+actually handled there.
 
 **RK-model-36ec13** — Loss of the security key, or a FIDO reset, destroys its
 credentials and therefore every file encrypted only to them. The plugin
 mitigates this by guidance, not by mechanism: it pushes the user to enroll a
 second key or an offline recipient, and encrypt to both.
 
-Pending spike [`silent-hmac`](../reference/spikes.md#silent-hmac): if the
-authenticator returns `hmac-secret` output for assertions with `up=false`, then
-any local process can decrypt `--no-uv` credentials without a touch while the
-key is plugged in, and UV credentials given the PIN. The plugin itself always
-requests user presence. The spike's finding is stated verbatim in the `--no-uv`
-warning and here.
+**RK-model-91bc96** — A device between the host and the authenticator that takes
+part in the PIN/UV protocol on both sides — a malicious hub, cable or proxy
+relaying a genuine key — is out of scope, as a compromised host is. It learns
+the PIN and every `hmac-secret` output that crosses it.
+
+The PIN/UV protocol's key agreement is not authenticated, so neither side can
+tell such a relay from the authenticator. A signature, from the attestation key
+or the credential, covers the authenticator data in which an output travels
+encrypted, not the decryption the host performs, so it cannot tell either. The
+plugin does catch a relay that re-keys the channel, at
+[`generate`](../authenticator/generate.md#detecting-a-relay) and when
+[encrypting to a symmetric credential](../format/symmetric.md#binding-at-encryption):
+asked for the same salt twice, such a relay cannot hand back two equal outputs
+without altering the signed data.
+
+**RK-model-ae131f** — The post-quantum claim covers files and recipients, not
+the channel between host and authenticator. CTAP's PIN/UV protocol protects the
+salts, the outputs and the PIN on the wire with a P-256 key agreement, so
+someone who records that USB traffic and later has a quantum computer can
+recover them. That is out of scope.
+
+Exploiting it needs a capture of the USB traffic itself, made at the time.
+
+Spike [`silent-hmac`](../reference/spikes.md#silent-hmac) found that the dev
+YubiKey 5 (firmware 5.8.0) refuses `hmac-secret` without a touch: an assertion
+with `up = false` that asks for it fails with `CTAP2_ERR_UP_REQUIRED`, by
+credential ID and by discovery, with and without UV, while one without
+`hmac-secret` succeeds. On that key no local process can evaluate a
+credential's secret without the user's touch. Other authenticators may differ,
+and the plugin itself always requests user presence.
 
 ## Trust in the authenticator
 

@@ -28,6 +28,12 @@ needs to be carried.
 
 {{#quote Q-6da8d6}}
 
+{{#quote Q-e1df64}}
+
+{{#quote Q-24a03d}}
+
+{{#option O-fbd5f6}}
+
 <!-- provenance pending -->
 
 **RK-model-e89fd1** — Decryption requires no identity file. `age -d -j fido2-rk`
@@ -39,8 +45,13 @@ recipient is a public key; encrypting to it is ordinary public-key age
 encryption. The opt-in [symmetric credentials](../format/symmetric.md) trade
 this away for per-file secrets.
 
-**RK-model-c0ab10** — Recipients are post-quantum hybrid (`mlkem768x25519`) by
-default. Classic X25519 is an explicit, per-credential opt-out.
+**RK-model-533874** — Recipients are post-quantum hybrid by default:
+`mlkem1024p384`, through Go's `crypto/hpke`. `mlkem768x25519`, age's own
+post-quantum type, and classic X25519 are explicit, per-credential opt-ins.
+
+A file's security is capped at 128 bits by age's 16-byte file key, whatever the
+recipients' KEMs. `mlkem1024p384` buys margin at the KEM itself, against
+cryptanalysis of ML-KEM-768 or X25519, at a cost of 449 more public-key bytes.
 
 **RK-model-1b8537** — Every recipient can be rederived from the security key
 alone. Losing every file on the host loses nothing that the key does not hold.

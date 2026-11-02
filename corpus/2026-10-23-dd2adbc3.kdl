@@ -540,6 +540,361 @@ entry "2026-11-01T23:37:27.623Z" {
     }
 }
 
+entry "2026-11-02T01:40:39.252Z" {
+    question "How should the flags byte encode the KEM, now that one bit can't?"
+    chosen "A 2-bit kind field"
+    option "A 2-bit kind field" recommended=#true {
+        description "Bits 4–5 become the credential's kind, with symmetric as one of its values, so a KEM and symmetric can't both be set. The default is all zeros. macOS moves to bit 3. The format isn't frozen yet, so the layout may change."
+        preview #"""
+            bit  mask  meaning
+            0    0x01  UV required
+            1    0x02  attested
+            2    0x04  Windows
+            3    0x08  macOS (reserved)
+            4-5  0x30  kind:
+                        00 mlkem1024p384
+                        01 mlkem768x25519
+                        10 X25519
+                        11 symmetric
+            6-7  0xC0  reserved, zero
+            """#
+    }
+    option "Keep the bits, add one" {
+        description "Bit 3 stays classic X25519 and bit 5 stays symmetric; reserved bit 6 marks mlkem768x25519. Clear bits 3 and 6 mean mlkem1024p384. Bits 3+6, 3+5 or 5+6 together are foreign."
+        preview #"""
+            bit  mask  meaning
+            0    0x01  UV required
+            1    0x02  attested
+            2    0x04  Windows
+            3    0x08  X25519
+            4    0x10  macOS (reserved)
+            5    0x20  symmetric
+            6    0x40  mlkem768x25519
+            7    0x80  reserved, zero
+            (3, 5, 6 clear: mlkem1024p384)
+            """#
+    }
+    selected O-17e099 confidence=confirmed {
+        excerpt "Bits 4–5 become the credential's kind, with symmetric as one of its values, so a KEM and symmetric can't both be set. The default is all zeros. macOS moves to bit 3. The format isn't frozen yet, so the layout may change."
+    }
+}
+
+entry "2026-11-02T01:40:39.252Z" {
+    question "What token shows the KEM in the display name?"
+    chosen "PQ1024 / PQ768 / X25519 / Sym"
+    option "PQ1024 / PQ768 / X25519 / Sym" recommended=#true {
+        description "Says it's post-quantum and which strength. No token is longer than X25519, so the 25-byte label budget stays."
+        preview #"""
+            laptop - Age - Linux - PQ1024
+            ci - Age - Linux - PQ768
+            old - Age - Linux - X25519 - no-UV
+            vault - Age - Linux - Sym
+            """#
+    }
+    option "ML-KEM-1024 / ML-KEM-768 / X25519 / Sym" {
+        description "The algorithm's standard name. The longest suffix grows by 5 bytes, so the label budget drops from 25 to 20 bytes."
+        preview #"""
+            laptop - Age - Linux - ML-KEM-1024
+            ci - Age - Linux - ML-KEM-768
+            old - Age - Linux - X25519 - no-UV
+            vault - Age - Linux - Sym
+            """#
+    }
+    option "PQ+ / PQ / X25519 / Sym" {
+        description "Shortest: PQ+ marks the stronger default. Doesn't say which algorithm."
+        preview #"""
+            laptop - Age - Linux - PQ+
+            ci - Age - Linux - PQ
+            old - Age - Linux - X25519 - no-UV
+            vault - Age - Linux - Sym
+            """#
+    }
+    selected O-24fceb confidence=confirmed {
+        excerpt "Says it's post-quantum and which strength. No token is longer than X25519, so the 25-byte label budget stays."
+    }
+}
+
+entry "2026-11-02T01:40:39.252Z" {
+    question "Which HPKE KDF and AEAD seal the file key for an mlkem1024p384 recipient? (The file key is 16 bytes, so a file stays at age's 128-bit cap either way.)"
+    chosen "HKDF-SHA384 + AES-256-GCM"
+    option "HKDF-SHA256 + ChaCha20-Poly1305" recommended=#true {
+        description "The primitives age itself uses for its stanzas, so the plugin uses one KDF and one AEAD everywhere, symmetric stanzas included."
+    }
+    option "HKDF-SHA384 + AES-256-GCM" {
+        description "Matches the P-384 and ML-KEM-1024 strength level (CNSA 2.0 style). Overkill under the 128-bit cap, and a second set of primitives in the plugin."
+    }
+    selected O-cb92fd confidence=confirmed {
+        excerpt "Matches the P-384 and ML-KEM-1024 strength level (CNSA 2.0 style). Overkill under the 128-bit cap, and a second set of primitives in the plugin."
+    }
+}
+
+entry "2026-11-02T01:40:39.252Z" {
+    question "Which KEMs can a credential use, and which is the default? (mlkem1024p384 has no age-native recipient form, so --native and native stanzas would only exist for age's own types.)"
+    chosen "1024P384 default, 768X25519 + X25519 opt-in"
+    option "1024P384 default, 768X25519 + X25519 opt-in" recommended=#true {
+        description "As you proposed: mlkem1024p384 through crypto/hpke by default. mlkem768x25519 stays as an opt-in for credentials that need an age-native recipient (age1pq1…); X25519 stays the classic opt-out."
+    }
+    option "1024P384 default, X25519 opt-in only" {
+        description "Drops mlkem768x25519. No post-quantum credential has a native recipient; --native exists only for X25519 credentials."
+    }
+    option "768X25519 default, 1024P384 opt-in" {
+        description "Keeps today's default and age-native PQ recipients by default; mlkem1024p384 is an explicit opt-in."
+    }
+    selected O-fbd5f6 confidence=confirmed {
+        excerpt "As you proposed: mlkem1024p384 through crypto/hpke by default. mlkem768x25519 stays as an opt-in for credentials that need an age-native recipient (age1pq1…); X25519 stays the classic opt-out."
+    }
+}
+
+entry "2026-11-02T01:46:07.749Z" {
+    question "A device between the host and a genuine key (a malicious hub or cable acting as a FIDO proxy) can sit in the middle of the PIN/UV key agreement. It learns the PIN and every hmac output, and at generate it can make the host derive a recipient from a value it knows, while attestation and the signature check still pass. What should the book do?"
+    chosen "Out of scope + detect at generate"
+    option "Out of scope + detect at generate" recommended=#true {
+        description "The threat model puts such a device out of scope, next to host compromise, and the attestation and symmetric-binding rationale stops overclaiming. generate also asks for the fixed salt as both salts and refuses unless the two outputs are equal. A relay that re-keys the channel can't keep them equal without breaking the signed data."
+    }
+    option "Out of scope only" {
+        description "State the limit in the threat model and correct the rationale; no detection."
+    }
+    selected O-9689f2 confidence=confirmed {
+        excerpt "The threat model puts such a device out of scope, next to host compromise, and the attestation and symmetric-binding rationale stops overclaiming. generate also asks for the fixed salt as both salts and refuses unless the two outputs are equal. A relay that re-keys the channel can't keep them equal without breaking the signed data."
+    }
+}
+
+entry "2026-11-02T01:46:07.749Z" {
+    question "A file encrypted to both a PIN-protected and a touch-only credential costs a PIN and two touches today. Should decryption try the touch-only group first and stop once a file key unwraps?"
+    chosen "Touch-only first, stop on success"
+    option "Touch-only first, stop on success" recommended=#true {
+        description "Ask the UP group first; if it yields the file key, the UV group is never asked, so no PIN and one touch."
+    }
+    option "PIN-protected first" {
+        description "Ask the UV group first, then the UP group only if nothing unwrapped. The safer credential is preferred, at the cost of a PIN prompt."
+    }
+    selected O-19fe94 confidence=confirmed {
+        excerpt "Ask the UP group first; if it yields the file key, the UV group is never asked, so no PIN and one touch."
+    }
+}
+
+entry "2026-11-02T01:46:07.749Z" {
+    question "On a key with no PIN and no fingerprint, credential management is unavailable: no list, no delete, no label-uniqueness check, and a symmetric credential's recipient can't be rederived. What should generate allow there?"
+    chosen "Require a PIN for everything"
+    option "Refuse symmetric; warn for --no-uv" recommended=#true {
+        description "--symmetric needs a PIN or fingerprint set, so its recipient stays rederivable. A --no-uv default credential is still allowed, with a warning that list, delete and the label check need a PIN; the label then isn't checked for uniqueness."
+    }
+    option "Require a PIN for everything" {
+        description "generate refuses any credential on a key with no PIN and no fingerprint, with a hint to set a PIN."
+    }
+    option "Allow all, state the limits" {
+        description "Keep today's rules and document what doesn't work, including symmetric recipients that can't be rederived."
+    }
+    selected O-916b17 confidence=confirmed {
+        excerpt "generate refuses any credential on a key with no PIN and no fingerprint, with a hint to set a PIN."
+    }
+}
+
+entry "2026-11-02T01:46:07.749Z" {
+    question "The parent-death rule (RK-ctap-822a04) cancels on SIGTERM whether or not getppid() changed, so a spurious parent-death signal from a retired parent thread still aborts a live decryption. Fix?"
+    chosen "Dedicated signal"
+    option "Dedicated signal" recommended=#true {
+        description "PR_SET_PDEATHSIG uses SIGUSR1. On SIGUSR1 the plugin cancels only if getppid() has changed, and ignores it otherwise. SIGTERM, SIGINT and SIGHUP always cancel."
+    }
+    option "Drop PR_SET_PDEATHSIG" {
+        description "Rely on age closing the plugin's stdin when it dies, which the plugin notices in plugin mode. Command mode loses parent-death handling."
+    }
+    selected O-e511cd confidence=confirmed {
+        excerpt "PR_SET_PDEATHSIG uses SIGUSR1. On SIGUSR1 the plugin cancels only if getppid() has changed, and ignores it otherwise. SIGTERM, SIGINT and SIGHUP always cancel."
+    }
+}
+
+entry "2026-11-02T01:48:55.250Z" {
+    question "On Linux, a pinned identity's copied flags may differ from the returned credential's user.id flags (an edited or stale identity). What should the plugin do with that credential?"
+    chosen "Refuse it as tampered"
+    option "Refuse it as tampered" recommended=#true {
+        description "Wipe the output, skip the credential, and report the identity as altered, as the Windows rule does. user.id stays the only source of truth."
+    }
+    option "Trust user.id, warn" {
+        description "Use the credential by its user.id flags, and print a warning that the identity's flags are stale."
+    }
+    selected O-5e37d6 confidence=confirmed {
+        excerpt "Wipe the output, skip the credential, and report the identity as altered, as the Windows rule does. user.id stays the only source of truth."
+    }
+}
+
+entry "2026-11-02T01:48:55.250Z" {
+    question "On Windows, webauthn.dll owns user verification. If it performs UV anyway when a PIN is set, a --windows --no-uv credential gets the with-UV secret there and can never decrypt (the alwaysUv trap). Nothing checks this yet. What should generate do?"
+    chosen "Refuse until a spike passes"
+    option "Refuse until a spike passes" recommended=#true {
+        description "generate refuses --windows with --no-uv, and a new spike, windows-no-uv, records what webauthn.dll does. If it honors touch-only, the combination comes back."
+    }
+    option "Allow, with a warning" {
+        description "Keep it, and warn that Windows may make the credential undecryptable there."
+    }
+    selected O-79ee7e confidence=confirmed {
+        excerpt "generate refuses --windows with --no-uv, and a new spike, windows-no-uv, records what webauthn.dll does. If it honors touch-only, the combination comes back."
+    }
+}
+
+entry "2026-11-02T01:48:55.250Z" {
+    question #"RK-cli-152bd7 says messages are lower case with no full stop, but several transcript lines are sentences ("Enter PIN for …", the --windows warning, "… (2 tries left). A blocked FIDO PIN …"). Which wins?"#
+    chosen "Lower case everywhere"
+    option "Lower case everywhere" recommended=#true {
+        description "Every message, prompt and warning line is lower case with no final full stop, sentences joined with semicolons, as age writes its own messages. The transcripts change to match."
+    }
+    option "Lines lower case, warnings as prose" {
+        description "One-line messages stay lower case; multi-sentence warnings and the PIN prompt may be capitalized sentences. RK-cli-152bd7 changes to say so."
+    }
+    selected O-26588a confidence=confirmed {
+        excerpt "Every message, prompt and warning line is lower case with no final full stop, sentences joined with semicolons, as age writes its own messages. The transcripts change to match."
+    }
+}
+
+entry "2026-11-02T01:48:55.250Z" {
+    question "The hmac salts and outputs, and the PIN, cross USB under a P-256 key agreement. Someone who records that traffic and later has a quantum computer could recover them. Add that to the threat model?"
+    chosen "Yes, as a stated limit"
+    option "Yes, as a stated limit" recommended=#true {
+        description "One out-of-scope statement: recorded USB traffic plus a future quantum computer recovers what crossed the wire, so the post-quantum claim covers files and recipients, not the host-to-key channel."
+    }
+    option "No" {
+        description "Leave the threat model as it is."
+    }
+    selected O-9676ec confidence=confirmed {
+        excerpt "One out-of-scope statement: recorded USB traffic plus a future quantum computer recovers what crossed the wire, so the post-quantum claim covers files and recipients, not the host-to-key channel."
+    }
+}
+
+entry "2026-11-02T20:12:26.457Z" {
+    question "Windows' WebAuthN event log keeps, in the clear, the RP ID, user name, display name, credential IDs and the calling program's path, in a 5 MB ring any signed-in user can read (salts, outputs and the PIN are redacted or encrypted). Where should the book say so?"
+    chosen "Windows chapter + warning"
+    option "Windows chapter + warning" recommended=#true {
+        description "A statement in the Windows chapter, and one line in the --windows warning: labels and credential IDs used on Windows are logged there."
+    }
+    option "Windows chapter only" {
+        description "State it in the Windows chapter; the warning stays as it is."
+    }
+    selected O-c5f653 confidence=confirmed {
+        excerpt "A statement in the Windows chapter, and one line in the --windows warning: labels and credential IDs used on Windows are logged there."
+    }
+}
+
+entry "2026-11-02T20:12:26.457Z" {
+    question #"Windows' sign-in dialog never shows the credential's name or display name, only "Security key" and "Passkey for <RP ID>". So the "read the dialog" mitigation in the book, the README and the --windows warning doesn't work. What replaces it?"#
+    chosen "Test the picker first"
+    option "Drop it; separate-key advice" recommended=#true {
+        description #"Remove "read the dialog". The --windows warning says Windows' prompt doesn't name the credential, so any Windows program given your touch and PIN can obtain any of this plugin's credentials on that key; keep Windows credentials on a separate key. The display name stays for credential lists (ykman, Yubico Authenticator)."#
+    }
+    option "Enforce separate keys" {
+        description "generate refuses --windows on a key that holds Linux-only credentials of this plugin, and refuses a Linux-only credential on a key that holds Windows ones."
+    }
+    option "Test the picker first" {
+        description "Another Windows spike: with several credentials of this RP on one key, does the account picker show their names? Decide after."
+    }
+    selected O-8bc8ce confidence=confirmed {
+        excerpt "Another Windows spike: with several credentials of this RP on one key, does the account picker show their names? Decide after."
+    }
+}
+
+entry "2026-11-02T20:12:26.457Z" {
+    question "windows-no-uv failed: whenever hmac-secret is requested, Windows (API v9, build 26300) collects the PIN and verifies the user, even with UV discouraged, so a touch-only Windows credential could never decrypt there. What should generate do?"
+    chosen "Refuse it for good"
+    option "Refuse it for good" recommended=#true {
+        description "generate refuses --windows --no-uv, and the book says why: Windows verifies the user for every hmac-secret request. The spike closes as failed."
+    }
+    option "Refuse, retest later" {
+        description "Same refusal, but the spike stays open to rerun on later Windows versions."
+    }
+    selected O-cde0bb confidence=confirmed {
+        excerpt "generate refuses --windows --no-uv, and the book says why: Windows verifies the user for every hmac-secret request. The spike closes as failed."
+    }
+}
+
+entry "2026-11-02T20:38:51.280Z" {
+    question "On Windows, one PIN + touch for an empty-allow-list request returns every PIN-protected credential's hmac-secret output on the key, Linux-only ones included, before any name is shown. Platform sets can't isolate credentials that share a key with Windows. What should the book do?"
+    chosen "Enforce separate keys"
+    option "Enforce separate keys" recommended=#true {
+        description #"generate refuses --windows on a key that holds any non-Windows credential of this plugin, and refuses a non-Windows credential on a key that holds a Windows one. The --windows warning says never to plug a key with Linux-only credentials into Windows. "Read the dialog" is dropped."#
+    }
+    option "Warn only" {
+        description #"Drop "read the dialog"; the threat model, README and --windows warning state that plugging a key into Windows exposes every PIN-protected credential on it to a confused PIN and touch, and recommend a separate key. Nothing is enforced."#
+    }
+    option "Drop Windows from v1" {
+        description "Windows support moves to Deferred: no --windows, no Windows build. Flag bit 2 stays reserved."
+    }
+    selected O-6f813b confidence=confirmed {
+        excerpt #"generate refuses --windows on a key that holds any non-Windows credential of this plugin, and refuses a non-Windows credential on a key that holds a Windows one. The --windows warning says never to plug a key with Linux-only credentials into Windows. "Read the dialog" is dropped."#
+    }
+}
+
+entry "2026-11-02T21:09:11.676Z" {
+    text #"""
+        one thing i'd adjust:
+
+        example: yubikey YK1 has a fido credential for google and an age credential for linux. using YK1 to sign into google on a windows device has the same touch-confusion risk that exists on linux; not necessarily that windows will always dump all age credentials on every auth. is that right?
+        """#
+    quote Q-87043c confidence=confirmed {
+        excerpt "[...] example: yubikey YK1 has a fido credential for google and an age credential for linux. using YK1 to sign into google on a windows device has the same touch-confusion risk that exists on linux; not necessarily that windows will always dump all age credentials on every auth. [...]"
+    }
+}
+
+entry "2026-11-02T21:33:38.327Z" {
+    question "QEMU's emulated CanoKey passed as a virtual key, with limits: no hmac-secret-mc, it approves presence instantly (so no touch timeout or CTAPHID_CANCEL to test), and its attestation key is published with the emulator. What should the virtual-key VM test (RK-eng-6c6867) use?"
+    chosen "CanoKey replaces passless"
+    option "CanoKey replaces passless" {
+        description "RK-eng-6c6867 boots the VM with QEMU's CanoKey instead of passless; the passless spike closes as superseded. hmac-secret-mc, touch timeouts and CTAPHID_CANCEL stay with the mock and the hardware tests."
+    }
+    option "CanoKey now, passless later" {
+        description "CanoKey is the virtual key now; passless joins as a second one once it advertises hmac-secret, for a second CTAP implementation to test against."
+    }
+    option "Keep passless as the plan" {
+        description "Record CanoKey only as the fallback if passless never advertises hmac-secret."
+    }
+    selected O-58aedd confidence=confirmed {
+        excerpt "RK-eng-6c6867 boots the VM with QEMU's CanoKey instead of passless; the passless spike closes as superseded. hmac-secret-mc, touch timeouts and CTAPHID_CANCEL stay with the mock and the hardware tests."
+    }
+}
+
+entry "2026-11-02T21:33:38.327Z" {
+    question "Two smaller findings from the same run. Which should the book take?"
+    chosen "Empty user.name is no label" "devices: slots when reported"
+    option "Empty user.name is no label" {
+        description "The plugin reads an empty user.name as no label: CanoKey returns an empty one for a credential created without a name, and a label can never be empty."
+    }
+    option "devices: slots when reported" {
+        description "devices shows free slots only when getInfo reports them, since it needs no PIN and CanoKey's getInfo omits the count. list keeps reading it from credential metadata."
+    }
+    selected O-197aeb confidence=confirmed {
+        excerpt "The plugin reads an empty user.name as no label: CanoKey returns an empty one for a credential created without a name, and a label can never be empty."
+    }
+    selected O-ece768 confidence=confirmed {
+        excerpt "devices shows free slots only when getInfo reports them, since it needs no PIN and CanoKey's getInfo omits the count. [...]"
+    }
+}
+
+entry "2026-11-02T21:37:02.190Z" {
+    question "How should tokens be scoped, given that the slot count needs either a token with no RP ID (getCredsMetadata) or the key's optional getInfo count (no token)?"
+    chosen "Always bound, count from getInfo"
+    option "Always bound, count from getInfo" recommended=#true {
+        description "Every token is bound to age-plugin-fido2-rk, so none ever has key-wide power. Slot counts (generate, list, devices) come from getInfo when the key reports it (your YubiKeys do) and are left out when it doesn't; a full key without the count is caught by makeCredential's own KEY_STORE_FULL, after the PIN and touch."
+    }
+    option "Unbound for cm, count first" {
+        description "generate and list request their token without an RP ID and read the slot count from credential metadata, so every key shows one. generate reads it before makeCredential binds the token and reports one fewer after. Decrypting, recipients and pinned-identities stay bound."
+    }
+    option "Every token unbound" {
+        description "No command binds its token. Slot counts come from credential metadata on every key; generate reads it before makeCredential and reports one fewer after."
+    }
+    selected O-3ddcbb confidence=confirmed {
+        excerpt "Every token is bound to age-plugin-fido2-rk, so none ever has key-wide power. Slot counts (generate, list, devices) come from getInfo when the key reports it (your YubiKeys do) and are left out when it doesn't; a full key without the count is caught by makeCredential's own KEY_STORE_FULL, after the PIN and touch."
+    }
+}
+
+entry "2026-11-02T21:54:57.601Z" {
+    text #"""
+        soft-reset
+
+        windows should be deferred to post-v1 due to it needing keys separate from linux.
+        """#
+    quote Q-1ec7a1 confidence=confirmed {
+        excerpt "[...] windows should be deferred to post-v1 due to it needing keys separate from linux."
+    }
+}
+
 derived D-3d6b2c confidence=confirmed {
     statement #"""
         Each prerequisite is checked by one side.

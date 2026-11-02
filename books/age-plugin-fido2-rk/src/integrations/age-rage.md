@@ -33,8 +33,9 @@ The README states the minimum versions those tests establish.
 
 **RK-integ-5cf37d** — Encrypting to a [symmetric
 recipient](../format/symmetric.md) needs the plugin, the key and the client's
-support for plugin prompts during encryption, in age and in rage alike. Pending
-spike [`encrypt-prompts`](../reference/spikes.md#encrypt-prompts).
+support for plugin prompts during encryption, in age and in rage alike. Spike
+[`encrypt-prompts`](../reference/spikes.md#encrypt-prompts) found both passing
+them through.
 
 ## Usage
 

@@ -69,6 +69,8 @@ rejected.
 
 {{#option O-bdf6f9}}
 
+{{#option O-fbd5f6}}
+
 <!-- provenance pending -->
 
 **RK-format-333fe4** — A pinned identity names one credential. Its flags byte is
@@ -76,16 +78,15 @@ a copy of that credential's `user.id` flags, and its credential ID is the
 credential's CTAP credential ID. The plugin asks the authenticator for that
 credential only (a one-entry allow list).
 
-**RK-format-3013a0** — A pinned identity of kind `0x02` claims `fido2-rk`
+**RK-format-44a862** — A pinned identity of kind `0x02` claims `fido2-rk`
 stanzas. Kind `0x03` additionally claims native stanzas, and is issued only for
-UV credentials that are not symmetric (a symmetric credential has no native
-recipient).
+UV credentials of kind `mlkem768x25519` or X25519, the only kinds with a native
+recipient.
 
-Pinned identities are optional on Linux, where they are useful with many keys or
-many credentials. They are **required on Windows**, which allows no
-empty-allow-list request (see [Windows](../platforms/windows.md)). The copied
-flags byte is what lets the Windows rules refuse a Linux-only credential
-*before* any request is made.
+Pinned identities are optional, and useful with many keys or many credentials.
+The copied flags byte lets the plugin decide about a credential *before* any
+request is made, which is what Windows support would rely on (see
+[Windows](../platforms/windows.md#the-expected-shape)).
 
 **RK-format-16235a** — Pinned identities are rederivable from the authenticator:
 `pinned-identities` prints one for every credential (see

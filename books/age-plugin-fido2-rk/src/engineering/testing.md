@@ -26,7 +26,7 @@ flags, symmetric sealing, and the identity constants.
 
 <!-- provenance pending -->
 
-**RK-eng-b7b1ab** — One test table checks the authenticator behaviors this book
+**RK-eng-8a187b** — One test table checks the authenticator behaviors this book
 relies on. It runs against the mock always, against the virtual key in the VM
 test, and against a real key in the hardware suite:
 
@@ -36,6 +36,7 @@ test, and against a real key in the hardware suite:
   recipient;
 - `hmac-secret` output for every credential of a multi-credential assertion;
 - two `hmac-secret` salts in one assertion, for every credential returned;
+- the same salt given as both salts returning two equal outputs;
 - whether `up = false` assertions return `hmac-secret` output;
 - a built-in-UV token sparing a separate touch;
 - what `user.id`, `user.name` and `displayName` an assertion exposes, with and
@@ -50,25 +51,27 @@ authenticators.
 
 <!-- provenance pending -->
 
-**RK-eng-f707c0** — The harness runs real `age`, `rage` and `sops` with the
+**RK-eng-331ee2** — The harness runs real `age`, `rage` and `sops` with the
 implementation's test build on `PATH` and the mock behind the [test
 seam](conformance.md#the-test-seam): generate, encrypt, decrypt with `-j` and no
 identity file, multiple credentials, mixed UV, wrong PINs and retry handling,
 pinned identities, native recipients, symmetric recipients (encrypting with
 prompts, a missing credential, a forged assertion signature refused, altered
-flags refused), the platform refusals, sops encrypt, decrypt and edit, and every
-[transcript](../interface/transcripts.md) as a golden file.
+flags refused, unequal outputs for one salt refused), a relay detected at
+`generate` and the new credential deleted, an altered pinned identity refused,
+the touch-only group asked first, the platform refusals, sops encrypt, decrypt
+and edit, and every [transcript](../interface/transcripts.md) as a golden file.
 
 **RK-eng-aee684** — The full loop of [Getting
 started](../guides/getting-started.md) is one ordered golden test against two
 mock keys.
 
-**RK-eng-6867f4** — Cancellation is checked through the mock, which records the
+**RK-eng-4a2d8a** — Cancellation is checked through the mock, which records the
 CTAPHID traffic it receives: interrupting the plugin while the mock waits for a
 touch makes the plugin send `CTAPHID_CANCEL` before closing; touch-selection
 cancels every mock key not chosen; killing the plugin's parent with SIGKILL still
-gets the mock a cancel; and a SIGTERM while the parent lives is not treated as
-parent death.
+gets the mock a cancel; a parent-death signal (SIGUSR1) while the parent lives
+is ignored; and SIGTERM always cancels.
 
 ## Conformance: no persistence and no leaks
 
@@ -92,19 +95,25 @@ file creation, other than the `-o` path.
 
 ## Conformance: the virtual key
 
+{{#option O-58aedd}}
+
 <!-- provenance pending -->
 
-**RK-eng-6c6867** — A NixOS VM test boots a VM with the `uhid` module and
-passless (in nixpkgs), using its file backend and
-`PASSLESS_INTERACTION_MODE=automatic`. It installs the implementation's release
-build through `environment.systemPackages` and runs generate, encrypt, decrypt
-with `-j`, cancellation and the contract suite through the real kernel HID path.
+**RK-eng-5f3967** — A NixOS VM test boots a VM with QEMU's emulated CanoKey
+(`canokey-qemu`, through `qemu_test` built with `canokeySupport`) on a USB bus.
+It installs the implementation's release build through
+`environment.systemPackages` and runs, through the real kernel HID path:
+generate, encrypt, decrypt with `-j` and the contract suite; and `generate`
+without `--no-attestation`, which must be refused with the credential deleted.
 
-Pending spike [`passless`](../reference/spikes.md#passless): passless's
-documentation does not confirm `hmac-secret` or `credProtect`. If it lacks them,
-the plan is to contribute them upstream or to package swpasskey or
-tpm-fido2-thinkpad-linux instead. If none works, the virtual-key test is reduced
-to the mock suite.
+Spike [`canokey`](../reference/spikes.md#canokey) found the emulated CanoKey
+behaving as the dev key does in everything above, while approving user presence
+itself. Its attestation key is published with the emulator, so its attestation
+must never verify. It does not advertise `hmac-secret-mc` and answers at once,
+so the one-touch `generate` path, touch timeouts and `CTAPHID_CANCEL` during a
+wait stay with the mock suite and the hardware suite. passless was the earlier
+plan; it does not advertise `hmac-secret` (spike
+[`passless`](../reference/spikes.md#passless)).
 
 ## Conformance: hardware
 
@@ -132,11 +141,10 @@ never part of a pipeline, because it needs touches. It covers:
 
 <!-- provenance pending -->
 
-**RK-eng-039c6b** — The implementation unit-tests what the harness cannot reach
-from outside: the platform rules as pure functions (the empty identity refused
-on Windows, a Linux-only pinned identity refused before any device call, a
-mismatched returned platform set wiped and reported, WSL detected from fixture
-`/proc` trees), and its identity constants against age's own encoding (the empty
+**RK-eng-4d0afc** — The implementation unit-tests what the harness cannot reach
+from outside: the platform rules as pure functions (a credential with a
+reserved platform bit treated as foreign, WSL detected from fixture `/proc`
+trees), and its identity constants against age's own encoding (the empty
 identity equals `plugin.EncodeIdentity("fido2-rk", nil)`).
 
 **RK-eng-0b804b** — The implementation tests its host-security internals: a file

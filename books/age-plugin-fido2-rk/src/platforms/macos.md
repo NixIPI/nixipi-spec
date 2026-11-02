@@ -9,10 +9,12 @@ reserved so that adding it reshapes nothing.
 
 {{#quote Q-4006d3}}
 
+{{#option O-17e099}}
+
 <!-- provenance pending -->
 
-**RK-platform-cb7f46** — Flag bit 4 and the platform-set member `macOS` are
-reserved for macOS. v1 never sets them and treats a credential that has bit 4
+**RK-platform-750b00** — Flag bit 3 and the platform-set member `macOS` are
+reserved for macOS. v1 never sets them and treats a credential that has bit 3
 set as foreign.
 
 Every combination is covered by construction, because the platform set is

@@ -87,19 +87,35 @@ CTAP stores no creation time of its own. Two bytes of days cover dates until
 
 {{#quote Q-4bd70a}}
 
+{{#quote Q-e1df64}}
+
+{{#option O-17e099}}
+
 <!-- provenance pending -->
 
-**RK-format-e31a4c** — The flags byte is defined bit by bit:
+**RK-format-761baf** — The flags byte is defined bit by bit:
 
-| Bit | Mask | Meaning when set |
+| Bit | Mask | Meaning |
 |---|---|---|
 | 0 | `0x01` | UV required: the secret is derived with user verification |
 | 1 | `0x02` | Created with attestation, and the attestation verified |
-| 2 | `0x04` | Platform set includes `Windows` |
-| 3 | `0x08` | KEM is classic X25519 (clear: post-quantum `mlkem768x25519`) |
-| 4 | `0x10` | Platform set includes `macOS` (reserved; never set in v1) |
-| 5 | `0x20` | Symmetric: a fresh secret per file (see [Symmetric credentials](symmetric.md)) |
+| 2 | `0x04` | Platform set includes `Windows` (reserved; never set in v1) |
+| 3 | `0x08` | Platform set includes `macOS` (reserved; never set in v1) |
+| 4–5 | `0x30` | Kind (below) |
 | 6–7 | `0xC0` | Reserved; zero |
+
+**RK-format-e45ae2** — The kind field, bits 4 and 5, says how the credential's
+secret protects a file key:
+
+| Bits 5–4 | Value | Kind | Display token |
+|---|---|---|---|
+| `00` | `0x00` | `mlkem1024p384`, post-quantum hybrid, through `crypto/hpke` (the default) | `PQ1024` |
+| `01` | `0x10` | `mlkem768x25519`, post-quantum hybrid, age's own | `PQ768` |
+| `10` | `0x20` | X25519, classic | `X25519` |
+| `11` | `0x30` | Symmetric: a fresh secret per file (see [Symmetric credentials](symmetric.md)) | `Sym` |
+
+The default is all zeros. A credential is one kind, so a KEM and the symmetric
+mode cannot both be claimed: no value of the field means both.
 
 **RK-format-2bb6ae** — The KEM, and whether the credential is symmetric, are
 properties of the credential: one credential produces exactly one recipient, of
@@ -111,10 +127,10 @@ attestation — belongs to the credential, and a leak of the output leaks every
 key derived from it. One credential, one recipient keeps the unit of policy and
 the unit of compromise the same.
 
-**RK-format-a39c02** — The plugin treats a credential as foreign, and skips it
-with a debug note, when its version byte is not `0x01`, when any reserved bit is
-set, when bit 4 is set (in v1), when bits 3 and 5 are both set, or when its
-platform set does not equal the rendering of its flag bits exactly.
+**RK-format-c03eb7** — The plugin treats a credential as foreign, and skips it
+with a debug note, when its version byte is not `0x01`, when bit 6 or 7 is set,
+when bit 2 or 3 is set (in v1), or when its platform set does not equal the rendering
+of its flag bits exactly.
 
 Bit 1 is set at creation whenever attestation is requested. If verification then
 fails, the credential is deleted before anything else happens (see
@@ -127,14 +143,14 @@ one whose attestation verified.
 
 <!-- provenance pending -->
 
-**RK-format-854f85** — The platform set is rendered from the flag bits: the
+**RK-format-7d0904** — The platform set is rendered from the flag bits: the
 members present, in the fixed order `macOS`, `Windows`, `Linux`, joined by `+`.
 `Linux` is always present.
 
-| Bit 4 | Bit 2 | Platform set |
+| Bit 3 | Bit 2 | Platform set |
 |---|---|---|
 | 0 | 0 | `Linux` |
-| 0 | 1 | `Windows+Linux` |
+| 0 | 1 | `Windows+Linux` (not issued in v1) |
 | 1 | 0 | `macOS+Linux` (not issued in v1) |
 | 1 | 1 | `macOS+Windows+Linux` (not issued in v1) |
 
@@ -149,12 +165,20 @@ It is optional.
 
 {{#option O-538b19}}
 
+{{#option O-197aeb}}
+
 <!-- provenance pending -->
 
 **RK-format-b8b932** — A credential's `user.name` is its label when it has one,
 and is omitted when it does not. A label is valid UTF-8, has no control
 characters, is at most 25 bytes, and is unique among this RP's labeled
 credentials on the authenticator.
+
+**RK-format-1e98fe** — The plugin reads an empty `user.name` as no label.
+
+A label is never empty, and spike [`canokey`](../reference/spikes.md#canokey)
+found an authenticator returning an empty `user.name` for a credential created
+without one.
 
 **RK-format-23139e** — There is no default label. With `--name`, `generate` uses
 that label. Without it, `generate` asks for one when it has a terminal (`label
@@ -182,32 +206,36 @@ of its credential ID wherever a label would otherwise identify it.
 
 {{#option O-0e2bfb}}
 
+{{#quote Q-5eb1af}}
+
+{{#option O-24fceb}}
+
 <!-- provenance pending -->
 
-**RK-format-5a01df** — A credential's `user.displayName` is, by default,
-`<label> - Age - <platform> - <KEM>`, followed by ` - no-UV` for a `--no-uv`
-credential. Without a label it is `Age - <platform> - <KEM>[ - no-UV]`, with no
-leading separator. `<KEM>` is `PQ`, `X25519`, or `Sym` for a [symmetric
-credential](symmetric.md); `<platform>` abbreviates the platform set:
+**RK-format-ae4328** — A credential's `user.displayName` is, by default,
+`<label> - Age - <platform> - <kind>`, followed by ` - no-UV` for a `--no-uv`
+credential. Without a label it is `Age - <platform> - <kind>[ - no-UV]`, with no
+leading separator. `<kind>` is the kind's display token (`PQ1024`, `PQ768`,
+`X25519` or `Sym`, see [Flags](#flags)); `<platform>` abbreviates the platform
+set:
 
 | Platform set (`user.id`) | `<platform>` |
 |---|---|
 | `Linux` | `Linux` |
-| `Windows+Linux` | `Win+Linux` |
+| `Windows+Linux` | `Win+Linux` (not issued in v1) |
 | `macOS+Linux` | `mac+Linux` (not issued in v1) |
 | `macOS+Windows+Linux` | `mac+Win+Linux` (not issued in v1) |
 
 | Credential | Display name |
 |---|---|
-| default | `laptop - Age - Linux - PQ` |
-| default, no label | `Age - Linux - PQ` |
-| `--windows` | `travel - Age - Win+Linux - PQ` |
-| `--classic --no-uv` | `ci-touch - Age - Linux - X25519 - no-UV` |
+| default | `laptop - Age - Linux - PQ1024` |
+| default, no label | `Age - Linux - PQ1024` |
+| `--kem mlkem768x25519` | `ci - Age - Linux - PQ768` |
+| `--kem x25519 --no-uv` | `ci-touch - Age - Linux - X25519 - no-UV` |
 
 The label comes first so it survives truncation in narrow interfaces and so
-lists sort by it. The display name is what Windows' account picker, ykman and
-Yubico Authenticator show, which makes it a security signal on Windows (see
-[Windows](../platforms/windows.md)). `user.id` keeps the full platform names;
+lists sort by it. The display name is what ykman and Yubico Authenticator
+show. `user.id` keeps the full platform names;
 only the display name abbreviates them.
 
 **RK-format-cbe6a4** — The display name is at most 64 bytes, so no authenticator
@@ -216,14 +244,15 @@ the longest suffix any platform set can produce, ` - Age - mac+Win+Linux -
 X25519 - no-UV` (39 bytes), as if macOS had been supported from the start.
 
 A single budget means a label that fits one credential fits any other, now and
-after macOS arrives.
+after macOS arrives. `PQ1024` is exactly as long as `X25519`, so the default
+kind did not change it.
 
-**RK-format-3c2f7e** — `generate --display-name TEXT` replaces the whole display
+**RK-format-5daecc** — `generate --display-name TEXT` replaces the whole display
 name with `TEXT` (valid UTF-8, no control characters, at most 64 bytes). In that
 case, and whenever it composes the default, `generate` notes that the display
 name can be changed later — with `--display-name` at creation or with tools such
-as ykman afterwards — and recommends keeping the technical details, because on
-Windows they are what tells a legitimate prompt from a suspicious one.
+as ykman afterwards — and recommends keeping the technical details, because
+credential lists such as ykman's show them.
 
 **RK-format-bda105** — The display name is informational. Other tools can rename
 it, so no decision the plugin makes reads it; enforcement uses `user.id` alone.

@@ -42,6 +42,8 @@ The default is `auto`. `builtin` on a device without built-in UV is an error.
 
 ## Tokens
 
+{{#option O-3ddcbb}}
+
 <!-- provenance pending -->
 
 **RK-ctap-82be84** — The plugin obtains UV as a pinUvAuthToken, with
@@ -53,20 +55,27 @@ Both produce a token that marks the request as user-verified, so a PIN and a
 fingerprint unlock the same with-UV secret. A credential created with the PIN
 decrypts with a fingerprint, and the reverse.
 
-**RK-ctap-b59862** — Each command obtains at most one token, carrying every
-permission the command needs: `mc` and `cm` for `generate`, `ga` for decrypting
-and for `recipients` and `pinned-identities`, `cm` for `list` and `delete`.
+**RK-ctap-854098** — Each command obtains at most one token, carrying every
+permission the command needs — `mc` and `cm` for `generate`, `ga` for decrypting
+and for `recipients` and `pinned-identities`, `cm` for `list` and `delete` — and
+always the permissions RP ID `age-plugin-fido2-rk`.
 
-On a fingerprint key that means one scan per command.
+On a fingerprint key that means one scan per command. Bound to this RP, a token
+can create, read and delete only this RP's credentials, so no token the plugin
+holds can reach the user's other credentials on the key. CTAP 2.1 also refuses a
+bound token the key-wide calls, the slot count and the list of relying parties
+(spike [`canokey`](../reference/spikes.md#canokey)), so slot counts come from
+`authenticatorGetInfo` instead.
 
 **RK-ctap-601c1c** — A token obtained by built-in UV also counts as user
 presence for the command that consumes it, so after a fingerprint scan the flow
 never also says "touch your key".
 
-Pending spike [`bio-token`](../reference/spikes.md#bio-token): CTAP 2.1 records
-user presence in a built-in-UV token (`userPresent`), which spares the second
-touch. The spike confirms that a YubiKey Bio accepts the combined permissions
-and honors `userPresent`.
+CTAP 2.1 records user presence in a built-in-UV token (`userPresent`), which
+spares the second touch. Spike [`bio-token`](../reference/spikes.md#bio-token)
+found a YubiKey Bio (firmware 5.8.0) granting one fingerprint token with `mc`
+and `cm`, and one with `ga`, neither request then waiting for a separate touch;
+and a PIN and a fingerprint unlocking the same with-UV secret.
 
 ## PIN safety
 

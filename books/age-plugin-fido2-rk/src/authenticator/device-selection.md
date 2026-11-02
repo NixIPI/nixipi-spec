@@ -38,9 +38,10 @@ APDU to a smart-card interface. Each physical key therefore appears once, and a
 gpg or ssh session using the key's OpenPGP or PIV application is never
 disturbed.
 
-**RK-ctap-c87290** — The plugin queries `authenticatorGetInfo` on each candidate
-(no touch) and drops any that does not report `FIDO_2_1`, the `rk` option and
-the `hmac-secret` extension.
+**RK-ctap-6aba0e** — The plugin queries `authenticatorGetInfo` on each candidate
+(no touch) and drops any that does not report `FIDO_2_1`, PIN/UV auth protocol
+2, the `rk`, `credMgmt` and `pinUvAuthToken` options, and the `hmac-secret` and
+`credProtect` extensions.
 
 **RK-ctap-e21e1e** — With one candidate left, the plugin uses it without asking.
 
@@ -64,9 +65,19 @@ $ age-plugin-fido2-rk devices
 /dev/hidraw4   Yubico YubiKey OTP+FIDO+CCID   fw 5.8.0   rk hmac-secret hmac-secret-mc   PIN set   87 slots free   ← selected
 ```
 
+{{#option O-ece768}}
+
+{{#option O-3ddcbb}}
+
 <!-- provenance pending -->
 
-**RK-ctap-f164aa** — `devices` lists every FIDO HID device found, its firmware,
+**RK-ctap-7a3717** — `devices` lists every FIDO HID device found, its firmware,
 its relevant capabilities, whether a PIN or built-in UV is configured, its free
-resident-credential slots, and either `← selected` or the reason it was
-rejected. It needs no touch and no PIN.
+resident-credential slots when it reports them, and either `← selected` or the
+reason it was rejected. It needs no touch and no PIN.
+
+A key reports free slots in `authenticatorGetInfo`'s
+`remainingDiscoverableCredentials`, which CTAP makes optional: spike
+[`fresh-key`](../reference/spikes.md#fresh-key) found a YubiKey Bio reporting it,
+and spike [`canokey`](../reference/spikes.md#canokey) found QEMU's CanoKey
+leaving it out.

@@ -25,8 +25,9 @@ verified attestation is a refusal, never a warning. Each refusal ends with a
 then refuses. The failure is reported as a possible rogue device.
 
 No recipient was ever printed for that credential, so nothing can have been
-encrypted to it, and leaving it would only leave a suspect entry in a slot. This
-is the only deletion the plugin performs without being asked (see [Credential
+encrypted to it, and leaving it would only leave a suspect entry in a slot. A
+detected relay is the only other reason the plugin deletes a credential without
+being asked (see [Credential
 management](../authenticator/credential-management.md#deleting)).
 
 **RK-attest-8a155d** — A credential created with attestation has `user.id` flag

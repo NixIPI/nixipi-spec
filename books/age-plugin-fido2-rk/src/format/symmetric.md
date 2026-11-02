@@ -16,22 +16,26 @@ compromised host exposes only the files actually decrypted or encrypted on it.
 
 The price is that there is no public key: **encrypting needs the security key**,
 a touch and, for a UV credential, user verification. Nobody else can encrypt to
-a symmetric credential, and every encryption prompts — including each save in
-`sops edit` and every `sops updatekeys`.
+a symmetric credential, and every encryption prompts: `sops encrypt` and every
+`sops updatekeys` included. Saving an existing file in `sops edit` does not,
+because sops keeps the file's data key and wraps nothing again.
 
 ## The credential
 
 {{#option O-ea5867}}
 
+{{#option O-17e099}}
+
+{{#option O-24fceb}}
+
 <!-- provenance pending -->
 
-**RK-format-23041b** — `generate --symmetric` creates a symmetric credential:
-flag bit 5 is set, and the credential is otherwise created exactly as any other
-(see [Credentials](credentials.md)).
+**RK-format-24ebff** — `generate --symmetric` creates a symmetric credential:
+its kind is `11`, and it is otherwise created exactly as any other (see
+[Credentials](credentials.md)).
 
-**RK-format-935211** — A symmetric credential has no KEM. `--symmetric` cannot
-be combined with `--classic` or `--native`, and a credential with both bit 3 and
-bit 5 set is treated as foreign.
+**RK-format-aab2e1** — A symmetric credential has no KEM. `--symmetric` cannot
+be combined with `--kem` or `--native`.
 
 **RK-format-8756e8** — A symmetric credential's display name uses `Sym` in place
 of the KEM, for example `vault - Age - Linux - Sym`.
@@ -45,19 +49,19 @@ encryption](#binding-at-encryption)).
 
 <!-- provenance pending -->
 
-**RK-format-825634** — A symmetric recipient is the plugin recipient string with
+**RK-format-0769e2** — A symmetric recipient is the plugin recipient string with
 HRP `age1fido2-rk` whose bech32 data is, byte for byte:
 
 | Offset | Length | Content |
 |---|---|---|
 | 0 | 1 | Format version, `0x01` |
-| 1 | 1 | Flags: the credential's `user.id` flags byte, with bit 5 set |
+| 1 | 1 | Flags: the credential's `user.id` flags byte, of kind `11` |
 | 2 | 1 | Credential algorithm: `0x01` ES256, `0x02` EdDSA, `0x03` ES384 |
 | 3 | 1 | Credential ID length `n` |
 | 4 | `n` | Credential ID |
 | 4 + `n` | rest | Credential public key: compressed SEC1 point (ES256, ES384) or the 32-byte Ed25519 key |
 
-Bit 5 of the flags byte tells a reader which recipient layout follows.
+The flags byte's kind field tells a reader which recipient layout follows.
 
 **RK-format-e5aa76** — A symmetric recipient carries the age recipient label
 `postquantum`.
@@ -118,17 +122,27 @@ Attestation at `generate` proves the credential is genuine. But a symmetric
 recipient's secret is produced again at *every* encryption, and a rogue device
 present then could hand back an output its maker knows.
 
+{{#option O-9689f2}}
+
 <!-- provenance pending -->
 
-**RK-format-b1c1b4** — At every encryption, the plugin verifies the assertion's
-signature over the authenticator data and clientDataHash with the credential
-public key carried in the recipient, and checks that the authenticator data's RP
-ID hash is `SHA-256("age-plugin-fido2-rk")` and that its UV flag matches the
-recipient's flags. Only then does it use `H`.
+**RK-format-5bb601** — At every encryption, the plugin asks for `S` as both of
+`hmac-secret`'s salts. It verifies the assertion's signature over the
+authenticator data and clientDataHash with the credential public key carried in
+the recipient, checks that the authenticator data's RP ID hash is
+`SHA-256("age-plugin-fido2-rk")` and that its UV flag matches the recipient's
+flags, and checks that the two 32-byte outputs are equal. Only then does it use
+`H`, the first of them.
 
-The `hmac-secret` output sits inside the signed authenticator data, so a valid
-signature from the attested credential key proves the output came from the
-genuine credential.
+The `hmac-secret` output travels inside the signed authenticator data,
+encrypted under the PIN/UV protocol's shared secret, so a valid signature from
+the attested credential key proves the authenticator data came from the genuine
+credential. It cannot prove that the shared secret was negotiated with that
+authenticator: a [relay](../foundations/threat-model.md#out-of-scope) that
+re-keys the channel decrypts the output and passes the signed data on
+unchanged. Asked for the same salt twice, the genuine credential returns two
+equal outputs, and the host decrypting them under a re-keyed secret does not:
+the check catches such a relay, though it cannot catch one that only listens.
 
 ## Rederiving the recipient
 

@@ -10,10 +10,16 @@
 
 {{#quote Q-710cd3}}
 
+{{#option O-26588a}}
+
+{{#option O-19fe94}}
+
 <!-- provenance pending -->
 
-**RK-cli-152bd7** — Messages are lower case and end without a full stop,
-following age's convention for plugin messages.
+**RK-cli-d3d941** — Every message, prompt and warning line starts in lower case
+and ends without a full stop, following age's convention for plugin messages.
+Two sentences in one message are joined with a semicolon. Proper names,
+acronyms such as PIN and UV, and quoted text keep their own case.
 
 **RK-cli-5bf62a** — Every error is followed by a line beginning `hint:` that
 names the command, flag or action that addresses it.
@@ -38,15 +44,17 @@ description of the action otherwise.
 This mirrors how [user verification](../authenticator/user-verification.md)
 already adapts to fingerprint keys: the plugin speaks to the key in front of it.
 
-**RK-cli-ac51b4** — An operation that needs one touch says `touch your key…`. An
-operation that needs more than one numbers each prompt and states its purpose,
-in the form `[n/N] touch your key to <purpose>…`:
+**RK-cli-ea9d04** — An operation that needs one touch says `touch your key…`. An
+operation that is known to need more than one numbers each prompt and states its
+purpose, in the form `[n/N] touch your key to <purpose>…`. A decryption that
+may stop after its first assertion states the purpose without numbering:
 
 | Operation | Prompts |
 |---|---|
 | `--no-uv` `generate` | `[1/2] touch your key to create the credential…`, `[2/2] touch your key to derive the touch-only key…` |
 | UV `generate` without `hmac-secret-mc` | `[1/2] touch your key to create the credential…`, `[2/2] touch your key to derive the key…` |
-| `recipients`, `pinned-identities` or a decryption needing both assertion groups | `[1/2] touch your key to read PIN-protected credentials…`, `[2/2] touch your key to read touch-only credentials…` |
+| `recipients` or `pinned-identities` on a key holding both kinds | `[1/2] touch your key to read PIN-protected credentials…`, `[2/2] touch your key to read touch-only credentials…` |
+| a decryption with both assertion groups | `touch your key to read touch-only credentials…`, then, only if that yields no file key, `touch your key to read PIN-protected credentials…` |
 | a decryption needing several assertions in one group (more than two salts) | `[n/N] touch your key to read PIN-protected credentials…` (or `touch-only`) for each |
 | encrypting to several symmetric recipients | `[n/N] touch your key to encrypt to <label or credential-ID prefix>…` for each |
 

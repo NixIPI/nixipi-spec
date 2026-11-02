@@ -6,6 +6,7 @@
 
 | Item | Why deferred | What would bring it back |
 |---|---|---|
+| **Windows** | its credentials need keys separate from Linux's: one PIN and touch through Windows' dialog can return every credential on the key | the author's decision; bit 2 is reserved and the research recorded ([Windows](../platforms/windows.md)) |
 | **macOS** | no date set | the author's decision; the slot is reserved ([macOS](../platforms/macos.md)) |
 | **NFC and PC/SC readers** | v1 is USB HID only, which also removes the duplicate-device and scdaemon problems by construction | a user with an NFC reader; a pure-Go pcscd client and the CTAP-over-APDU framing, behind the existing `Transport` interface |
 | **CTAP 2.1-PRE keys** | they need the preview command set and PIN protocol 1 | a user with such a key ([The CTAP2 client](../authenticator/ctap-client.md)) |

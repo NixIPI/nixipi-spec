@@ -40,13 +40,30 @@ exactly 32 bytes, and treats the credential as unusable for that request.
 ## Derivation
 
 Let `H` be the 32-byte hmac output and `F` the credential's flags byte written
-as exactly two lowercase hexadecimal digits (`0b` for flags `0x0b`).
+as exactly two lowercase hexadecimal digits (`03` for flags `0x03`). Which
+derivation applies is the credential's kind (see
+[Credentials](credentials.md#flags)); a symmetric credential's is in [Symmetric
+credentials](symmetric.md#derivation).
 
 {{#option O-174abe}}
 
+{{#option O-fbd5f6}}
+
 <!-- provenance pending -->
 
-**RK-format-b3019b** — For a post-quantum credential (flag bit 3 clear):
+**RK-format-d6da99** — For an `mlkem1024p384` credential (kind `00`):
+
+```
+seed = HKDF-SHA256(IKM = H, salt = empty,
+                   info = "age-plugin-fido2-rk/v1/mlkem1024p384/flags=" ‖ F,
+                   L = 32)
+```
+
+The key pair is the HPKE `DeriveKeyPair(seed)` of KEM `0x0051`, ML-KEM-1024
+with P-384, as Go's `crypto/hpke` implements it
+(`hpke.MLKEM1024P384().DeriveKeyPair`). Its public key is 1,665 bytes.
+
+**RK-format-43cf40** — For an `mlkem768x25519` credential (kind `01`):
 
 ```
 seed = HKDF-SHA256(IKM = H, salt = empty,
@@ -58,7 +75,7 @@ The 32-byte `seed` is the age hybrid identity's seed: the identity is the one
 age's `ParseHybridIdentity` returns for the bech32 string with HRP
 `AGE-SECRET-KEY-PQ-` encoding `seed`.
 
-**RK-format-e3816b** — For a classic credential (flag bit 3 set):
+**RK-format-e07692** — For an X25519 credential (kind `10`):
 
 ```
 sk = HKDF-SHA256(IKM = H, salt = empty,
@@ -72,17 +89,18 @@ encoding `sk`.
 
 **RK-format-13948b** — `F` enters `info` as text: exactly two lowercase,
 zero-padded hexadecimal digits. Every `info` string is therefore printable
-ASCII, for example `age-plugin-fido2-rk/v1/mlkem768x25519/flags=0b`.
+ASCII, for example `age-plugin-fido2-rk/v1/mlkem1024p384/flags=03`.
 
-Any other spelling of the flags (`0B`, `b`, a raw byte) derives a different key,
-so the test vectors pin this exactly. Printable `info` strings let a
-reimplementation copy them as literals.
+Any other spelling of the flags (`3`, a raw byte, or upper case once a flags
+byte can hold a letter) derives a different key, so the test vectors pin this
+exactly. Printable `info` strings let a reimplementation copy them as literals.
 
-All ML-KEM and X25519 arithmetic is age's. The plugin derives a seed and hands
-it to age; it implements no KEM itself. Going through the bech32 string is a
-workaround: age 1.3 has no constructor that takes a seed directly, and the
-encoding is fixed by the age specification. [Memory](../host/memory.md) covers
-the cost of that string.
+The plugin implements no KEM itself. For `mlkem768x25519` and X25519 all KEM
+arithmetic is age's: the plugin derives a seed and hands it to age. Going
+through the bech32 string is a workaround: age 1.3 has no constructor that
+takes a seed directly, and the encoding is fixed by the age specification.
+[Memory](../host/memory.md) covers the cost of that string. For `mlkem1024p384`
+it is the Go standard library's `crypto/hpke`, which takes the seed as bytes.
 
 ## Why the flags are in `info`
 

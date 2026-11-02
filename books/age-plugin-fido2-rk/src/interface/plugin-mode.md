@@ -27,9 +27,17 @@ display commands.
 framework's `DisplayMessage`, asks for the PIN with `RequestValue` marked
 secret, and asks for confirmation with `Confirm`.
 
-age prefixes displayed messages with the plugin's name, so a message reads, for
-example, `age: fido2-rk: touch your key…`. The exact prefix is age's; the
-[transcripts](transcripts.md) normalize it.
+age 1.3.2 prefixes a displayed message with the plugin's name, so it reads, for
+example, `age: fido2-rk plugin: touch your key…`; rage 0.11.4 shows it with no
+prefix; sops 3.13.3 does not show it at all (see [sops](../integrations/sops.md)).
+The prefix is the client's, and the [transcripts](transcripts.md) normalize it.
+
+**RK-cli-303bd3** — In plugin mode, a PIN request that a touch follows reads
+`enter PIN for <device>, then touch it`, with no colon at the end.
+
+sops shows no plugin messages, so the PIN request is the one place every client
+shows; naming the touch there tells a sops user to touch. rage adds its own
+`: ` after a prompt, so the plugin's text ends without one.
 
 **RK-cli-21e143** — Messages tell the user what the key is waiting for *before*
 it starts waiting: "touch your key…" is shown before the request that needs the

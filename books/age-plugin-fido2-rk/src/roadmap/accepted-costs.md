@@ -13,8 +13,8 @@ Consequences of v1's design that are known and accepted.
   credentials](../format/symmetric.md), with a fresh secret per file, limit a
   compromised host to the files actually decrypted or encrypted on it, at the
   cost of every encryption needing the key and there being no public recipient.
-- **A symmetric credential prompts at every encryption,** including every save
-  in `sops edit` and every `sops updatekeys`, and nobody else can encrypt to it.
+- **A symmetric credential prompts at every encryption,** including every
+  `sops updatekeys`, and nobody else can encrypt to it.
 - **A prompt and a touch per foreign blob.** Unlinkable stanzas cannot say which
   credential they are for, so a blob for another `fido2-rk` credential costs a
   prompt before it is rejected. With two keys in one `.sops.yaml`, a decryption
@@ -29,7 +29,6 @@ Consequences of v1's design that are known and accepted.
   platforms, its KEM and whether it was attested.
 - **Native opt-in prompts.** The native opt-in identity may prompt for files
   encrypted to unrelated plain age keys.
-- **Long recipients.** A post-quantum recipient is about 2,000 characters.
+- **Long recipients.** A post-quantum recipient is about 2,700 characters for
+  `mlkem1024p384` and 2,000 for `mlkem768x25519`.
   Fingerprints make them comparable; nothing makes them short.
-- **Windows' weaker guarantees**, accepted for a separate, explicitly created
-  credential ([Windows](../platforms/windows.md)).

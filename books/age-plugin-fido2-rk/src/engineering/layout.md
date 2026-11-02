@@ -43,7 +43,7 @@ implementation can run the suite from its pinned input.
 
 <!-- provenance pending -->
 
-**RK-eng-f0a034** — `nixipi/age-plugin-fido2-rk` is laid out as follows:
+**RK-eng-bf7787** — `nixipi/age-plugin-fido2-rk` is laid out as follows:
 
 ```
 flake.nix flake.lock go.mod go.sum vendor/ REUSE.toml
@@ -51,14 +51,13 @@ cmd/age-plugin-fido2-rk/      main.go: command dispatch and plugin.Main
 internal/ctap/                the CTAP2 client: hidraw and test-seam transports,
                               CTAPHID, PIN/UV protocol 2, commands, device
                               selection, user verification
-internal/ctap/winhello/       the Windows webauthn.dll backend (GOOS=windows)
 internal/rk/                  the format: derivation, encodings, wrap, unwrap
 internal/attest/              attestation verification and trust anchors
 internal/secmem/              secret buffers
 internal/sandbox/             Landlock, dumpability, parent-death handling
 testdata/fuzz/                fuzz corpora
 .gitlab-ci.yml ci.sh renovate.json vulnix-whitelist.toml .gitleaks.toml .semgrep/
-README.md SECURITY.md CHANGELOG.md CLAUDE.md PLAN.md LICENSE
+README.md SECURITY.md CHANGELOG.md AGENTS.md PLAN.md LICENSE LICENSES/
 ```
 
 **RK-eng-94de37** — The implementation's flake takes the specification
@@ -85,11 +84,15 @@ flake's back.
 
 <!-- provenance pending -->
 
-**RK-eng-1a6bdd** — Every source file carries an SPDX header with
-`SPDX-License-Identifier: MIT`. `REUSE.toml` annotates generated and
-comment-less files (`flake.lock`, and in the implementation `vendor/` and
-`go.sum`; in the specification `testdata/`), so `reuse lint` passes over each
-whole tree.
+**RK-eng-1433e9** — Every source file of the implementation carries an SPDX
+header with `SPDX-License-Identifier: MIT`. Its `REUSE.toml` annotates generated
+and comment-less files (`flake.lock`, `go.sum`, and `vendor/` with its modules'
+own licenses), so `reuse lint` passes over the whole tree. The NixIPI spec
+licenses this book and its conformance suite under CC0 1.0, by its own rules.
 
-**RK-eng-2049de** — Both flakes support `x86_64-linux` and `aarch64-linux`, use
-`nixos-unstable`, and format with `nixpkgs-fmt`.
+**RK-eng-1c05fc** — Both flakes support `x86_64-linux` and `aarch64-linux` and
+format with `nixpkgs-fmt`. The implementation pins a NixOS release branch, and
+moves to the next one once every tool the book names builds there.
+
+On `nixos-unstable` in November 2026, semgrep and sbomnix did not build;
+`nixos-26.05` builds every tool.

@@ -4,119 +4,102 @@
 
 # Windows
 
-**Windows works, but is not recommended, needs a separate credential, and is not
-covered by CI.** This chapter says why and what the plugin does there.
+**Deferred until after v1**, because Windows needs keys separate from Linux's.
+Nothing in v1 runs on Windows; this chapter records what is reserved, and what
+the research before the deferral found, so that adding it reshapes nothing.
 
-## Why it is different
-
-Since Windows 10 1903, programs without administrator rights cannot talk to FIDO
-devices over raw HID. They must use the operating system's WebAuthn API,
-`webauthn.dll`. That API supports `hmac-secret`, so the cryptography works, but:
-
-- **Windows owns the dialog.** PIN entry, fingerprint scans and choosing a key
-  happen in Windows' own interface, so none of the plugin's
-  [user-verification](../authenticator/user-verification.md) rules apply.
-- **An empty allow list shows Windows' account picker**, which returns one
-  credential the user picks — and may offer phone or Windows Hello passkeys
-  besides.
-- **There is no credential management for external keys.** Listing and deleting
-  are done in Windows Settings, or not at all.
-- **The secret passes through Windows' WebAuthn service**, outside the plugin's
-  process, and none of the Linux [host security](../host/index.md) measures
-  exist there: no `memfd_secret`, no Landlock, no non-dumpable mode, no
-  `runtime/secret`. The pagefile, hibernation and Windows Error Reporting crash
-  dumps can all capture it.
-
-A compromised Windows host during a decryption exposes the long-term secret of
-the credential used. Hence a separate credential: a Windows compromise exposes
-only what was encrypted to credentials created for Windows.
-
-## Credentials
-
-{{#quote Q-3e01a6}}
+{{#quote Q-1ec7a1}}
 
 <!-- provenance pending -->
 
-**RK-platform-894561** — Windows uses only credentials whose platform set
-includes `Windows`, created on Linux with `generate --windows`.
+**RK-platform-9bdca2** — Flag bit 2 and the platform-set member `Windows` are
+reserved for Windows. v1 never sets them and treats a credential that has bit 2
+set as foreign.
 
-**RK-platform-c6ed91** — `generate --windows` warns that the credential's secret
-will be exposed to Windows, explains that files meant for Windows should be
-encrypted to this credential only, and prints the credential's pinned identity.
+v1's `generate` has no `--windows`, and a Linux kernel running under WSL counts
+as Windows (see [Platform sets](platform-sets.md)).
 
-A Windows credential can also be [symmetric](../format/symmetric.md) (`generate
---windows --symmetric`). A Windows compromise then exposes only the files
-actually decrypted there, not everything encrypted to the credential. Encrypting
-to it needs the key, and happens on Linux, since Windows is decrypt-only.
+## Why it needs separate keys
 
-## The invariant on Windows
+{{#option O-8bc8ce}}
 
-Windows offers no way to look at a credential before its secret is returned, so
-the plugin must decide from what it already has.
+{{#option O-6f813b}}
+
+{{#quote Q-87043c}}
+
+Since Windows 10 1903, programs without administrator rights cannot talk to FIDO
+devices over raw HID. They must use the operating system's WebAuthn API,
+`webauthn.dll`, which owns the dialog: PIN entry, fingerprint scans and choosing
+a key happen in Windows' own interface, and its prompts never say which
+credential a request wants. Another program's request for this RP looks the same
+as the plugin's, and given an empty allow list, one PIN and touch return the
+output of every PIN-protected credential of this RP on the key. Spike
+[`windows-picker`](../reference/spikes.md#windows-picker) found the account
+picker naming credentials by user name only, and appearing only after the PIN
+and the touch, once the key had answered for every credential. Platform sets
+cannot keep a Linux-only credential from such a request, so a key that decrypts
+on Windows must hold Windows credentials only.
+
+This is touch confusion, as on any host (see the [threat
+model](../foundations/threat-model.md#out-of-scope)), and one PIN and touch
+returning every credential is CTAP's own behavior, which the plugin relies on
+when it decrypts on Linux (spike
+[`multi-hmac`](../reference/spikes.md#multi-hmac)). What Windows changes is the
+plugin's own use: decrypting there means approving prompts for this RP as a
+matter of course. A key without Windows credentials is not in that position.
+Used on Windows for another relying party, such as a website's sign-in, its
+requests reach only that relying party's credentials, and Windows' prompt names
+the relying party.
+
+## The expected shape
 
 {{#quote Q-3e01a6}}
 
 {{#quote Q-23b6db}}
 
-<!-- provenance pending -->
+{{#option O-79ee7e}}
 
-**RK-platform-cff622** — On Windows the plugin never makes an assertion with an
-empty allow list. The empty identity and the native opt-in identity are refused
-there, with a hint to use the Windows credential's pinned identity.
+{{#option O-cde0bb}}
 
-**RK-platform-22c9ba** — On Windows the plugin decrypts only with a pinned
-identity whose flags include the `Windows` bit, and asks for exactly that
-credential. A pinned identity without the bit is refused before any request is
-made.
+{{#option O-c5f653}}
 
-`pinned-identities`, run on Linux, prints the pinned identity of every
-credential; the Windows ones are the ones to use there. They are not secret and
-suit `SOPS_AGE_KEY` on Windows.
+Recorded so the reservation can be judged:
 
-**RK-platform-91da5a** — If, after the response, the returned `user.id` does not
-include `Windows` in its platform set — which only a hand-forged identity could
-cause — the plugin does not use the output. It wipes its copy as it would any
-secret after use, refuses, and reports the event as a violation of the platform
-invariant. Nothing on the authenticator or on disk is changed.
-
-## What the plugin cannot enforce
-
-<!-- provenance pending -->
-
-**RK-platform-988898** — Any other Windows software, malware included, can ask
-the plugged-in key for any credential through `webauthn.dll`, given the user's
-touch and PIN in Windows' dialog. The README and the `generate --windows`
-warning state this, with the two mitigations:
-
-- **Read the dialog.** A Windows prompt for a credential whose name contains
-  `Age - Linux` (rather than `Age - Win+Linux`) is not this plugin asking.
-  Refuse it. The signal holds only while the display name keeps its technical
-  details, which is why `generate` recommends keeping them.
-- **For full isolation, keep Windows credentials on a separate security key.**
-
-## Scope
-
-<!-- provenance pending -->
-
-**RK-platform-96f4b9** — On Windows the plugin decrypts only: with age, rage,
-and sops given the pinned identity. `generate`, `list`, `delete`, `recipients`,
-`pinned-identities` and `devices` report that they are Linux-only.
-
-**RK-platform-f56849** — The Windows backend is pure Go, calling `webauthn.dll`
-through `golang.org/x/sys/windows`. Cancellation uses
-`WebAuthNCancelCurrentOperation`.
-
-`go-ctap/winhello` is a reference for the API, not a dependency.
-
-## Support level
-
-{{#quote Q-3e01a6}}
-
-<!-- provenance pending -->
-
-**RK-platform-7e153c** — Windows has no CI runners and no hardware tests. Linux
-CI compiles the `GOOS=windows` build and unit-tests the refusal rules above,
-which are pure functions of an identity and a platform.
-
-The concerns on Windows run deeper than any CI would catch, and the Linux CI
-already exercises almost everything the two builds share.
+- **Credentials**: created on Linux with `generate --windows`, platform set
+  `Windows+Linux`, on a key that holds no other credential of this plugin, which
+  `generate` would enforce. A Windows credential could also be
+  [symmetric](../format/symmetric.md), so that a Windows compromise would expose
+  only the files actually decrypted there.
+- **No touch-only credentials**: Windows verifies the user for every request
+  that asks for `hmac-secret`, even with verification discouraged, so it only
+  ever obtains a credential's with-UV secret (spike
+  [`windows-no-uv`](../reference/spikes.md#windows-no-uv)). `generate` would
+  refuse `--windows --no-uv`. Windows also asks for the PIN on every such request.
+- **Raw salts**: an unprivileged program passes its own `hmac-secret` salts
+  through unchanged with `WEBAUTHN_AUTHENTICATOR_HMAC_SECRET_VALUES_FLAG`
+  (`0x00100000`), rather than hashed as WebAuthn's PRF extension hashes them
+  (spike [`windows-raw-salt`](../reference/spikes.md#windows-raw-salt)).
+- **The invariant**: Windows offers no way to look at a credential before its
+  secret is returned, so the plugin would never make an empty-allow-list
+  request there. It would decrypt only with a [pinned identity](../format/identities.md)
+  whose flags include the `Windows` bit, refuse any other before a request, and
+  wipe and report an output whose returned `user.id` lacks `Windows`.
+- **Decrypt-only**: there is no credential management for external keys, so
+  `generate`, `list`, `delete`, `recipients`, `pinned-identities` and `devices`
+  would stay Linux-only.
+- **Host security**: none of the Linux [measures](../host/index.md) exist
+  there: no `memfd_secret`, no Landlock, no non-dumpable mode, no
+  `runtime/secret`. The secret also passes through Windows' WebAuthn service,
+  outside the plugin's process, and the pagefile, hibernation and Windows Error
+  Reporting crash dumps can all capture it.
+- **The event log**: `Microsoft-Windows-WebAuthN/Operational`, on by default as
+  a 5 MB ring that any signed-in user can read, records each request in the
+  clear: the RP ID, a credential's user name, display name and ID, and the
+  calling program's path. It keeps the PIN, salts and outputs only encrypted or
+  redacted (spikes [`windows-no-uv`](../reference/spikes.md#windows-no-uv) and
+  [`windows-picker`](../reference/spikes.md#windows-picker)).
+- **Backend**: pure Go, calling `webauthn.dll` through
+  `golang.org/x/sys/windows`, with `WebAuthNCancelCurrentOperation` for
+  cancellation. `go-ctap/winhello` is a reference for the API.
+- **Label budget**: unchanged. The 25-byte budget was computed from the longest
+  suffix any platform set can produce, `Win+Linux` included.

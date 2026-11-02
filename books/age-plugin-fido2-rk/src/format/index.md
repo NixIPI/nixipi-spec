@@ -21,5 +21,5 @@ freeze](versioning.md) says when it may change.
 - [Versioning and the format freeze](versioning.md)
 
 The exact constants are collected in [Constants](../reference/constants.md), and
-every encoding here has language-agnostic test vectors in `testdata/vectors/`
-(see [Testing](../engineering/testing.md)).
+every encoding here has language-agnostic test vectors in the conformance
+suite's `testdata/vectors/` (see [Testing](../engineering/testing.md)).

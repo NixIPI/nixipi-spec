@@ -26,8 +26,8 @@ and block hibernation while they exist. The system call has been enabled by
 default since Linux 6.5; the dev machine runs 7.2. The buffers occupy a few
 pages, well inside the default 8 MiB `RLIMIT_MEMLOCK`.
 
-Pending spike [`memfd-secret`](../reference/spikes.md#memfd-secret): confirms
-the system call works on the dev kernel without boot parameters.
+Spike [`memfd-secret`](../reference/spikes.md#memfd-secret) found the system
+call working on the dev kernel without boot parameters.
 
 **RK-host-cd2389** — Every secret buffer is zeroed with a write the compiler may
 not elide, then unmapped, as soon as it is no longer needed.
@@ -39,9 +39,9 @@ PIN-protocol response (the token, the hmac output) into one.
 ## Go-heap copies
 
 Some copies cannot be kept off the Go heap: the bech32 seed string age's parser
-requires, the internals of HKDF and of age's X25519 and ML-KEM code, the plugin
-framework's handling of the file key, and the PIN string the framework returns
-from a prompt.
+requires, the internals of HKDF, of age's X25519 and ML-KEM code and of
+`crypto/hpke`, the plugin framework's handling of the file key, and the PIN
+string the framework returns from a prompt.
 
 <!-- provenance pending -->
 
@@ -54,9 +54,11 @@ from a prompt.
 heap allocations made inside it once the garbage collector finds them
 unreachable.
 
-Pending spike [`runtime-secret`](../reference/spikes.md#runtime-secret):
-confirms the package's behavior with the experiment on and off, and on
-`GOOS=windows`.
+Spike [`runtime-secret`](../reference/spikes.md#runtime-secret) found a secret
+allocated inside `secret.Do` erased by the next garbage collection, and one
+allocated outside it not. The package protects linux/amd64 and linux/arm64
+only, and not goroutines started inside `secret.Do`: code that handles secrets
+starts none.
 
 **RK-host-531266** — A binary built without `GOEXPERIMENT=runtimesecret` prints,
 on every run, one line to standard error — "built without runtimesecret: reduced
@@ -89,19 +91,19 @@ credential's is used. Nothing secret survives one invocation.
 set, and only when `RLIMIT_MEMLOCK` allows it. It is never the default.
 
 The limit on the dev machine is systemd 261's built-in `DefaultLimitMEMLOCK` of
-8 MiB, matching the kernel default since 5.16, and it is the hard limit too. But
-size is not the real obstacle: with `MCL_FUTURE`, every new mapping is charged
-against the limit when it is made — even with `MCL_ONFAULT` — and Go grows its
-heap by reserving 64 MiB arenas, so the reservation would be refused and the
-runtime would abort. Without `MCL_FUTURE`, later heap growth is not covered. The
-secret buffers above already keep the important material out of swap.
-
-Pending spike [`mlockall`](../reference/spikes.md#mlockall): measures the
-plugin's locked and resident memory during a decryption and confirms the
-`MCL_FUTURE` behavior under the 8 MiB limit.
+8 MiB, matching the kernel default since 5.16, and it is the hard limit too. The
+limit counts mappings, not resident pages, and a Go program maps far more than
+it touches: spike [`mlockall`](../reference/spikes.md#mlockall) found one with
+2.5 MB resident already mapping 1.2 GB, so `mlockall` fails with `ENOMEM` under
+the 8 MiB limit even with `MCL_CURRENT` alone, at start. `AGE_FIDO2_RK_MLOCKALL`
+therefore takes effect only where the limit has been raised far beyond the
+default. The secret buffers above already keep the important material out of
+swap.
 
 ## On the wire
 
 The `hmac-secret` salt and output travel encrypted under the PIN-protocol shared
 secret, and the PIN travels as an encrypted hash. Nothing secret crosses USB in
-the clear.
+the clear. The shared secret comes from a P-256 key agreement, so a recording of
+that traffic is exposed to a future quantum computer, which the [threat
+model](../foundations/threat-model.md#out-of-scope) puts out of scope.

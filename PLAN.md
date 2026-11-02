@@ -122,18 +122,13 @@ question. The rounds paused on a KEM redesign the author raised (`mlkem1024p384`
 by default, through Go's `crypto/hpke`) and on research held outside the
 repository; they resume when the author is ready.
 
-**Spikes** (the book's spikes page), first the ones most able to reshape the
-design:
-
-1. The YubiKey 5 run (firmware 5.8.0) answered silent-hmac, multi-hmac,
-   two-salt and no-uv-generate, and partly attestation-object. Its results are
-   not yet written into the book.
-2. hmac-mc, ctaphid-cancel and bio-token need the implementation's own CTAP
-   client or a YubiKey Bio. Reading a fresh key's getInfo, untouched, is the
-   basis for a "set your key up first" message.
-3. ctap-conformance, with the implementation's first CTAP client code.
-4. runtime-secret, memfd-secret, landlock and mlockall, on the host.
-5. sops-pin, encrypt-prompts and passless, with clients and the virtual key.
+**Spikes** (the book's spikes page). Run and written into the book:
+silent-hmac, multi-hmac, two-salt, no-uv-generate, attestation-object, hmac-mc,
+ctaphid-cancel, fresh-key, bio-token, runtime-secret, memfd-secret, landlock,
+sops-pin, encrypt-prompts, windows-no-uv, windows-raw-salt, windows-picker and
+canokey.
+passless is superseded by canokey. Still to run: ctap-conformance, and
+mlockall's measurement of a decryption, both with the implementation's own code.
 
 **Open questions** (the book's open-questions page) are ruled on, and each
 ruling is written into its chapter.

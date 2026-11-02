@@ -10,19 +10,22 @@
 
 <!-- provenance pending -->
 
-**RK-attest-f3f507** — An attestation verifies when all of these hold:
+**RK-attest-eb9e1c** — An attestation verifies when all of these hold:
 
 1. its format is `packed` with an `x5c` certificate chain;
 2. its signature verifies over the authenticator data concatenated with the
    clientDataHash that `generate` sent, under the leaf certificate's public key
    (so an attestation replayed from another creation fails here);
-3. the chain verifies, with Go's `crypto/x509`, up to one of the embedded trust
+3. the chain verifies, with Go's `crypto/x509`, from the leaf through the
+   intermediates in `x5c` and the embedded ones up to one of the embedded trust
    anchors (or one added with `--attestation-roots`);
 4. the leaf certificate's `id-fido-gen-ce-aaguid` extension, when present,
    equals the AAGUID in the authenticator data;
 5. the leaf certificate meets the packed-attestation requirements: version 3,
    subject OU `Authenticator Attestation`, basic constraints CA false;
-6. the authenticator data's RP ID hash is `SHA-256("age-plugin-fido2-rk")`.
+6. the authenticator data's RP ID hash is `SHA-256("age-plugin-fido2-rk")`;
+7. the authenticator data's flags have user presence and attested credential
+   data set, and user verification set for a UV credential.
 
 **RK-attest-e39ac7** — `none` and self attestation never verify.
 
@@ -36,6 +39,8 @@ from *that* credential.
 
 {{#option O-306f5c}}
 
+{{#option O-9689f2}}
+
 <!-- provenance pending -->
 
 **RK-attest-7f8837** — When `generate` used `hmac-secret-mc`, the plugin takes
@@ -46,29 +51,37 @@ data, which the attestation signature covers.
 verifies that assertion's signature under the credential public key from the
 attested authenticator data before using its hmac output.
 
-Either way the recipient is cryptographically tied to the attested credential.
+Either way the recipient is tied to the attested credential's authenticator
+data. The output inside it travels encrypted under the PIN/UV channel, which
+nothing authenticates, so [Detecting a
+relay](../authenticator/generate.md#detecting-a-relay) completes the binding
+against a relay that re-keys that channel.
 
 **RK-attest-e57a20** — A [symmetric credential](../format/symmetric.md) derives
 nothing at `generate`. Its recipient carries the attested credential public key,
 and the binding is checked at every encryption instead (see [Binding at
 encryption](../format/symmetric.md#binding-at-encryption)).
 
-Pending spike [`attestation-object`](../reference/spikes.md#attestation-object):
-captures the dev key's attestation object to confirm the packed format, the
-chain shape under Yubico's current root, and that the `hmac-secret-mc` output
-sits inside the signed authenticator data.
+Spike [`attestation-object`](../reference/spikes.md#attestation-object) found
+the dev key's attestation `packed`, with UP, UV and AT set, and its
+`hmac-secret-mc` output inside the signed authenticator data.
 
 ## Trust anchors
 
 <!-- provenance pending -->
 
-**RK-attest-24c14c** — The plugin embeds Yubico's FIDO attestation roots: the
+**RK-attest-7b5a58** — The plugin embeds Yubico's FIDO attestation roots: the
 original root (serial 457200631) and the root Yubico introduced in 2025 for
-firmware 5.7.4 and later. Each is embedded as PEM, with its source URL and
-SHA-256 fingerprint recorded beside it, and each is checked against Yubico's
-published values when it is added.
+firmware 5.7.4 and later. It also embeds the intermediates that Yubico keys do
+not send in `x5c`, starting with "Yubico FIDO Attestation B2 1", and uses them
+only to build a chain, never as trust anchors. Each certificate is embedded as
+PEM, with its source URL and SHA-256 fingerprint recorded beside it, and each is
+checked against Yubico's published values when it is added.
 
-The dev key (firmware 5.8.0) chains to the newer root. The older root has a
+The dev key (firmware 5.8.0) chains to the newer root. Spike
+[`attestation-object`](../reference/spikes.md#attestation-object) found its
+`x5c` holding the leaf alone, issued by "Yubico FIDO Attestation B2 1", so
+without the embedded intermediate no chain could be built. The older root has a
 path-length constraint of zero that has tripped strict Go verifiers in the past;
 the tests cover it with a real chain.
 

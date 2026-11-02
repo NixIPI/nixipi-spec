@@ -43,8 +43,9 @@ checksums.
 
 <!-- provenance pending -->
 
-**RK-eng-7e8f6b** — Both repositories are canonical on gitlab.com under
-`NixIPI`, public, with `main` protected and "pipelines must succeed" enabled.
+**RK-eng-0e98ab** — Both repositories are canonical on gitlab.com under
+`nixipi`, public, with `main` protected. "Pipelines must succeed" is enabled once
+the NixIPI group runner exists.
 
 **RK-eng-d63138** — Each has a push mirror of its protected branches on
 github.com under the same name. A mirror's description points to GitLab; issues,
@@ -52,9 +53,9 @@ wiki and Actions are disabled; a pull-request template and the README direct
 contributors to GitLab; Dependabot alerts and private vulnerability reporting
 are enabled.
 
-**RK-eng-de9cfa** — Each mirror pushes with a fine-grained GitHub token limited
+**RK-eng-cdb16e** — Each mirror pushes with a fine-grained GitHub token limited
 to that repository's contents. Token expiry dates are recorded in each
-repository's `CLAUDE.md` until the shared infrastructure declares the mirrors
+repository's `AGENTS.md` until the shared infrastructure declares the mirrors
 (see [Repositories](repositories.md#shared-infrastructure)).
 
 A mirror whose token has expired fails silently.

@@ -54,7 +54,7 @@ smart-card interface.
 ```
 $ age-plugin-fido2-rk generate --name laptop -o laptop.pub
 using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-display name: "laptop - Age - Linux - PQ"
+display name: "laptop - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
@@ -82,7 +82,7 @@ Swap in the second key:
 ```
 $ age-plugin-fido2-rk generate --name backup -o backup.pub
 using Yubico YubiKey 5C NFC (/dev/hidraw5)
-display name: "backup - Age - Linux - PQ"
+display name: "backup - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
@@ -109,7 +109,7 @@ Nothing local is needed to decrypt:
 $ rm laptop.pub backup.pub
 $ age -d -j fido2-rk notes.age
 age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
 age: fido2-rk: touch your key…
 my secret notes
 ```
@@ -152,14 +152,12 @@ $ cd ~/infra
 $ sops encrypt -i secrets/db.yaml
 ```
 
-Editing prompts once; on save, sops re-encrypts to all three recipients without
-the key:
+Editing prompts once; on save, sops re-encrypts the values with the file's data
+key, which needs no security key:
 
 ```
 $ sops edit secrets/db.yaml
-age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-Enter PIN for Yubico YubiKey OTP+FIDO+CCID: ••••••
-age: fido2-rk: touch your key…
+enter PIN for Yubico YubiKey OTP+FIDO+CCID, then touch it ••••••
 ```
 
 ```
@@ -190,7 +188,7 @@ Every recipient comes back from the key alone, and `--expect` confirms it is the
 one attested at `generate`. Mismatches are reported for what they are:
 
 ```
-travel   no match in ~/infra/.sops.yaml
+7c2e90…  no match in ~/infra/.sops.yaml
 ci-touch matches, but generated with --no-attestation
 laptop   tampered: same credential, altered flags
 ```

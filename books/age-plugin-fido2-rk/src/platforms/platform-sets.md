@@ -35,15 +35,16 @@ its `user.id`, so checking afterwards is too late.
 How each platform satisfies this depends on what it lets the plugin do, and is
 specified in that platform's chapter.
 
-**RK-platform-0bd693** — A Linux kernel running under WSL counts as Windows. The
+**RK-platform-3a7dfc** — A Linux kernel running under WSL counts as Windows. The
 Linux build detects WSL (from `/proc/sys/fs/binfmt_misc/WSLInterop`, the
-`WSL_DISTRO_NAME` variable, or "microsoft" in `/proc/version`) and applies
-[Windows](windows.md)' rules there.
+`WSL_DISTRO_NAME` variable, or "microsoft" in `/proc/version`) and, since v1
+does not run on [Windows](windows.md), refuses there every command that talks to
+a key.
 
 A WSL 2 VM's memory is readable by the Windows host it runs on, so its trust is
 Windows' trust. Other Linux VMs running on Windows hosts cannot be detected
 reliably; the README says so.
 
-**RK-platform-13b258** — The display name states the platform set, so a request
-for a credential appears in every credential list and account picker with the
-platforms it was created for.
+**RK-platform-f13fcd** — The display name states the platform set, so a
+credential appears in every credential list that shows display names, such as
+ykman's and Yubico Authenticator's, with the platforms it was created for.

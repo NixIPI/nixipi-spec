@@ -12,24 +12,31 @@ published, committed and shared.
 
 {{#quote Q-6f67cc}}
 
+{{#option O-fbd5f6}}
+
 <!-- provenance pending -->
 
-**RK-format-9377b4** — A recipient is the age plugin recipient string with HRP
+**RK-format-730bbe** — A recipient is the age plugin recipient string with HRP
 `age1fido2-rk`, whose bech32 data is, byte for byte:
 
 | Offset | Length | Content |
 |---|---|---|
 | 0 | 1 | Format version, `0x01` |
 | 1 | 1 | Flags: the credential's `user.id` flags byte, exactly |
-| 2 | rest | Public key: the bech32 data of the credential's *native* recipient |
+| 2 | rest | Public key, by kind (below) |
 
-For a classic credential the public key is the 32-byte X25519 public key, the
-data of its `age1…` string. For a post-quantum credential it is the data of its
-`age1pq1…` string. A post-quantum recipient is about 2,000 characters long, like
-`age1pq1…` itself.
+| Kind | Public key |
+|---|---|
+| `mlkem1024p384` | the 1,665-byte HPKE public key (`SerializePublicKey`) |
+| `mlkem768x25519` | the bech32 data of its native `age1pq1…` recipient |
+| X25519 | the 32-byte X25519 public key, the data of its native `age1…` recipient |
 
-**RK-format-ebc600** — There is no separate KEM byte. The KEM is flag bit 3, so
-no redundant field can disagree with it.
+An `mlkem1024p384` recipient is about 2,700 characters long, an
+`mlkem768x25519` one about 2,000, like `age1pq1…` itself. A [symmetric
+credential](symmetric.md) has a recipient layout of its own.
+
+**RK-format-8b09d3** — There is no separate KEM byte. The KEM is the flags
+byte's kind field, so no redundant field can disagree with it.
 
 **RK-format-0693e3** — Flags are public, not encrypted. A recipient is a public
 key, and bech32 is an encoding.
@@ -83,11 +90,17 @@ plugin recipients is recorded in [age and rage](../integrations/age-rage.md).
 
 {{#option O-4ffcb2}}
 
+{{#option O-fbd5f6}}
+
 <!-- provenance pending -->
 
-**RK-format-fea2ef** — A credential's native recipient is its public key in
-plain age form: `age1pq1…` for post-quantum, `age1…` for classic. It is printed
-only on request (`--native`), and only for UV credentials.
+**RK-format-63e856** — A credential's native recipient is its public key in
+plain age form: `age1pq1…` for `mlkem768x25519`, `age1…` for X25519. It is
+printed only on request (`--native`), and only for UV credentials of those two
+kinds.
+
+age has no recipient type for `mlkem1024p384`, so an `mlkem1024p384` credential
+has no native recipient: encrypting to it always needs the plugin.
 
 A native recipient lets someone encrypt without the plugin installed. That
 matters for encryptors on other operating systems, for sops or agenix
