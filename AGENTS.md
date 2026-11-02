@@ -195,6 +195,9 @@ Requirements are `RK-<area>-<hex>` and commitments `C-<hex>`. Its conformance
 suite lives in `conformance/age-plugin-fido2-rk/`, and the book is released by
 signed tags of the form `age-plugin-fido2-rk-vMAJOR.MINOR`.
 
+- **What the book decides itself is an open question.** Where the book had to
+  decide something the user has not ruled on, it lists it on its open-questions
+  page with the reasoning, and it stands until it is ruled on.
 - **Pending spikes are explicit.** A statement that depends on an unverified
   fact opens with "Pending spike" and links its entry in the book's spikes page.
   When a spike runs, the chapters it names are updated before any implementation

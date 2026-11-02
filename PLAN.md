@@ -34,6 +34,10 @@ stale; the books are the specifications.
 - A core shared between books, cited across them.
 - Named subsets of a book's requirements, such as a minimal Nihil.
 - The NixIPI group runner, and the pipeline rules restored.
+- The shared NixIPI infrastructure flake: once it exists, each repository takes
+  its pipeline, Renovate configuration and release job from it.
+- The shared security policy on jaxxen.dev: once it is published, each book's
+  `SECURITY.md` and disclosure chapter point to it.
 - The GitHub mirrors, none of which exist yet: `github.com/nixipi/nixipi-spec`,
   `github.com/nixipi/acta` and `github.com/nixipi/nihil`, then the plugin's
   once it is hosted. README.md and AGENTS.md name a mirror once it exists.
@@ -131,6 +135,9 @@ design:
 4. runtime-secret, memfd-secret, landlock and mlockall, on the host.
 5. sops-pin, encrypt-prompts and passless, with clients and the virtual key.
 
+**Open questions** (the book's open-questions page) are ruled on, and each
+ruling is written into its chapter.
+
 **Conformance suite**, in `conformance/age-plugin-fido2-rk/`:
 
 1. The vector generator and `testdata/vectors/`.
@@ -142,3 +149,6 @@ design:
 6. The virtual-key VM test.
 7. Flake outputs for all of the above, and each requirement's covering check in
    `requirements.json`.
+
+**The first release**, `age-plugin-fido2-rk-v1.0`, freezes the format once the
+provenance rounds, the spikes and the conformance suite are done.
