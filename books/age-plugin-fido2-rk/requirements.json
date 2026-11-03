@@ -1894,8 +1894,14 @@
     {
       "chapter": "interface/messages.md",
       "check": null,
-      "id": "RK-cli-66429c",
-      "statement": "An operation that needs one touch says `touch your key…`. An operation that is known to need more than one numbers each prompt and states its purpose, in the form `[n/N] touch your key to <purpose>…`. A decryption that may stop after its first assertion states the purpose without numbering:"
+      "id": "RK-cli-1aaac9",
+      "statement": "An operation that needs one touch says `touch your key…`. An operation that is known to need more than one numbers each prompt and states its purpose, in the form `[n/N] touch your key to <purpose>…`. A decryption that may stop after its first assertion states the purpose without numbering. Where a fingerprint scan stands for a step's touch, the rule after the table applies instead:"
+    },
+    {
+      "chapter": "interface/messages.md",
+      "check": null,
+      "id": "RK-cli-5547f7",
+      "statement": "On a fingerprint key, a scan that also stands for the touch of the steps it unlocks is one prompt naming every purpose it covers: `[n/N] scan your fingerprint to <purpose>…` for a numbered step, `scan your fingerprint to <purpose>…` for a step that is not numbered, and `scan your fingerprint…` for an operation of one step. No touch prompt follows a scan, and the credentials a scan reads are called fingerprint-protected:"
     },
     {
       "chapter": "interface/messages.md",

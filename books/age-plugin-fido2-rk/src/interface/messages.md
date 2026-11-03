@@ -46,10 +46,12 @@ job, and a plain description of the action otherwise.
 This mirrors how [user verification](../authenticator/user-verification.md)
 already adapts to fingerprint keys: the plugin speaks to the key in front of it.
 
-**RK-cli-66429c** — An operation that needs one touch says `touch your key…`. An
+**RK-cli-1aaac9** — An operation that needs one touch says `touch your key…`. An
 operation that is known to need more than one numbers each prompt and states its
 purpose, in the form `[n/N] touch your key to <purpose>…`. A decryption that
-may stop after its first assertion states the purpose without numbering:
+may stop after its first assertion states the purpose without numbering. Where a
+fingerprint scan stands for a step's touch, the rule after the table applies
+instead:
 
 | Operation | Prompts |
 |---|---|
@@ -59,6 +61,30 @@ may stop after its first assertion states the purpose without numbering:
 | a decryption with both assertion groups | `touch your key to read touch-only credentials…`, then, only if that yields no file key, `touch your key to read PIN-protected credentials…` |
 | a decryption needing several assertions in one group (more than two salts) | `[n/N] touch your key to read PIN-protected credentials…` (or `touch-only`) for each |
 | encrypting to several symmetric recipients | `[n/N] touch your key to encrypt to <label or credential-ID prefix>…` for each |
+
+{{#quote Q-af7e60}}
+
+<!-- provenance pending -->
+
+**RK-cli-5547f7** — On a fingerprint key, a scan that also stands for the touch
+of the steps it unlocks is one prompt naming every purpose it covers:
+`[n/N] scan your fingerprint to <purpose>…` for a numbered step,
+`scan your fingerprint to <purpose>…` for a step that is not numbered, and
+`scan your fingerprint…` for an operation of one step. No touch prompt follows a
+scan, and the credentials a scan reads are called fingerprint-protected:
+
+| Operation | Prompts on a fingerprint key |
+|---|---|
+| `--no-uv` `generate` | `[1/2] scan your fingerprint to create the credential…`, `[2/2] touch your key to derive the touch-only key…` |
+| UV `generate` without `hmac-secret-mc` | `[1/2] scan your fingerprint to create the credential…`, `[2/2] scan your fingerprint to derive the key…` |
+| `generate` deleting the credential it just created | `scan your fingerprint to delete the new credential…` |
+| `recipients` | `scan your fingerprint to list and read fingerprint-protected credentials…`, then, when touch-only credentials are present, `touch your key to read touch-only credentials…` |
+| a decryption with both assertion groups | `touch your key to read touch-only credentials…`, then, only if that yields no file key, `scan your fingerprint to read fingerprint-protected credentials…` |
+| a decryption needing several fingerprint-protected assertions | `[n/N] scan your fingerprint to read fingerprint-protected credentials…` for each |
+| encrypting to several symmetric recipients | `[n/N] scan your fingerprint to encrypt to <credential-ID prefix>…` for each |
+
+`recipients` scans before it has listed the credentials, so it cannot number its
+steps yet; the scan names both of its purposes instead.
 
 **RK-cli-3ca1cf** — The user-verification prompt always comes before "touch your
 key". A PIN is entered before the authenticator starts waiting for a touch, so

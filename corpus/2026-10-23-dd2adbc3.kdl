@@ -1179,6 +1179,20 @@ entry "2026-11-03T05:30:43.950Z" {
     }
 }
 
+entry "2026-11-03T06:17:05.762Z" {
+    question #"In fingerprint mode, a scan already counts as the touch (RK-ctap-601c1c), but numbered steps still print "[n/N] touch your key to <purpose>…" after it (RK-cli-66429c): generate without hmac-secret-mc, decryptions needing several assertions, encrypting to several symmetric credentials, and recipients. How should a numbered step read on a fingerprint key?"#
+    text "on bio keys, where a single prompt can cover multiple things (uv + touch), the prompt should consolidate the purposes. instead of two lines of purposeA and purposeB, both purposes should be included in the one line."
+    option #""[n/N] scan your fingerprint to …""# recommended=#true {
+        description #"The numbered prompt becomes the scan prompt, e.g. "[2/3] scan your fingerprint to encrypt to 7c2e90…", replacing the plain "scan your fingerprint…"; a step whose scan already happened earlier in the command (recipients) prints nothing. RK-cli-66429c is replaced to say so."#
+    }
+    option "Plain scan prompt, no numbering" {
+        description #"Fingerprint mode shows "scan your fingerprint…" for every UV step and drops the numbered prompt; touch-only steps keep theirs."#
+    }
+    quote Q-af7e60 confidence=confirmed {
+        excerpt "on bio keys, where a single prompt can cover multiple things (uv + touch), the prompt should consolidate the purposes. instead of two lines of purposeA and purposeB, both purposes should be included in the one line."
+    }
+}
+
 derived D-3d6b2c confidence=confirmed {
     statement #"""
         Each prerequisite is checked by one side.

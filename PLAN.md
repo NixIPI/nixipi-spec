@@ -126,9 +126,10 @@ repository; they resume when the author is ready.
 silent-hmac, multi-hmac, two-salt, no-uv-generate, attestation-object, hmac-mc,
 ctaphid-cancel, fresh-key, bio-token, runtime-secret, memfd-secret, landlock,
 sops-pin, encrypt-prompts, windows-no-uv, windows-raw-salt, windows-picker and
-canokey.
-passless is superseded by canokey. Still to run: ctap-conformance, and
-mlockall's measurement of a decryption, both with the implementation's own code.
+canokey, ctap-conformance and mlockall, the last two with the implementation's
+own code. passless is superseded by canokey. The final build passed on hardware
+on 2026-11-03: touch selection among three keys, the two-key loop, sops, every
+fresh-token path, and a YubiKey Bio's consolidated prompts.
 
 **Open questions** (the book's open-questions page) are ruled on, and each
 ruling is written into its chapter.

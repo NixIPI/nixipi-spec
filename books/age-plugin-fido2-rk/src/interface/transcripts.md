@@ -180,6 +180,18 @@ age: fido2-rk: scan your fingerprint…
 my secret notes
 ```
 
+## Encrypting to several symmetric recipients on a Bio
+
+rage serves all of a plugin's recipients from one process, so each symmetric
+recipient after the first takes a scan of its own:
+
+```
+$ rage -R vaults.txt -o vault.age notes.txt
+using Yubico YubiKey Bio Series - FIDO Edition (/dev/hidraw5)
+[1/2] scan your fingerprint to encrypt to 7c2e90…
+[2/2] scan your fingerprint to encrypt to 41be07…
+```
+
 ## Decrypting with two keys plugged in
 
 ```
