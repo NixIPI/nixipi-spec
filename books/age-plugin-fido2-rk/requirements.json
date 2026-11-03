@@ -76,14 +76,14 @@
     {
       "chapter": "attestation/policy.md",
       "check": null,
-      "id": "RK-attest-8804be",
-      "statement": "The verification line names the model (from the AAGUID map or the leaf certificate subject) and the firmware version from `authenticatorGetInfo`."
+      "id": "RK-attest-1b1af3",
+      "statement": "The verification line names the vendor of the embedded root its chain reached, `Yubico`, or, for a root from `--attestation-roots`, the leaf certificate's subject organization, or its common name when it has none; and the firmware version from `authenticatorGetInfo`."
     },
     {
       "chapter": "attestation/policy.md",
       "check": null,
-      "id": "RK-attest-9e7f3d",
-      "statement": "The attestation tests use real, public attestation objects captured from the dev key as fixtures; tampered variants of each (signature, chain, AAGUID, leaf profile); a self-attesting mock; and an end-to-end check that every refusal leaves no credential behind."
+      "id": "RK-attest-d038da",
+      "statement": "The attestation tests use generated certificate chains and tampered variants of each (signature, chain, AAGUID, leaf profile); a self-attesting mock; and an end-to-end check that every refusal leaves no credential behind. No object captured from a real key enters a repository: its authenticator data and certificate carry the key's AAGUID."
     },
     {
       "chapter": "attestation/verification.md",
@@ -118,8 +118,8 @@
     {
       "chapter": "attestation/verification.md",
       "check": null,
-      "id": "RK-attest-7b5a58",
-      "statement": "The plugin embeds Yubico's FIDO attestation roots: the original root (serial 457200631) and the root Yubico introduced in 2025 for firmware 5.7.4 and later. It also embeds the intermediates that Yubico keys do not send in `x5c`, starting with \"Yubico FIDO Attestation B2 1\", and uses them only to build a chain, never as trust anchors. Each certificate is embedded as PEM, with its source URL and SHA-256 fingerprint recorded beside it, and each is checked against Yubico's published values when it is added."
+      "id": "RK-attest-c58e8f",
+      "statement": "The plugin embeds Yubico's three FIDO attestation roots: the original root (serial 457200631), the FIDO root of 2024 (serial 450203556), and Attestation Root 1, which Yubico introduced for firmware 5.7.4 and later. It also embeds the intermediates that Yubico keys do not send in `x5c`, starting with \"Yubico FIDO Attestation B2 1\", and uses them only to build a chain, never as trust anchors. Each certificate is embedded as PEM, with its source URL and SHA-256 fingerprint recorded beside it, and each is checked against Yubico's published values when it is added."
     },
     {
       "chapter": "attestation/verification.md",
@@ -130,8 +130,8 @@
     {
       "chapter": "attestation/verification.md",
       "check": null,
-      "id": "RK-attest-693b24",
-      "statement": "The plugin keeps a small map from AAGUID to vendor and model name. It is used to print the model on the verification line (falling back to the leaf certificate's subject) and to choose which vendor's tool error hints name (see Messages and errors). It is never consulted for a security decision."
+      "id": "RK-attest-97f2d7",
+      "statement": "The plugin keeps no map from AAGUID to vendor or model, and no AAGUID appears in its repository."
     },
     {
       "chapter": "attestation/verification.md",
@@ -208,26 +208,14 @@
     {
       "chapter": "authenticator/credential-management.md",
       "check": null,
-      "id": "RK-ctap-327586",
-      "statement": "`recipients` makes the same assertions as decrypting (one per UV group needed by the credentials present) and prints, for every valid credential, its label, fingerprint and recipient. With `--native` it prints the native recipient instead, and skips `--no-uv`, symmetric and `mlkem1024p384` credentials with a note."
+      "id": "RK-ctap-a20da6",
+      "statement": "`recipients` lists this RP's credentials with credential management, then makes one assertion for each UV group its default credentials need, and prints, for every valid credential, its label (or credential-ID prefix), fingerprint and recipient. A symmetric credential's recipient is built from the list alone, from its credential ID and public key. With `--native` it prints the native recipient instead, and skips `--no-uv`, symmetric and `mlkem1024p384` credentials with a note."
     },
     {
       "chapter": "authenticator/credential-management.md",
       "check": null,
-      "id": "RK-ctap-0ce279",
-      "statement": "When the key holds symmetric credentials, `recipients` also reads their public keys with credential management, so its token carries `cm` as well as `ga`."
-    },
-    {
-      "chapter": "authenticator/credential-management.md",
-      "check": null,
-      "id": "RK-ctap-7662cf",
-      "statement": "`recipients` shows a credential's label only when the assertion was user-verified, because CTAP withholds `user.name` otherwise; a `--no-uv` credential listed through a UP-only assertion is shown by credential-ID prefix."
-    },
-    {
-      "chapter": "authenticator/credential-management.md",
-      "check": null,
-      "id": "RK-ctap-3e75e0",
-      "statement": "`pinned-identities` makes the same assertions as `recipients` and prints, for every valid credential, its label and its pinned identity: kind `0x02`, or kind `0x03` for a UV credential that is not symmetric."
+      "id": "RK-ctap-61c162",
+      "statement": "`pinned-identities` lists this RP's credentials with credential management and prints, for every valid credential, its label and its pinned identity: kind `0x03` for a UV credential of kind `mlkem768x25519` or X25519, kind `0x02` for every other (see Identities). It needs no touch."
     },
     {
       "chapter": "authenticator/credential-management.md",
@@ -418,8 +406,8 @@
     {
       "chapter": "authenticator/device-selection.md",
       "check": null,
-      "id": "RK-ctap-7a3717",
-      "statement": "`devices` lists every FIDO HID device found, its firmware, its relevant capabilities, whether a PIN or built-in UV is configured, its free resident-credential slots when it reports them, and either `← selected` or the reason it was rejected. It needs no touch and no PIN."
+      "id": "RK-ctap-514f1a",
+      "statement": "`devices` lists every FIDO HID device found, its firmware, its relevant capabilities, whether a PIN or built-in UV is configured, its free resident-credential slots when it reports them, and one of: `← selected` for the only usable key, `← usable (touch to choose)` for each of several, or the reason it was rejected. It needs no touch and no PIN."
     },
     {
       "chapter": "authenticator/encrypt.md",
@@ -574,8 +562,14 @@
     {
       "chapter": "authenticator/user-verification.md",
       "check": null,
-      "id": "RK-ctap-854098",
-      "statement": "Each command obtains at most one token, carrying every permission the command needs — `mc` and `cm` for `generate`, `ga` for decrypting and for `recipients` and `pinned-identities`, `cm` for `list` and `delete` — and always the permissions RP ID `age-plugin-fido2-rk`."
+      "id": "RK-ctap-4822e9",
+      "statement": "A token serves a command until the plugin sends an `authenticatorMakeCredential` or `authenticatorGetAssertion`, and never after it. A command's first token carries every permission the command needs up to that point — `mc` and `cm` for `generate`; `ga` for decrypting and for encrypting to a symmetric recipient; `ga` and `cm` for `recipients`; `cm` for `pinned-identities`, `list` and `delete` — and always the permissions RP ID `age-plugin-fido2-rk`."
+    },
+    {
+      "chapter": "authenticator/user-verification.md",
+      "check": null,
+      "id": "RK-ctap-67fa65",
+      "statement": "Each later request of a command that needs user verification obtains a fresh token, with that request's permission alone, by its own PIN entry or fingerprint scan:"
     },
     {
       "chapter": "authenticator/user-verification.md",
@@ -688,6 +682,12 @@
     {
       "chapter": "engineering/ci.md",
       "check": null,
+      "id": "RK-eng-a12834",
+      "statement": "`sast:secrets` also fails on any UUID, and on any hex string of 32 digits that follows the word `aaguid`, in the tree or its history, so that no AAGUID enters the repository (see Verification). The generated `sbom/`, which git ignores, is the only path these rules allow."
+    },
+    {
+      "chapter": "engineering/ci.md",
+      "check": null,
       "id": "RK-eng-b1dee7",
       "statement": "`vuln:go` fails only on vulnerabilities reachable from the plugin's code. `vuln:nix` scans the *build* closure — the Go toolchain and build inputs — with entries in `vulnix-whitelist.toml` each carrying a reason and an expiry date."
     },
@@ -772,6 +772,24 @@
     {
       "chapter": "engineering/conformance.md",
       "check": null,
+      "id": "RK-eng-368877",
+      "statement": "The mock is a program of the specification repository, `age-plugin-fido2-rk-mock`, exported by its flake. It serves one authenticator on a test-seam socket and takes the harness's requests on a control socket: the key's PIN, user verification and capabilities, credentials and their `hmac-secret` outputs, user presence, attestation, injected faults, and a record of the requests and cancellations it received."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-0e2fa2",
+      "statement": "An implementation's own tests may run the mock, over the test seam and its control socket. The mock shares no code with any implementation."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
+      "id": "RK-eng-4cd7b5",
+      "statement": "After an `authenticatorMakeCredential` or `authenticatorGetAssertion` with user presence, the mock clears every permission of its token except `lbw`, and the token's user presence, as CTAP 2.1 requires. A token obtained by built-in UV carries user presence until then."
+    },
+    {
+      "chapter": "engineering/conformance.md",
+      "check": null,
       "id": "RK-eng-3e2027",
       "statement": "To be checked, an implementation's flake provides two packages: its release build as `packages.<system>.default`, and a test build that honors the test seam as `packages.<system>.test`. The harness takes both as inputs and needs nothing else from the implementation."
     },
@@ -832,7 +850,7 @@
     {
       "chapter": "engineering/layout.md",
       "check": null,
-      "id": "RK-eng-bf7787",
+      "id": "RK-eng-57195e",
       "statement": "`nixipi/age-plugin-fido2-rk` is laid out as follows:"
     },
     {
@@ -1780,7 +1798,7 @@
     {
       "chapter": "interface/commands.md",
       "check": null,
-      "id": "RK-cli-397ef0",
+      "id": "RK-cli-a54c38",
       "statement": "The command-mode surface is exactly:"
     },
     {
@@ -1870,13 +1888,13 @@
     {
       "chapter": "interface/messages.md",
       "check": null,
-      "id": "RK-cli-77c43f",
-      "statement": "A hint that names a tool chooses it by the authenticator's vendor, from the AAGUID map: `ykman` commands for Yubico keys, `fido2-token` commands for other keys where `fido2-token` can do the job, and a plain description of the action otherwise."
+      "id": "RK-cli-a0c2b5",
+      "statement": "A hint that names a tool chooses it by the authenticator's HID product name: `ykman` commands for a key whose product name begins `Yubico `, `fido2-token` commands for other keys where `fido2-token` can do the job, and a plain description of the action otherwise."
     },
     {
       "chapter": "interface/messages.md",
       "check": null,
-      "id": "RK-cli-ea9d04",
+      "id": "RK-cli-66429c",
       "statement": "An operation that needs one touch says `touch your key…`. An operation that is known to need more than one numbers each prompt and states its purpose, in the form `[n/N] touch your key to <purpose>…`. A decryption that may stop after its first assertion states the purpose without numbering:"
     },
     {

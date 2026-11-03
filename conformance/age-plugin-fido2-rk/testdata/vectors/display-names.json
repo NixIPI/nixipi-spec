@@ -1,0 +1,32 @@
+[
+  {
+    "label": "laptop",
+    "flags": "03",
+    "displayName": "laptop - Age - Linux - PQ1024"
+  },
+  {
+    "label": "",
+    "flags": "03",
+    "displayName": "Age - Linux - PQ1024"
+  },
+  {
+    "label": "ci",
+    "flags": "13",
+    "displayName": "ci - Age - Linux - PQ768"
+  },
+  {
+    "label": "ci-touch",
+    "flags": "22",
+    "displayName": "ci-touch - Age - Linux - X25519 - no-UV"
+  },
+  {
+    "label": "vault",
+    "flags": "33",
+    "displayName": "vault - Age - Linux - Sym"
+  },
+  {
+    "label": "üüüüüüüüüüüüx",
+    "flags": "2e",
+    "displayName": "üüüüüüüüüüüüx - Age - mac+Win+Linux - X25519 - no-UV"
+  }
+]

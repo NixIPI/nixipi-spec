@@ -135,15 +135,20 @@ ruling is written into its chapter.
 
 **Conformance suite**, in `conformance/age-plugin-fido2-rk/`:
 
-1. The vector generator and `testdata/vectors/`.
-2. The mock authenticator behind the test seam.
-3. The contract suite, against the mock first, then real hardware.
-4. The harness: vectors through the mock, transcripts, end to end with age, rage
-   and sops, cancellation, the canary run.
-5. Golden transcripts in `testdata/transcripts/`.
-6. The virtual-key VM test.
-7. Flake outputs for all of the above, and each requirement's covering check in
-   `requirements.json`.
+1. [x] The vector generator and `testdata/vectors/`.
+2. [x] The mock authenticator behind the test seam, moved from the
+   implementation's test helper.
+3. [ ] The contract suite, against the mock first, then the virtual key and
+   real hardware. It needs a CTAP client of the suite's own.
+4. [ ] The harness. Done: vectors through `recipients`, `pinned-identities` and
+   the plugin protocol, end to end with age and rage, the refusals, the canary
+   run, `-o`, cancellation and signals, `ptrace`. Still to come: sops, the
+   golden transcripts, and the full loop of Getting started against two keys.
+5. [ ] Golden transcripts in `testdata/transcripts/`.
+6. [ ] The virtual-key VM test with QEMU's CanoKey.
+7. [ ] Flake outputs. Done: the mock, the harness, the vector check and
+   `lib.age-plugin-fido2-rk.conformance`. Still to come: the VM test, and each
+   requirement's covering check in `requirements.json`.
 
 **The first release**, `age-plugin-fido2-rk-v1.0`, freezes the format once the
 provenance rounds, the spikes and the conformance suite are done.

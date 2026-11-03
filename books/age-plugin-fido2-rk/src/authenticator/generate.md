@@ -90,6 +90,10 @@ equal to a later with-UV assertion's output.
 `generate` follows the creation with an `authenticatorGetAssertion` naming the
 new credential, with UV. That costs a second touch.
 
+Its token is a fresh one, since the creation consumed the first (see [User
+verification](user-verification.md#tokens)), so on a PIN key it also costs a
+second PIN entry.
+
 **RK-ctap-3635fd** — For a `--no-uv` credential, `generate` never uses
 `hmac-secret-mc`. It follows the creation with an `authenticatorGetAssertion`
 naming the new credential, with user presence only and no pinUvAuthParam, and

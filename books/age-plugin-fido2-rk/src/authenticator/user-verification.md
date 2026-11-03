@@ -44,6 +44,8 @@ The default is `auto`. `builtin` on a device without built-in UV is an error.
 
 {{#option O-3ddcbb}}
 
+{{#option O-2b0c3e}}
+
 <!-- provenance pending -->
 
 **RK-ctap-82be84** — The plugin obtains UV as a pinUvAuthToken, with
@@ -55,14 +57,42 @@ Both produce a token that marks the request as user-verified, so a PIN and a
 fingerprint unlock the same with-UV secret. A credential created with the PIN
 decrypts with a fingerprint, and the reverse.
 
-**RK-ctap-854098** — Each command obtains at most one token, carrying every
-permission the command needs — `mc` and `cm` for `generate`, `ga` for decrypting
-and for `recipients` and `pinned-identities`, `cm` for `list` and `delete` — and
-always the permissions RP ID `age-plugin-fido2-rk`.
+{{#option O-6b7f78}}
 
-On a fingerprint key that means one scan per command. Bound to this RP, a token
-can create, read and delete only this RP's credentials, so no token the plugin
-holds can reach the user's other credentials on the key. CTAP 2.1 also refuses a
+**RK-ctap-4822e9** — A token serves a command until the plugin sends an
+`authenticatorMakeCredential` or `authenticatorGetAssertion`, and never after
+it. A command's first token carries every permission the command needs up to
+that point — `mc` and `cm` for `generate`; `ga` for decrypting and for
+encrypting to a symmetric recipient; `ga` and `cm` for `recipients`; `cm` for
+`pinned-identities`, `list` and `delete` — and always the permissions RP ID
+`age-plugin-fido2-rk`.
+
+CTAP 2.1 requires the key to clear every permission of the token in use except
+`lbw` after a makeCredential or getAssertion with user presence (§6.1.2 step
+14.4, §6.2.2 step 9.4). A YubiKey 5 (firmware 5.8.0) does: once
+`makeCredential` had used it, the creating token's `cm` brought
+`CTAP2_ERR_PIN_AUTH_INVALID`. QEMU's CanoKey keeps the permissions (see
+[`ctap-conformance`](../reference/spikes.md#ctap-conformance)).
+
+{{#option O-c4cfd5}}
+
+**RK-ctap-67fa65** — Each later request of a command that needs user
+verification obtains a fresh token, with that request's permission alone, by its
+own PIN entry or fingerprint scan:
+
+- `generate`'s follow-up assertion on a key without `hmac-secret-mc` (`ga`);
+- `generate`'s deletion of the credential it just created, when its attestation
+  failed or a relay was detected (`cm`);
+- each assertion after the first that a decryption's UV group needs;
+- each UV symmetric recipient after the first that one encryption wraps to.
+
+The PIN still exists only until its token has been obtained (see
+[Memory](../host/memory.md)), so each of these asks for it again.
+
+On a fingerprint key that means one scan per token, and the scan also counts as
+the touch for the request it unlocks (RK-ctap-601c1c below). Bound to this RP, a
+token can create, read and delete only this RP's credentials, so no token the
+plugin holds can reach the user's other credentials on the key. CTAP 2.1 also refuses a
 bound token the key-wide calls, the slot count and the list of relying parties
 (spike [`canokey`](../reference/spikes.md#canokey)), so slot counts come from
 `authenticatorGetInfo` instead.

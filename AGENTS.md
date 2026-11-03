@@ -129,7 +129,9 @@ scope[(sub[, sub]...)][, scope...][!]: imperative lowercase summary
 ```
 
 A book's name is the scope for a change to it, with its parts as sub-scopes:
-`acta(render)`. The root documents are `docs(agents, plan, readme, security)`,
+`acta(render)`. A book's conformance suite, in `conformance/<book>/`, is the
+sub-scope `conformance`: `age-plugin-fido2-rk(conformance)`. The root documents
+are `docs(agents, plan, readme, security)`,
 and `corpus`, `flake`, `ci`, `scripts`, `git` and `all` cover the rest. A scope
 appears at most once in each form. `!` before the colon marks a breaking change.
 
@@ -155,6 +157,13 @@ every book. The notice carries no year. A shebang stays on line 1 with the block
 after it. `LICENSES/`, `flake.lock` and generated JSON are exempt;
 `scripts/lint-spdx.sh` checks the rest. Confirm with the user before adding or
 changing any notice.
+
+No AAGUID, and nothing that cannot be licensed, enters the repository: not in a
+book, the corpus, a conformance suite or its vectors. That excludes data from
+FIDO's Metadata Service and objects captured from a real key. A question that
+will be recorded in the corpus names no AAGUID either. `checks.uuid` fails on
+any UUID outside a corpus file named for its session, and on any 32-digit hex
+string after the word `aaguid`.
 
 ## CI
 
@@ -204,7 +213,13 @@ signed tags of the form `age-plugin-fido2-rk-vMAJOR.MINOR`.
   depends on them.
 - **A change that affects conformance changes the suite in the same commit**:
   vectors, transcripts, the mock or the harness.
-- **Spec tooling shares no code with any implementation.**
+- **Spec tooling shares no code with any implementation.** The suite's Go
+  module uses the standard library alone, its CBOR, bech32 and
+  ChaCha20-Poly1305 included, so it has no `go.sum` and no `vendor/`.
+  Implementations may run its mock in their own tests, over the test seam and
+  the mock's control socket.
+- **Regenerate the vectors** with `go run ./vectors -age-keygen PATH` in the
+  suite; the flake's check regenerates them and fails on any difference.
 - **Until `age-plugin-fido2-rk-v1.0`**, a replaced requirement is removed from
   its chapter and listed in `books/age-plugin-fido2-rk/data/retired.kdl`. After
   it, replaced requirements move to the book's `CHANGELOG.md`.

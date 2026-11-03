@@ -47,6 +47,12 @@ reports a possible rogue device. Nothing is encrypted.
 authenticator asks for one touch per recipient: each needs its own salt and
 names its own credential.
 
+For UV recipients, each after the first also needs a fresh token, and so asks
+for the PIN or a fingerprint again (see [User
+verification](user-verification.md#tokens)). age 1.3.2 starts the plugin once
+per recipient, so there each recipient asks in its own process anyway; rage
+0.11.4 serves them all from one.
+
 ## Prompts during encryption
 
 Every other path in this plugin prompts only while *decrypting*. Encrypting to a

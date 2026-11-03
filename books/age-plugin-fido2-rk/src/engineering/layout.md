@@ -43,14 +43,16 @@ implementation can run the suite from its pinned input.
 
 <!-- provenance pending -->
 
-**RK-eng-bf7787** — `nixipi/age-plugin-fido2-rk` is laid out as follows:
+**RK-eng-57195e** — `nixipi/age-plugin-fido2-rk` is laid out as follows:
 
 ```
 flake.nix flake.lock go.mod go.sum vendor/ REUSE.toml
-cmd/age-plugin-fido2-rk/      main.go: command dispatch and plugin.Main
+cmd/age-plugin-fido2-rk/      command dispatch, the commands and plugin.Main
 internal/ctap/                the CTAP2 client: hidraw and test-seam transports,
                               CTAPHID, PIN/UV protocol 2, commands, device
                               selection, user verification
+internal/ctap/mockkey/        starts the specification's mock for the
+                              implementation's own tests
 internal/rk/                  the format: derivation, encodings, wrap, unwrap
 internal/attest/              attestation verification and trust anchors
 internal/secmem/              secret buffers

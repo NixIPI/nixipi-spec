@@ -6,14 +6,14 @@
 
 <!-- provenance pending -->
 
-**RK-cli-397ef0** — The command-mode surface is exactly:
+**RK-cli-a54c38** — The command-mode surface is exactly:
 
 | Command | Does | Touch / UV |
 |---|---|---|
 | `generate` | creates a credential and prints its recipient | UV, plus one touch (two without `hmac-secret-mc`, and always two for a `--no-uv` default credential; always one for `--symmetric`) |
 | `recipients` | rederives every credential's recipient | UV and/or touch, per credential kind present |
 | `identity` | prints a universal identity constant | none; no device needed |
-| `pinned-identities` | prints every credential's pinned identity | as `recipients` |
+| `pinned-identities` | prints every credential's pinned identity | UV (credential management), no touch |
 | `list` | lists credentials and free slots | UV (credential management), no touch |
 | `delete` | deletes one credential | UV, no touch |
 | `devices` | reports device selection | none |

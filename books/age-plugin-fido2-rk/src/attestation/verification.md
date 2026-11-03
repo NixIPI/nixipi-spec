@@ -68,15 +68,24 @@ the dev key's attestation `packed`, with UP, UV and AT set, and its
 
 ## Trust anchors
 
+{{#option O-b8798f}}
+
+{{#option O-654b48}}
+
 <!-- provenance pending -->
 
-**RK-attest-7b5a58** — The plugin embeds Yubico's FIDO attestation roots: the
-original root (serial 457200631) and the root Yubico introduced in 2025 for
-firmware 5.7.4 and later. It also embeds the intermediates that Yubico keys do
+**RK-attest-c58e8f** — The plugin embeds Yubico's three FIDO attestation roots:
+the original root (serial 457200631), the FIDO root of 2024 (serial 450203556),
+and Attestation Root 1, which Yubico introduced for firmware 5.7.4 and later. It
+also embeds the intermediates that Yubico keys do
 not send in `x5c`, starting with "Yubico FIDO Attestation B2 1", and uses them
 only to build a chain, never as trust anchors. Each certificate is embedded as
 PEM, with its source URL and SHA-256 fingerprint recorded beside it, and each is
 checked against Yubico's published values when it is added.
+
+Yubico's 2024 FIDO root anchors genuine, FIDO-certified YubiKey Bio Series keys
+and every Enterprise Profile model; without it, `generate` would refuse them as
+counterfeit.
 
 The dev key (firmware 5.8.0) chains to the newer root. Spike
 [`attestation-object`](../reference/spikes.md#attestation-object) found its
@@ -89,11 +98,16 @@ the tests cover it with a real chain.
 `FILE` to the trust anchors for that run. That is how keys from other vendors
 verify.
 
-**RK-attest-693b24** — The plugin keeps a small map from AAGUID to vendor and
-model name. It is used to print the model on the verification line (falling back
-to the leaf certificate's subject) and to choose which vendor's tool error hints
-name (see [Messages and errors](../interface/messages.md)). It is never
-consulted for a security decision.
+{{#option O-eb5e99}}
+
+**RK-attest-97f2d7** — The plugin keeps no map from AAGUID to vendor or model,
+and no AAGUID appears in its repository.
+
+A model name would come from FIDO's Metadata Service, whose usage terms restrict
+copying and distributing its metadata, so the plugin ships none. The
+verification line names the vendor of the root its chain reached instead (see
+[Policy](policy.md#output)), and error hints choose their tool by the key's HID
+product name (see [Messages and errors](../interface/messages.md)).
 
 An AAGUID allow-list was considered and rejected: the certificate chain is the
 real check, and an allow-list goes stale with every new model, refusing genuine

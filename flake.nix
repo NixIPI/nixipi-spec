@@ -24,6 +24,28 @@
         root = ./.;
         fileset = lib.fileset.unions [ ./acta.kdl ./books ./corpus ];
       };
+      suite = lib.fileset.toSource {
+        root = ./conformance/age-plugin-fido2-rk;
+        fileset = ./conformance/age-plugin-fido2-rk;
+      };
+      suiteTool = pkgs: name: dir:
+        (pkgs.buildGoModule.override { go = pkgs.go_1_26; }) {
+          pname = name;
+          version = "0";
+          src = suite;
+          vendorHash = null;
+          subPackages = [ dir ];
+          env.CGO_ENABLED = "0";
+          postInstall = ''
+            [ -e "$out/bin/${name}" ] || mv "$out/bin/${baseNameOf dir}" "$out/bin/${name}"
+          '';
+          meta.mainProgram = name;
+        };
+      toolsFor = pkgs: {
+        age-plugin-fido2-rk-mock = suiteTool pkgs "age-plugin-fido2-rk-mock" "cmd/age-plugin-fido2-rk-mock";
+        age-plugin-fido2-rk-harness = suiteTool pkgs "age-plugin-fido2-rk-harness" "harness";
+        age-plugin-fido2-rk-vectors = suiteTool pkgs "age-plugin-fido2-rk-vectors" "vectors";
+      };
     in
     {
       packages = forAllSystems (pkgs:
@@ -56,7 +78,22 @@
             '';
           };
           default = site;
-        });
+        }
+        // toolsFor pkgs);
+
+      lib.age-plugin-fido2-rk.conformance = { system, release, test }:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          tools = toolsFor pkgs;
+        in
+        pkgs.runCommand "age-plugin-fido2-rk-conformance" { } ''
+          ${lib.getExe tools.age-plugin-fido2-rk-harness} \
+            -release ${lib.getExe release} \
+            -test ${lib.getExe test} \
+            -vectors ${suite}/testdata/vectors \
+            -path ${lib.makeBinPath [ pkgs.age pkgs.rage pkgs.coreutils ]}
+          touch "$out"
+        '';
 
       apps = forAllSystems (pkgs:
         let
@@ -103,6 +140,15 @@
       checks = forAllSystems (pkgs:
         lib.genAttrs books (book: self.packages.${pkgs.stdenv.hostPlatform.system}.${book})
         // {
+          inherit (toolsFor pkgs) age-plugin-fido2-rk-mock age-plugin-fido2-rk-harness;
+
+          age-plugin-fido2-rk-vectors = pkgs.runCommand "age-plugin-fido2-rk-vectors" { } ''
+            ${lib.getExe (toolsFor pkgs).age-plugin-fido2-rk-vectors} -check \
+              -out ${suite}/testdata/vectors \
+              -age-keygen ${pkgs.age}/bin/age-keygen
+            touch "$out"
+          '';
+
           acta = pkgs.runCommand "nixipi-spec-acta" { nativeBuildInputs = [ (actaFor pkgs) ]; } ''
             acta check --root ${tree}
             touch "$out"
@@ -115,6 +161,25 @@
             cd src
             bash scripts/lint-spdx.sh
             touch "$out"
+          '';
+
+          uuid = pkgs.runCommand "nixipi-spec-uuid"
+            { nativeBuildInputs = with pkgs; [ coreutils findutils gnugrep ]; } ''
+            cd ${lib.cleanSource ./.}
+            status=0
+            while IFS=: read -r file value; do
+              v=''${value,,}
+              case "$file" in
+                ./corpus/*-"''${v:0:8}".kdl) ;;
+                *) echo "$file: $value: no UUID, such as an AAGUID, may enter the repository"; status=1 ;;
+              esac
+            done < <(grep -r -o -i -E '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' .)
+            if grep -r -n -i -E 'aaguid[^0-9a-z]{0,8}[0-9a-f]{32}([^0-9a-f]|$)' .; then
+              echo "an AAGUID written as hex may not enter the repository"
+              status=1
+            fi
+            [ "$status" = 0 ] && touch "$out"
+            exit "$status"
           '';
 
           shell = pkgs.runCommand "nixipi-spec-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; } ''

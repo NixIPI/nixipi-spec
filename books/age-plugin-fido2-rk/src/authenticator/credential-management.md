@@ -32,22 +32,21 @@ validation as foreign, by credential-ID prefix, without decoding them.
 
 {{#quote Q-dd18fa}}
 
+{{#option O-edd46e}}
+
 <!-- provenance pending -->
 
-**RK-ctap-327586** — `recipients` makes the same assertions as decrypting (one
-per UV group needed by the credentials present) and prints, for every valid
-credential, its label, fingerprint and recipient. With `--native` it prints the
-native recipient instead, and skips `--no-uv`, symmetric and `mlkem1024p384`
-credentials with a note.
+**RK-ctap-a20da6** — `recipients` lists this RP's credentials with credential
+management, then makes one assertion for each UV group its default credentials
+need, and prints, for every valid credential, its label (or credential-ID
+prefix), fingerprint and recipient. A symmetric credential's recipient is built
+from the list alone, from its credential ID and public key. With `--native` it
+prints the native recipient instead, and skips `--no-uv`, symmetric and
+`mlkem1024p384` credentials with a note.
 
-**RK-ctap-0ce279** — When the key holds [symmetric
-credentials](../format/symmetric.md), `recipients` also reads their public keys
-with credential management, so its token carries `cm` as well as `ga`.
-
-**RK-ctap-7662cf** — `recipients` shows a credential's label only when the
-assertion was user-verified, because CTAP withholds `user.name` otherwise; a
-`--no-uv` credential listed through a UP-only assertion is shown by
-credential-ID prefix.
+Listing first tells `recipients` which assertions it needs before it asks for a
+touch, and gives it every label, which an assertion without UV would withhold.
+Its token therefore always carries `cm` as well as `ga`.
 
 Attestation status and the `--expect` comparison are specified in
 [Anchoring](../attestation/anchoring.md).
@@ -56,11 +55,18 @@ Attestation status and the `--expect` comparison are specified in
 
 {{#quote Q-26939a}}
 
+{{#option O-d3c695}}
+
 <!-- provenance pending -->
 
-**RK-ctap-3e75e0** — `pinned-identities` makes the same assertions as
-`recipients` and prints, for every valid credential, its label and its pinned
-identity: kind `0x02`, or kind `0x03` for a UV credential that is not symmetric.
+**RK-ctap-61c162** — `pinned-identities` lists this RP's credentials with
+credential management and prints, for every valid credential, its label and its
+pinned identity: kind `0x03` for a UV credential of kind `mlkem768x25519` or
+X25519, kind `0x02` for every other (see
+[Identities](../format/identities.md#pinned-identities)). It needs no touch.
+
+A pinned identity is its credential's flags and credential ID, and the list
+returns both.
 
 The name is deliberately distinct from `identity`, which prints a universal
 constant rather than per-credential strings.

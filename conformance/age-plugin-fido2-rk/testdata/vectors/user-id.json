@@ -1,0 +1,120 @@
+[
+  {
+    "flags": "03",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01035a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "01",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01015a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "02",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01025a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "00",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01005a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "13",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01135a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "23",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01235a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "33",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01335a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "30",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01305a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": true
+  },
+  {
+    "flags": "07",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01075a5a5a5a5a5a5a5a5a5a5a5a5a5a510857696e646f77732b4c696e7578",
+    "platformSet": "Windows+Linux",
+    "valid": false,
+    "reason": "flag bit 2 is reserved in v1"
+  },
+  {
+    "flags": "0b",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "010b5a5a5a5a5a5a5a5a5a5a5a5a5a5a51086d61634f532b4c696e7578",
+    "platformSet": "macOS+Linux",
+    "valid": false,
+    "reason": "flag bit 3 is reserved in v1"
+  },
+  {
+    "flags": "43",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01435a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": false,
+    "reason": "flag bit 6 is reserved"
+  },
+  {
+    "flags": "03",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01035a5a5a5a5a5a5a5a5a5a5a5a5a5a510857696e646f77732b4c696e7578",
+    "platformSet": "Windows+Linux",
+    "valid": false,
+    "reason": "platform set does not match the flags"
+  },
+  {
+    "flags": "03",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "01035a5a5a5a5a5a5a5a5a5a5a5a5a5a51086c696e7578",
+    "platformSet": "linux",
+    "valid": false,
+    "reason": "platform set does not match the flags"
+  },
+  {
+    "flags": "03",
+    "random": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "day": 20744,
+    "userId": "02035a5a5a5a5a5a5a5a5a5a5a5a5a5a51084c696e7578",
+    "platformSet": "Linux",
+    "valid": false,
+    "reason": "unknown version"
+  }
+]

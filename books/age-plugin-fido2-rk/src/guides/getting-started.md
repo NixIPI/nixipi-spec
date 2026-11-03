@@ -12,6 +12,8 @@ This walkthrough is also a golden test (see
 [Testing](../engineering/testing.md)), so it cannot drift from what the plugin
 does.
 
+{{#option O-4b9a35}}
+
 ## 1. Install
 
 Add the flake to the inputs of your system or home-manager configuration:
@@ -58,7 +60,7 @@ display name: "laptop - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
-attestation: Yubico YubiKey 5 Series (fw 5.8.0) ✓
+attestation: Yubico (fw 5.8.0) ✓
 ✓ created "laptop" (86 slots left)
 
 age1fido2-rk1qvqs…3xk9w2
@@ -67,9 +69,9 @@ wrote public recipient to laptop.pub
 
 decrypt with:   age -d -j fido2-rk FILE
 sops key line:  export SOPS_AGE_KEY=AGE-PLUGIN-FIDO2-RK-1PE25CT
-backup:         this key is the only copy of this credential. Add a second key
+backup:         this key is the only copy of this credential; add a second key
                 (age-plugin-fido2-rk generate on another YubiKey) or an offline
-                age1pq1… recipient, and encrypt to both.
+                age1pq1… recipient, and encrypt to both
 ```
 
 `laptop.pub` holds a public recipient, and exists only because `-o` asked for
@@ -86,7 +88,7 @@ display name: "backup - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
-attestation: Yubico YubiKey 5 Series (fw 5.7.4) ✓
+attestation: Yubico (fw 5.7.4) ✓
 ✓ created "backup" (99 slots left)
 
 age1fido2-rk1qvqs…m7d0q4

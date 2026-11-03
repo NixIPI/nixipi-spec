@@ -7,6 +7,8 @@
 The text of each interaction. These are the targets of the golden tests (see
 [Testing](../engineering/testing.md)), run against the mock authenticator.
 
+{{#option O-49254c}}
+
 <!-- provenance pending -->
 
 **RK-cli-ee6feb** — Each transcript below is normative for its lines, their
@@ -27,7 +29,7 @@ display name: "laptop - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
-attestation: Yubico YubiKey 5 Series (fw 5.8.0) ✓
+attestation: Yubico (fw 5.8.0) ✓
 ✓ created "laptop" (86 slots left)
 
 age1fido2-rk1qvqs…3xk9w2
@@ -50,7 +52,7 @@ display name: "Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
-attestation: Yubico YubiKey 5 Series (fw 5.8.0) ✓
+attestation: Yubico (fw 5.8.0) ✓
 ✓ created credential 7c2e90… (85 slots left)
 …
 ```
@@ -65,7 +67,7 @@ using Yubico YubiKey Bio Series - FIDO Edition (/dev/hidraw5)
 display name: "travel - Age - Linux - PQ1024"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 scan your fingerprint…
-attestation: Yubico YubiKey Bio Series (fw 5.7.4) ✓
+attestation: Yubico (fw 5.7.4) ✓
 ✓ created "travel" (24 slots left)
 
 age1fido2-rk1qvqs…m7d0q4
@@ -89,7 +91,7 @@ display name: "ci-touch - Age - Linux - X25519 - no-UV"
 PIN: ••••••
 [1/2] touch your key to create the credential…
 [2/2] touch your key to derive the touch-only key…
-attestation: Yubico YubiKey 5 Series (fw 5.8.0) ✓
+attestation: Yubico (fw 5.8.0) ✓
 ✓ created "ci-touch" (84 slots left)
 
 age1fido2-rk1qyqs…c8hh0r
@@ -109,7 +111,7 @@ display name: "vault - Age - Linux - Sym"
               (changeable with --display-name or ykman; keeping the details after the label is recommended)
 PIN: ••••••
 touch your key…
-attestation: Yubico YubiKey 5 Series (fw 5.8.0) ✓
+attestation: Yubico (fw 5.8.0) ✓
 ✓ created "vault" (82 slots left)
 
 age1fido2-rk1qyp…k3m8sa
@@ -139,8 +141,8 @@ age: fido2-rk: touch your key…
 ```
 $ age -r age1fido2-rk1qyp…k3m8sa -o vault.age notes.txt
 age: fido2-rk: using Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-age: error: credential "vault" is not on Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
-hint:  plug in the key that holds "vault"
+age: error: credential 7c2e90… is not on Yubico YubiKey OTP+FIDO+CCID (/dev/hidraw4)
+hint:  plug in the key that holds 7c2e90…
 ```
 
 Decrypting a file encrypted to a symmetric recipient looks exactly like
@@ -216,7 +218,7 @@ LABEL      CREATED     AGE    UV   KEM     PLATFORMS       ATTESTED  CRED-ID
 laptop     2026-10-18  2d     yes  PQ1024  Linux           yes       9f3a1c…
 ci-touch   2025-03-02  1y 7m  no   X25519  Linux           yes       41be07…
 -          2026-10-20  0d     yes  PQ1024  Linux           yes       7c2e90…
-83 of 100 slots free
+83 slots free
 ```
 
 ## recipients
@@ -291,7 +293,7 @@ hint:  set a PIN with `ykman fido access change-pin`
 
 ```
 $ age-plugin-fido2-rk generate
-error: no free resident-credential slots on Yubico YubiKey OTP+FIDO+CCID (0 of 100)
+error: no free resident-credential slots on Yubico YubiKey OTP+FIDO+CCID
 hint:  age-plugin-fido2-rk list / delete, or ykman fido credentials list
 ```
 
@@ -302,8 +304,8 @@ age: fido2-rk: key is still busy with an interrupted request; touch it once to c
 
 ```
 $ age -d -j fido2-rk ci.age
-age: fido2-rk: credential "ci-touch" was created without UV but the key now forces UV (alwaysUv); it can't be decrypted on this key in this mode
-hint:  turn off alwaysUv with `ykman fido config toggle-always-uv`
+age: fido2-rk: a touch-only credential can't be decrypted while the key forces UV (alwaysUv)
+age: fido2-rk: hint:  turn off alwaysUv with `ykman fido config toggle-always-uv`
 ```
 
 ```
@@ -322,6 +324,8 @@ age: fido2-rk: replug your key; it blocks PIN entry after 3 wrong attempts
 ```
 $ age-plugin-fido2-rk generate --name test
 …
+the key needs user verification again to delete the new credential
+PIN: ••••••
 error: attestation failed: certificate chain does not reach a trusted root; the new credential was deleted (possible counterfeit device)
 hint:  if this is a genuine key from another vendor, pass --attestation-roots FILE; to skip the check, pass --no-attestation
 ```
@@ -329,6 +333,8 @@ hint:  if this is a genuine key from another vendor, pass --attestation-roots FI
 ```
 $ age-plugin-fido2-rk generate --name laptop
 …
+the key needs user verification again to delete the new credential
+PIN: ••••••
 error: the key returned different outputs for the same salt; the new credential was deleted (possible relay between this computer and the key)
 hint:  plug the key in directly, without a hub or adapter you do not trust, and run generate again
 ```

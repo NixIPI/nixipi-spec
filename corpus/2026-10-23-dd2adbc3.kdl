@@ -895,6 +895,290 @@ entry "2026-11-02T21:54:57.601Z" {
     }
 }
 
+entry "2026-11-02T23:46:12.879Z" {
+    question "Three transcript lines need facts the plugin can't have: the label of a symmetric credential that isn't on the key, the total slot count (getInfo reports only free slots), and the name of a touch-only credential when alwaysUv blocks the touch-only assertion. Change them to what the plugin can know?"
+    chosen "Change them"
+    option "Change them" recommended=#true {
+        description "credential 7c2e90… is not on <device> (prefix, not label); N slots free, and the full-key error without (0 of N); the alwaysUv diagnostic says a touch-only credential can't be decrypted while the key forces UV, naming none."
+    }
+    option "Leave them" {
+        description "Keep the transcripts as written and note the gap; the implementation stays as it is."
+    }
+    selected O-49254c confidence=confirmed {
+        excerpt "credential 7c2e90… is not on <device> (prefix, not label); N slots free, and the full-key error without (0 of N); the alwaysUv diagnostic says a touch-only credential can't be decrypted while the key forces UV, naming none."
+    }
+}
+
+entry "2026-11-02T23:46:12.879Z" {
+    question "generate's single token also needs ga on a key without hmac-secret-mc, for the follow-up UV assertion. RK-ctap-854098 lists only mc and cm for generate. Which rule should the book state?"
+    chosen "Add ga only when needed"
+    option "Add ga only when needed" recommended=#true {
+        description "mc and cm, plus ga for a UV credential that isn't symmetric on a key without hmac-secret-mc. Still one PIN or scan per command."
+    }
+    option "Always mc, cm and ga" {
+        description "A simpler rule: generate's token can always assert, even when the key returns the secret inside makeCredential."
+    }
+    option "A second token" {
+        description "Keeps 854098's list, but the follow-up costs a second PIN or scan, breaking one token per command."
+    }
+    selected O-2b0c3e confidence=confirmed {
+        excerpt "mc and cm, plus ga for a UV credential that isn't symmetric on a key without hmac-secret-mc. Still one PIN or scan per command."
+    }
+}
+
+entry "2026-11-02T23:46:12.879Z" {
+    question "pinned-identities: RK-ctap-3e75e0 issues kind 0x03 for any UV credential that isn't symmetric (RK-format-44a862 limits it to UV mlkem768x25519 and X25519) and says it makes assertions, though credential management alone gives the flags and credential IDs it needs. What should the book say?"
+    chosen "Format rule, no touch"
+    option "Format rule, no touch" recommended=#true {
+        description "Kind 0x03 only for UV mlkem768x25519 and X25519 credentials, 0x02 for the rest; read from credential management alone, so a PIN or scan but no touch. 3e75e0 is replaced."
+    }
+    option "Format rule, keep assertions" {
+        description "Fix the kind rule only; pinned-identities still makes the same assertions as recipients, with their touches."
+    }
+    selected O-d3c695 confidence=confirmed {
+        excerpt "Kind 0x03 only for UV mlkem768x25519 and X25519 credentials, 0x02 for the rest; read from credential management alone, so a PIN or scan but no touch. 3e75e0 is replaced."
+    }
+}
+
+entry "2026-11-02T23:46:12.879Z" {
+    question "recipients needs a symmetric credential's public key from credential management, but can't know the key holds one before listing or asserting, and its one token must carry every permission from the start. Which flow?"
+    chosen "List first, then assert"
+    option "List first, then assert" recommended=#true {
+        description "The token always carries ga and cm. List with credential management (no touch), then one assertion per UV group present; symmetric recipients and every label come from the list. Replaces 327586, 0ce279 and 7662cf."
+    }
+    option "Assert first, list if needed" {
+        description "The token still always carries ga and cm, but recipients asserts first and lists only when a symmetric credential comes back; labels show only from UV assertions."
+    }
+    selected O-edd46e confidence=confirmed {
+        excerpt "The token always carries ga and cm. List with credential management (no touch), then one assertion per UV group present; symmetric recipients and every label come from the list. Replaces 327586, 0ce279 and 7662cf."
+    }
+}
+
+entry "2026-11-02T23:49:16.018Z" {
+    question #"The getting-started guide's backup note still uses capitalized sentences ("…credential. Add a second key… encrypt to both."), which RK-cli-d3d941 replaced. The guide is a golden test too. Fix it to the transcripts' form?"#
+    chosen "Fix it"
+    option "Fix it" recommended=#true {
+        description #""…the only copy of this credential; add a second key … and encrypt to both", lower case with no full stop, matching the generate transcripts."#
+    }
+    option "Leave it" {
+        description "Keep the guide as written; its golden test would then disagree with the implementation."
+    }
+    selected O-4b9a35 confidence=confirmed {
+        excerpt #""…the only copy of this credential; add a second key … and encrypt to both", lower case with no full stop, matching the generate transcripts."#
+    }
+}
+
+entry "2026-11-02T23:49:16.018Z" {
+    question #"What should devices print for each usable key when several are usable? (The book defines only "← selected" or the reason a key was rejected.)"#
+    chosen "← usable (touch to choose)"
+    option "← usable (touch to choose)" {
+        description "Each usable key is marked so; decryption would ask for a touch to pick one. The book adds this marker."
+        preview #"""
+            /dev/hidraw4   Yubico YubiKey OTP+FIDO+CCID   fw 5.8.0   rk hmac-secret hmac-secret-mc   PIN set   87 slots free   ← usable (touch to choose)
+            /dev/hidraw5   Yubico YubiKey OTP+FIDO+CCID   fw 5.7.4   rk hmac-secret hmac-secret-mc   PIN set   99 slots free   ← usable (touch to choose)
+            """#
+    }
+    option "← candidate" {
+        description "A shorter marker for the same meaning."
+        preview #"""
+            /dev/hidraw4   Yubico YubiKey OTP+FIDO+CCID   fw 5.8.0   rk hmac-secret hmac-secret-mc   PIN set   87 slots free   ← candidate
+            /dev/hidraw5   Yubico YubiKey OTP+FIDO+CCID   fw 5.7.4   rk hmac-secret hmac-secret-mc   PIN set   99 slots free   ← candidate
+            """#
+    }
+    selected O-1471eb confidence=confirmed {
+        excerpt "Each usable key is marked so; decryption would ask for a touch to pick one. The book adds this marker."
+    }
+}
+
+entry "2026-11-02T23:51:26.355Z" {
+    question #"Real attestation fixtures from your key would embed its leaf certificate, whose CN carries an "EE Serial". FIDO's batch attestation means at least 100,000 keys share one leaf, but that should be confirmed for Yubico before the leaf is committed. How?"#
+    chosen "Confirm from Yubico, then capture"
+    option "Confirm from Yubico, then capture" recommended=#true {
+        description "I find Yubico's statement on batch attestation and show it to you; if it confirms, the hardware script also saves one attestation object per kind for the fixtures, and you decide whether to commit them."
+    }
+    option "Synthetic fixtures only" {
+        description "Keep the generated test PKI; real Yubico objects stay out of the repository."
+    }
+    option "Later" {
+        description "Leave it on the plan."
+    }
+    selected O-7de6e7 confidence=confirmed {
+        excerpt "I find Yubico's statement on batch attestation and show it to you; if it confirms, the hardware script also saves one attestation object per kind for the fixtures, and you decide whether to commit them."
+    }
+}
+
+entry "2026-11-02T23:51:26.355Z" {
+    question "The sast and vuln stages exist only in the book so far. Add them to the pipeline now?"
+    chosen "All of them now"
+    option "All of them now" recommended=#true {
+        description "sast:gosec with every kept finding marked #nosec and a reason, sast:semgrep with a small .semgrep/ rule set, sast:secrets (gitleaks, .gitleaks.toml), vuln:go (govulncheck), vuln:nix (vulnix with vulnix-whitelist.toml) and vuln:sbom (cyclonedx-gomod, sbomnix)."
+    }
+    option "gosec and govulncheck only" {
+        description "The two with findings to act on; the rest stay on the plan."
+    }
+    option "Later" {
+        description "Leave them on the plan."
+    }
+    selected O-4b73b2 confidence=confirmed {
+        excerpt "sast:gosec with every kept finding marked #nosec and a reason, sast:semgrep with a small .semgrep/ rule set, sast:secrets (gitleaks, .gitleaks.toml), vuln:go (govulncheck), vuln:nix (vulnix with vulnix-whitelist.toml) and vuln:sbom (cyclonedx-gomod, sbomnix)."
+    }
+}
+
+entry "2026-11-03T00:08:41.491Z" {
+    question "The conformance suite's mock authenticator lives in the NixIPI spec under CC0 1.0. internal/ctap/ctaptest (MIT, Jaxxen) already speaks CTAPHID over the test seam and passed the end-to-end tests. Should the mock start from it?"
+    chosen "Port ctaptest, relicensed CC0"
+    option "Port ctaptest, relicensed CC0" recommended=#true {
+        description "Copy it into conformance/age-plugin-fido2-rk/mock/ under CC0 1.0 (you hold the copyright, so this is your relicensing), then extend it with the harness's controls: credential seeding, PIN and fingerprint state, touch control, injected faults, and a record of the CTAPHID traffic."
+    }
+    option "Write the mock fresh" {
+        description "An independent mock in the spec, written from the book alone, so it can't share a misreading of CTAP with the implementation's test helper. Slower, and a second check on the implementation's assumptions."
+    }
+    selected O-3f06a9 confidence=confirmed {
+        excerpt "Copy it into conformance/age-plugin-fido2-rk/mock/ under CC0 1.0 (you hold the copyright, so this is your relicensing), then extend it with the harness's controls: credential seeding, PIN and fingerprint state, touch control, injected faults, and a record of the CTAPHID traffic."
+    }
+}
+
+entry "2026-11-03T00:11:26.592Z" {
+    question #"The spec's AGENTS.md says "Spec tooling shares no code with any implementation." A ported copy of ctaptest would leave the same code in both repositories. How should the port respect that?"#
+    chosen "Move it, don't copy"
+    option "Move it, don't copy" recommended=#true {
+        description "ctaptest moves into the spec as the mock, under CC0. The implementation deletes ctaptest; its tests run the spec's mock binary from the pinned nixipi-spec input, over the test seam. Code lives in one place, and the rule holds as written."
+    }
+    option "Copy once, then diverge" {
+        description "Both keep a copy that evolves separately; AGENTS.md gains an exception for this one-time port."
+    }
+    option "Write the mock fresh" {
+        description "Keep ctaptest in the implementation, and write the spec's mock independently, as the rule intends."
+    }
+    selected O-e6845a confidence=confirmed {
+        excerpt "ctaptest moves into the spec as the mock, under CC0. The implementation deletes ctaptest; its tests run the spec's mock binary from the pinned nixipi-spec input, over the test seam. Code lives in one place, and the rule holds as written."
+    }
+}
+
+entry "2026-11-03T04:03:11.688Z" {
+    question "On the YubiKey 5 (fw 5.8.0), generate's token stops working for credential management after makeCredential, so deleting the new credential when attestation fails or a relay is detected gets PIN_AUTH_INVALID. How should generate delete it?"
+    chosen "Fresh token on that path"
+    option "Fresh token on that path" recommended=#true {
+        description "Only when that delete is refused, generate asks for the PIN (or a scan) once more, gets a cm token and deletes. RK-ctap-4822e9's one-token rule gains this one exception; the PIN still lives only until a token is obtained."
+    }
+    option "Keep the PIN until generate ends" {
+        description "No second prompt: generate keeps the PIN in its secret buffer until it finishes, and derives a fresh cm token from it if the delete is refused. RK-host-7de2af's PIN lifetime gains an exception."
+    }
+    option "Don't delete; tell the user" {
+        description "generate refuses and names the credential to delete with `age-plugin-fido2-rk delete`; the suspect credential stays until the user removes it."
+    }
+    selected O-c4cfd5 confidence=confirmed {
+        excerpt "Only when that delete is refused, generate asks for the PIN (or a scan) once more, gets a cm token and deletes. RK-ctap-4822e9's one-token rule gains this one exception; the PIN still lives only until a token is obtained."
+    }
+}
+
+entry "2026-11-03T04:20:16.528Z" {
+    question "CTAP 2.1 clears a token's permissions after each makeCredential or getAssertion with user presence, so any command making more than one PIN-protected request needs a fresh token for each later one: encrypting to 2+ UV symmetric credentials, decrypting a UV group with 3+ salts, and UV generate on a key without hmac-secret-mc. How should later tokens be obtained?"
+    chosen "Ask again each time"
+    option "Ask again each time" recommended=#true {
+        description "Each later UV request gets a fresh token with its own PIN entry or fingerprint scan (a scan also counts as the touch, so fingerprint keys need no extra step). The PIN still lives only until its token is obtained (RK-host-7de2af unchanged); this generalizes your delete-path answer and replaces RK-ctap-4822e9 and RK-ctap-67fa65."
+    }
+    option "Keep the PIN hash per command" {
+        description "Keep LEFT(SHA-256(PIN),16), what the key checks, in a secret buffer until the command ends, and get each later token from it without asking again: one PIN entry per command. RK-host-7de2af gains an exception; you declined the equivalent for the delete path."
+    }
+    option "Refuse those requests" {
+        description "At most one UV request per command: refuse encrypting to 2+ UV symmetric credentials on one key, decrypting a UV group with 3+ salts, and UV generate on keys without hmac-secret-mc. Keeps one token per command; removes those features."
+    }
+    selected O-6b7f78 confidence=confirmed {
+        excerpt "Each later UV request gets a fresh token with its own PIN entry or fingerprint scan (a scan also counts as the touch, so fingerprint keys need no extra step). The PIN still lives only until its token is obtained (RK-host-7de2af unchanged); this generalizes your delete-path answer and replaces RK-ctap-4822e9 and RK-ctap-67fa65."
+    }
+}
+
+entry "2026-11-03T04:20:16.528Z" {
+    question "The spec's mock keeps a token's permissions after makeCredential and getAssertion, like CanoKey, so no test reached these paths. How should the mock behave?"
+    chosen "Clear as CTAP 2.1 says"
+    option "Clear as CTAP 2.1 says" recommended=#true {
+        description "New mock requirement: after a makeCredential or getAssertion with user presence, the mock clears the token's permissions except lbw, and its user-present state, as the YubiKey does. The suite and the plugin's tests then reach every second-token path."
+    }
+    option "Clear by default, control to keep" {
+        description "As above by default, plus a control-socket setting that keeps permissions as CanoKey does, so the suite also checks the plugin against keys that deviate this way."
+    }
+    selected O-d89c95 confidence=confirmed {
+        excerpt "New mock requirement: after a makeCredential or getAssertion with user presence, the mock clears the token's permissions except lbw, and its user-present state, as the YubiKey does. The suite and the plugin's tests then reach every second-token path."
+    }
+}
+
+entry "2026-11-03T05:08:44.208Z" {
+    question "models.go ships 80 Yubico AAGUIDs and model names taken from the MDS3 blob, whose developer terms forbid copying or distributing Metadata without a written agreement and grant only nonsublicenseable rights. What should happen to the map?"
+    chosen "Remove MDS data for now"
+    option "Remove MDS data for now" recommended=#true {
+        description "Delete models.go and mdsgen's output; the vendor (for ykman hints) comes from the verified Yubico chain, and the attestation line names the vendor and firmware, not the model. RK-attest-36e153 and RK-eng-268bd1 are replaced. Model names can return from a source whose terms allow it."
+    }
+    option "Split it out, Yubico-labeled" {
+        description "mdsgen writes the entries to internal/attest/models.tsv, labeled Yubico AB under a LicenseRef that states the MDS3 source and keeps its legal header; models.go becomes embed-and-parse code (MIT, Jaxxen). Does not by itself satisfy the MDS terms."
+    }
+    option "Ask FIDO and Yubico first" {
+        description "Keep the map out of every commit until you have written permission; meanwhile the plugin ships as in the first option. I can draft the request."
+    }
+    selected O-654b48 confidence=confirmed {
+        excerpt "Delete models.go and mdsgen's output; the vendor (for ykman hints) comes from the verified Yubico chain, and the attestation line names the vendor and firmware, not the model. RK-attest-36e153 and RK-eng-268bd1 are replaced. Model names can return from a source whose terms allow it."
+    }
+}
+
+entry "2026-11-03T05:13:40.091Z" {
+    question "Without an AAGUID map, how should an error hint decide between ykman commands and the other keys' hints, in every command (not only generate)?"
+    chosen "HID product name"
+    option "HID product name" recommended=#true {
+        description #"A key whose HID product name begins "Yubico " gets ykman hints; others get fido2-token or the plain description. Read from the device at run time, so nothing is stored. Replaces RK-cli-77c43f."#
+    }
+    option "Generic hints always" {
+        description #"Every hint names both, e.g. "turn off alwaysUv with your key's vendor tool (ykman fido config toggle-always-uv on a YubiKey)". Replaces RK-cli-77c43f and the hint table."#
+    }
+    option "Verified chain only" {
+        description "ykman hints only in generate, after its attestation verifies to an embedded Yubico root; every other command uses the other keys' hints."
+    }
+    selected O-c9daba confidence=confirmed {
+        excerpt #"A key whose HID product name begins "Yubico " gets ykman hints; others get fido2-token or the plain description. Read from the device at run time, so nothing is stored. Replaces RK-cli-77c43f."#
+    }
+}
+
+entry "2026-11-03T05:13:40.091Z" {
+    question "Without model names, what should generate's verification line name?"
+    chosen "Anchor's vendor"
+    option "Anchor's vendor" recommended=#true {
+        description #""attestation: Yubico (fw 5.8.0) ✓" when an embedded Yubico root verified it; with --attestation-roots, the leaf certificate's subject organization (or its common name if it has none). Replaces RK-attest-693b24's successor."#
+    }
+    option "Leaf subject only" {
+        description #"Always the leaf certificate's subject organization or common name, as read at run time, e.g. "attestation: Yubico AB (fw 5.8.0) ✓"."#
+    }
+    selected O-7be13b confidence=confirmed {
+        excerpt #""attestation: Yubico (fw 5.8.0) ✓" when an embedded Yubico root verified it; with --attestation-roots, the leaf certificate's subject organization (or its common name if it has none). Replaces RK-attest-693b24's successor."#
+    }
+}
+
+entry "2026-11-03T05:13:40.091Z" {
+    question "Yubico's 2024 FIDO root anchors genuine, FIDO-certified YubiKey Bio Series keys and every Enterprise Profile model; without it, generate refuses them as counterfeit. Should the plugin embed it as a third root, beside the original U2F root and Attestation Root 1?"
+    chosen "Embed a third root"
+    option "Embed a third root" recommended=#true {
+        description "RK-attest-c58e8f keeps naming three roots, each with its source URL and SHA-256; this answer replaces the removed record as its provenance."
+    }
+    option "Keep two roots" {
+        description "Those keys verify only with --attestation-roots; the book says so and RK-attest-c58e8f is replaced."
+    }
+    selected O-b8798f confidence=confirmed {
+        excerpt "RK-attest-c58e8f keeps naming three roots, each with its source URL and SHA-256; this answer replaces the removed record as its provenance."
+    }
+}
+
+entry "2026-11-03T05:30:43.950Z" {
+    question "Your rule on unlicensable content can't be recorded from its original answer, because that question named AAGUIDs. Restated: no AAGUID, and nothing that cannot be licensed, enters any repository, which excludes data from FIDO's Metadata Service and objects captured from a real key. Do you confirm it, and should CI enforce it?"
+    chosen "Confirm, and CI checks it"
+    option "Confirm, and CI checks it" recommended=#true {
+        description "RK-attest-97f2d7 and RK-attest-d038da cite this answer. Both repositories' CI also fail on any UUID-shaped value outside an allow-list (the corpus's session identifiers), so a pasted AAGUID is caught; one embedded in binary data still needs review."
+    }
+    option "Confirm the rule only" {
+        description "The two requirements and both AGENTS.md files state it; review enforces it, with no automated check."
+    }
+    selected O-eb5e99 confidence=confirmed {
+        excerpt "RK-attest-97f2d7 and RK-attest-d038da cite this answer. Both repositories' CI also fail on any UUID-shaped value outside an allow-list (the corpus's session identifiers), so a pasted AAGUID is caught; one embedded in binary data still needs review."
+    }
+}
+
 derived D-3d6b2c confidence=confirmed {
     statement #"""
         Each prerequisite is checked by one side.

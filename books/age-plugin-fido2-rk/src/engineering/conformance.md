@@ -83,6 +83,41 @@ part of any implementation's interface.
 checks that they do (see [Process
 hardening](../host/process-hardening.md#test-only-code)).
 
+## The mock
+
+{{#option O-3f06a9}}
+
+{{#option O-e6845a}}
+
+<!-- provenance pending -->
+
+**RK-eng-368877** — The mock is a program of the specification repository,
+`age-plugin-fido2-rk-mock`, exported by its flake. It serves one authenticator
+on a test-seam socket and takes the harness's requests on a control socket: the
+key's PIN, user verification and capabilities, credentials and their
+`hmac-secret` outputs, user presence, attestation, injected faults, and a record
+of the requests and cancellations it received.
+
+**RK-eng-0e2fa2** — An implementation's own tests may run the mock, over the test
+seam and its control socket. The mock shares no code with any implementation.
+
+{{#option O-d89c95}}
+
+**RK-eng-4cd7b5** — After an `authenticatorMakeCredential` or
+`authenticatorGetAssertion` with user presence, the mock clears every permission
+of its token except `lbw`, and the token's user presence, as CTAP 2.1 requires.
+A token obtained by built-in UV carries user presence until then.
+
+The suite and an implementation's own tests therefore reach every fresh-token
+path of [User verification](../authenticator/user-verification.md#tokens), as a
+YubiKey does. A key that keeps the permissions, as QEMU's CanoKey does, needs no
+case of its own: a plugin that obtains fresh tokens works on both.
+
+The mock began as the first implementation's test authenticator and was moved
+here rather than copied, so it exists in one place. It uses the Go standard
+library alone, its CBOR included, so it shares no dependency with an
+implementation either.
+
 ## What an implementation provides
 
 <!-- provenance pending -->

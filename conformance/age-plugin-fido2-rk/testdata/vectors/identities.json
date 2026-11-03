@@ -1,0 +1,35 @@
+{
+  "empty": "AGE-PLUGIN-FIDO2-RK-1PE25CT",
+  "nativeOptIn": "AGE-PLUGIN-FIDO2-RK-1QYQSGJ26WG",
+  "pinned": [
+    {
+      "kind": "02",
+      "flags": "03",
+      "credentialId": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+      "identity": "AGE-PLUGIN-FIDO2-RK-1QYPQ8SWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPCYN5W8ZU"
+    },
+    {
+      "kind": "02",
+      "flags": "22",
+      "credentialId": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+      "identity": "AGE-PLUGIN-FIDO2-RK-1QYPZ9SWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPCYFTP9UL"
+    },
+    {
+      "kind": "03",
+      "flags": "13",
+      "credentialId": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+      "identity": "AGE-PLUGIN-FIDO2-RK-1QYP38SWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPCYPXDAF0"
+    },
+    {
+      "kind": "03",
+      "flags": "23",
+      "credentialId": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+      "identity": "AGE-PLUGIN-FIDO2-RK-1QYPJ8SWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPC8QURSWPCY2D9C0M"
+    }
+  ],
+  "emptyFromHRP": "AGE-PLUGIN-FIDO2-RK-1PE25CT",
+  "constants": {
+    "rpIdHash": "6dd1a1edd8cc581c9e5bd8eb9850d6cf52f55c589f941f6196532796269953cb",
+    "salt": "49df4f5411c7792c6970d3c13f94faddcf5bda36ed5590f78178af55532785cf"
+  }
+}

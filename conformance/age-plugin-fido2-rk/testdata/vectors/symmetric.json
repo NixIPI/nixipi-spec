@@ -1,0 +1,50 @@
+[
+  {
+    "flags": "33",
+    "salt": "dcd9c01d9165edee1a1c84383bcb50f3a3b61756c706dba5435507f19174b64a",
+    "hmacOutput": "c534a0301ceeabb3fb8c1225acbe9b37ec6192129dd53495d9d378dbefee80b3",
+    "info": "age-plugin-fido2-rk/v1/symmetric/flags=33",
+    "wrappingKey": "0f3fd0327f9c0d3c934dc7a27c8480b611690da17790fda447a2d64271da84e8",
+    "fileKey": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+    "type": "fido2-rk",
+    "args": [
+      "1",
+      "uv",
+      "sym",
+      "3NnAHZFl7e4aHIQ4O8tQ86O2F1bHBtulQ1UH8ZF0tko"
+    ],
+    "body": "YeJJpLv18qBDntp1/kc5jdZUL12vY6rQOW8jOipCEEE"
+  },
+  {
+    "flags": "32",
+    "salt": "df37714e0676cc60134e83f9a5d1b71c62ac0912d2dce5638138abfaa55aa195",
+    "hmacOutput": "b280ae4bbf8756b658822193450b4e69f49f035e51b07aadf9a01ec0b0ef68be",
+    "info": "age-plugin-fido2-rk/v1/symmetric/flags=32",
+    "wrappingKey": "a11347970a1be498aa7cb5ef0553cc216f16eabdf7072dbe3925c8ee879bdfb6",
+    "fileKey": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+    "type": "fido2-rk",
+    "args": [
+      "1",
+      "up",
+      "sym",
+      "3zdxTgZ2zGATToP5pdG3HGKsCRLS3OVjgTir+qVaoZU"
+    ],
+    "body": "bgMJkIv9+D59KNVu4Fr2S38t1noI9KTbyWQSJP2yUeo"
+  },
+  {
+    "flags": "31",
+    "salt": "1293a3339d7d635f928181be2743d49cc224107f8c71ea5a41959b2531ae4936",
+    "hmacOutput": "92a064903bb6288199a509782d5fed7e975c093a8fa12683b8505be93dcd56c3",
+    "info": "age-plugin-fido2-rk/v1/symmetric/flags=31",
+    "wrappingKey": "ce898788950ae91cb3f8df803c278c8008c067f418c0db8aff26809945b268fb",
+    "fileKey": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+    "type": "fido2-rk",
+    "args": [
+      "1",
+      "uv",
+      "sym",
+      "EpOjM519Y1+SgYG+J0PUnMIkEH+McepaQZWbJTGuSTY"
+    ],
+    "body": "YkBHtcxlvEvw8M9Juv0V/Fq3ryxcC9qfgxyN9j5VaA8"
+  }
+]

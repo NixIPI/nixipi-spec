@@ -69,12 +69,15 @@ $ age-plugin-fido2-rk devices
 
 {{#option O-3ddcbb}}
 
+{{#option O-1471eb}}
+
 <!-- provenance pending -->
 
-**RK-ctap-7a3717** — `devices` lists every FIDO HID device found, its firmware,
+**RK-ctap-514f1a** — `devices` lists every FIDO HID device found, its firmware,
 its relevant capabilities, whether a PIN or built-in UV is configured, its free
-resident-credential slots when it reports them, and either `← selected` or the
-reason it was rejected. It needs no touch and no PIN.
+resident-credential slots when it reports them, and one of: `← selected` for the
+only usable key, `← usable (touch to choose)` for each of several, or the reason
+it was rejected. It needs no touch and no PIN.
 
 A key reports free slots in `authenticatorGetInfo`'s
 `remainingDiscoverableCredentials`, which CTAP makes optional: spike

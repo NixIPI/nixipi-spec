@@ -66,6 +66,8 @@ are planned in a separate `nixipi/ci-infra` project; see
 
 {{#quote Q-315390}}
 
+{{#option O-4b73b2}}
+
 <!-- provenance pending -->
 
 **RK-eng-751b2b** — The implementation's pipeline has these stages and jobs:
@@ -100,6 +102,17 @@ semgrep sends telemetry by default.
 it is baselined in the repository with a justification: a `#nosec` comment with
 its reason, or a `.gitleaks.toml` allowlist entry. `vendor/` is excluded from
 gosec, semgrep and gitleaks.
+
+{{#option O-eb5e99}}
+
+**RK-eng-a12834** — `sast:secrets` also fails on any UUID, and on any hex string
+of 32 digits that follows the word `aaguid`, in the tree or its history, so
+that no AAGUID enters the repository (see
+[Verification](../attestation/verification.md#trust-anchors)). The generated
+`sbom/`, which git ignores, is the only path these rules allow.
+
+An AAGUID hidden inside binary data, such as captured authenticator data, still
+needs review.
 
 **RK-eng-b1dee7** — `vuln:go` fails only on vulnerabilities reachable from the
 plugin's code. `vuln:nix` scans the *build* closure — the Go toolchain and build

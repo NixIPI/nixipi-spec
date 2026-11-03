@@ -40,6 +40,10 @@ native stanzas, and the salt of each [symmetric](../format/symmetric.md) stanza.
 salts — every file without symmetric stanzas, and most with one — costs one
 assertion, and so one touch.
 
+In the UV group, each assertion after the first also needs a fresh token, and
+so asks for the PIN or a fingerprint again (see [User
+verification](user-verification.md#tokens)).
+
 **RK-ctap-89a87b** — For each assertion a group needs, after [device
 selection](device-selection.md) and, for the UV group, [user
 verification](user-verification.md), the plugin sends an

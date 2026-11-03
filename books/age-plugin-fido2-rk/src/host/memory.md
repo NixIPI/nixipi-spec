@@ -95,7 +95,8 @@ The limit on the dev machine is systemd 261's built-in `DefaultLimitMEMLOCK` of
 limit counts mappings, not resident pages, and a Go program maps far more than
 it touches: spike [`mlockall`](../reference/spikes.md#mlockall) found one with
 2.5 MB resident already mapping 1.2 GB, so `mlockall` fails with `ENOMEM` under
-the 8 MiB limit even with `MCL_CURRENT` alone, at start. `AGE_FIDO2_RK_MLOCKALL`
+the 8 MiB limit even with `MCL_CURRENT` alone, at start. The plugin itself,
+decrypting on the dev key, peaked at 6.9 MB resident while mapping 1.26 GB. `AGE_FIDO2_RK_MLOCKALL`
 therefore takes effect only where the limit has been raised far beyond the
 default. The secret buffers above already keep the important material out of
 swap.

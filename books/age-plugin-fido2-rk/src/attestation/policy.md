@@ -53,20 +53,28 @@ unique, and an attestation recorded from an earlier creation cannot verify.
 On success:
 
 ```
-attestation: Yubico YubiKey 5 Series (fw 5.8.0) ✓
+attestation: Yubico (fw 5.8.0) ✓
 ```
+
+{{#option O-7be13b}}
 
 <!-- provenance pending -->
 
-**RK-attest-8804be** — The verification line names the model (from the AAGUID
-map or the leaf certificate subject) and the firmware version from
-`authenticatorGetInfo`.
+**RK-attest-1b1af3** — The verification line names the vendor of the embedded
+root its chain reached, `Yubico`, or, for a root from `--attestation-roots`, the
+leaf certificate's subject organization, or its common name when it has none;
+and the firmware version from `authenticatorGetInfo`.
 
 ## Tests
 
+{{#option O-7de6e7}}
+
 <!-- provenance pending -->
 
-**RK-attest-9e7f3d** — The attestation tests use real, public attestation
-objects captured from the dev key as fixtures; tampered variants of each
-(signature, chain, AAGUID, leaf profile); a self-attesting mock; and an
-end-to-end check that every refusal leaves no credential behind.
+{{#option O-eb5e99}}
+
+**RK-attest-d038da** — The attestation tests use generated certificate chains
+and tampered variants of each (signature, chain, AAGUID, leaf profile); a
+self-attesting mock; and an end-to-end check that every refusal leaves no
+credential behind. No object captured from a real key enters a repository: its
+authenticator data and certificate carry the key's AAGUID.

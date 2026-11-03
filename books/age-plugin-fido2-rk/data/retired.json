@@ -273,6 +273,62 @@
     {
       "identifier": "RK-eng-039c6b",
       "replaced": "RK-eng-4d0afc"
+    },
+    {
+      "identifier": "RK-ctap-327586",
+      "replaced": "RK-ctap-a20da6"
+    },
+    {
+      "identifier": "RK-ctap-0ce279",
+      "replaced": "RK-ctap-a20da6"
+    },
+    {
+      "identifier": "RK-ctap-7662cf",
+      "replaced": "RK-ctap-a20da6"
+    },
+    {
+      "identifier": "RK-ctap-3e75e0",
+      "replaced": "RK-ctap-61c162"
+    },
+    {
+      "identifier": "RK-ctap-854098",
+      "replaced": "RK-ctap-4822e9"
+    },
+    {
+      "identifier": "RK-ctap-7a3717",
+      "replaced": "RK-ctap-514f1a"
+    },
+    {
+      "identifier": "RK-cli-397ef0",
+      "replaced": "RK-cli-a54c38"
+    },
+    {
+      "identifier": "RK-cli-ea9d04",
+      "replaced": "RK-cli-66429c"
+    },
+    {
+      "identifier": "RK-attest-7b5a58",
+      "replaced": "RK-attest-c58e8f"
+    },
+    {
+      "identifier": "RK-attest-693b24",
+      "replaced": "RK-attest-97f2d7"
+    },
+    {
+      "identifier": "RK-eng-bf7787",
+      "replaced": "RK-eng-57195e"
+    },
+    {
+      "identifier": "RK-attest-8804be",
+      "replaced": "RK-attest-1b1af3"
+    },
+    {
+      "identifier": "RK-attest-9e7f3d",
+      "replaced": "RK-attest-d038da"
+    },
+    {
+      "identifier": "RK-cli-77c43f",
+      "replaced": "RK-cli-a0c2b5"
     }
   ],
   "headers": [

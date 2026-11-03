@@ -25,14 +25,16 @@ acronyms such as PIN and UV, and quoted text keep their own case.
 names the command, flag or action that addresses it.
 
 ```
-error: no free resident-credential slots on Yubico YubiKey OTP+FIDO+CCID (0 of 100)
+error: no free resident-credential slots on Yubico YubiKey OTP+FIDO+CCID
 hint:  age-plugin-fido2-rk list / delete, or ykman fido credentials list
 ```
 
-**RK-cli-77c43f** — A hint that names a tool chooses it by the authenticator's
-vendor, from the AAGUID map: `ykman` commands for Yubico keys, `fido2-token`
-commands for other keys where `fido2-token` can do the job, and a plain
-description of the action otherwise.
+{{#option O-c9daba}}
+
+**RK-cli-a0c2b5** — A hint that names a tool chooses it by the authenticator's
+HID product name: `ykman` commands for a key whose product name begins
+`Yubico `, `fido2-token` commands for other keys where `fido2-token` can do the
+job, and a plain description of the action otherwise.
 
 | Action | Yubico | Other keys |
 |---|---|---|
@@ -44,7 +46,7 @@ description of the action otherwise.
 This mirrors how [user verification](../authenticator/user-verification.md)
 already adapts to fingerprint keys: the plugin speaks to the key in front of it.
 
-**RK-cli-ea9d04** — An operation that needs one touch says `touch your key…`. An
+**RK-cli-66429c** — An operation that needs one touch says `touch your key…`. An
 operation that is known to need more than one numbers each prompt and states its
 purpose, in the form `[n/N] touch your key to <purpose>…`. A decryption that
 may stop after its first assertion states the purpose without numbering:
@@ -53,7 +55,7 @@ may stop after its first assertion states the purpose without numbering:
 |---|---|
 | `--no-uv` `generate` | `[1/2] touch your key to create the credential…`, `[2/2] touch your key to derive the touch-only key…` |
 | UV `generate` without `hmac-secret-mc` | `[1/2] touch your key to create the credential…`, `[2/2] touch your key to derive the key…` |
-| `recipients` or `pinned-identities` on a key holding both kinds | `[1/2] touch your key to read PIN-protected credentials…`, `[2/2] touch your key to read touch-only credentials…` |
+| `recipients` on a key holding both kinds | `[1/2] touch your key to read PIN-protected credentials…`, `[2/2] touch your key to read touch-only credentials…` |
 | a decryption with both assertion groups | `touch your key to read touch-only credentials…`, then, only if that yields no file key, `touch your key to read PIN-protected credentials…` |
 | a decryption needing several assertions in one group (more than two salts) | `[n/N] touch your key to read PIN-protected credentials…` (or `touch-only`) for each |
 | encrypting to several symmetric recipients | `[n/N] touch your key to encrypt to <label or credential-ID prefix>…` for each |

@@ -68,125 +68,28 @@ enters the devShell, CI or the binary.
 
 **If it fails**, the client is fixed; no chapter changes.
 
-## passless
+**Result**, on the dev key, 2026-11-02: passed, after one change to the
+design. `generate` created a credential of each kind — the default ML-KEM-1024
+with P-384, ML-KEM-768 with X25519 under `--native` and `--identity`, X25519
+under `--no-uv`, and symmetric — each attested through Yubico's chain.
+`recipients` derived all four recipients again, and
+`--expect` matched each. A file encrypted to the ML-KEM-1024, ML-KEM-768 and
+symmetric recipients decrypted with age and with rage, and with a pinned
+identity; the touch-only file decrypted without a PIN, and the native recipient
+with its opt-in identity. `fido2-token` listed the same credentials, `uvreq` on
+the UV ones and `uvopt` on the touch-only one, and `delete` removed each. After
+a decryption canceled with Ctrl+C before the touch, the next request was served
+without a replug. Only one key was plugged in, so selection among several keys
+is still to try on hardware.
 
-**Checks** that passless, the software authenticator in nixpkgs, supports
-resident keys, `hmac-secret` and `credProtect` (`fido2-token -I` against it
-inside the VM).
-
-**If it fails**, upstream contributions, or swpasskey or
-tpm-fido2-thinkpad-linux packaged in the flake; failing those, the virtual-key
-test is reduced ([Testing](../engineering/testing.md#conformance-the-virtual-key)).
-
-**Result**, from source, 2026-11-01: fails as packaged. passless 0.20.2 keeps a
-per-credential `hmac-secret` secret, but its `authenticatorGetInfo` advertises
-only the `credProtect` extension, so [device
-selection](../authenticator/device-selection.md) would reject it. Advertising
-`hmac-secret` upstream is the first route.
-
-Superseded by [`canokey`](#canokey): the virtual-key test uses QEMU's emulated
-CanoKey instead.
-
-## canokey
-
-**Checks** whether QEMU's emulated CanoKey (`canokey-qemu` in nixpkgs) can stand
-in for passless as the virtual key: whether, seen by a NixOS VM through its own
-kernel's HID path, it supports what the plugin needs.
-
-**If it fails**, the virtual-key test keeps passless as its plan.
-
-**Result**, in a NixOS VM test on nixos-26.05 (`qemu_test` with
-`canokeySupport`, from the binary cache, and canokey-qemu 0-unstable-2026-03-24),
-2026-11-02: passed as a stand-in, with limits. The guest saw a USB HID device
-advertising `FIDO_2_1`, `hmac-secret`, `credProtect`, `credMgmt` and PIN
-protocols 2 and 1, with room for 64 resident credentials, and the device
-approves user presence itself. With
-a PIN set, it behaved as the hardware spikes found the dev key behaving: equal
-outputs for the same salt given twice, and distinct ones for distinct salts; a
-touch-only output that stayed the same across assertions and differed from the
-with-UV one; a `credProtect` level 3 credential refused to a touch-only
-assertion by ID and hidden from a touch-only discovery, which found only the
-level 1 credential, without its `user.name`; one empty-allow-list assertion
-with UV returning all four resident credentials through `getNextAssertion`,
-each with the output a by-ID assertion gave; a 37-byte `user.id`, a 25-byte
-UTF-8 label and a 64-byte display name returned intact by assertions and by
-credential management; and a deleted credential then answering
-`CTAP2_ERR_NO_CREDENTIALS`. From ES256, EdDSA and ES384 it chose ES256; it does
-not support ES384.
-
-Its limits as a virtual key: it does not advertise `hmac-secret-mc`, so
-`generate` takes the two-touch path there; it refuses `up = false`
-(`CTAP2_ERR_UNSUPPORTED_OPTION`) and answers at once, so neither a touch timeout
-nor `CTAPHID_CANCEL` during a wait can be exercised against it; and its
-attestation is `packed`, with one leaf, `CanoKey Serial 11111111`, issued by
-`CanoKeys FIDO Attestation Root CA No.1`, from a key published with the
-emulator's source, which the embedded roots reject, as they must.
-
-It also found two things any authenticator may do. A credential created without
-`user.name` comes back with an empty one. And CTAP 2.1 scopes tokens:
-`getCredsMetadata` and `enumerateRPs` refuse a token that has a permissions RP
-ID (`CTAP2_ERR_PIN_AUTH_INVALID`), while `makeCredential` and `getAssertion`
-bind an unbound token to their RP. One unbound token with `mc` and `cm` read the
-slot count, enumerated this RP's credentials, created one, then enumerated and
-deleted again, but could no longer read the slot count; `getInfo` reports no
-`remainingDiscoverableCredentials`. Whether the dev key enforces the same is
-for [`ctap-conformance`](#ctap-conformance).
-
-## sops-pin
-
-**Checks** that sops 3.10 or later passes the plugin's PIN prompt to the
-terminal, and that sops wraps the data key separately per recipient.
-
-**If it fails**, [sops](../integrations/sops.md) changes: a minimum version, or
-a different way to supply the PIN.
-
-**Result**, with a stand-in plugin under sops 3.13.3, 2026-11-01: passed. sops
-passed the plugin's secret request and confirmation to the terminal, encrypting
-and decrypting, and wrapped the data key separately for each recipient. It did
-not show the plugin's messages, even with `--verbose`.
-
-## runtime-secret
-
-**Checks** `runtime/secret`'s behavior with `GOEXPERIMENT=runtimesecret` on and
-off, and when building for `GOOS=windows`.
-
-**If it fails**, [Memory](../host/memory.md) changes how Go-heap copies are
-handled.
-
-**Result**, on the dev machine (linux/amd64, Go 1.26.10), 2026-11-01: passed. A
-64 KiB canary allocated inside `secret.Do` was erased by the next garbage
-collection in 20 of 20 runs; allocated outside it, it survived in 20 of 20. The
-package exists only with the experiment, so the plugin needs a build-tagged
-split. For `GOOS=windows` it builds, but `secret.Do` only calls its function:
-the package protects linux/amd64 and linux/arm64 alone, and not goroutines
-started inside `secret.Do`.
-
-## landlock
-
-**Checks** that the Landlock ruleset applies to every thread (with
-`LANDLOCK_RESTRICT_SELF_TSYNC` on the dev kernel, or `AllThreadsSyscall`), and
-that hidraw I/O works inside it.
-
-**If it fails**, [Process hardening](../host/process-hardening.md) changes.
-
-**Result**, on the dev kernel (7.2) and the dev key, 2026-11-01: passed.
-Landlock ABI 10, and `landlock_restrict_self` with `LANDLOCK_RESTRICT_SELF_TSYNC`
-restricted every thread, six of which existed beforehand: each was refused file
-creation and TCP connect, and could still write `/dev/null`. A control without
-the flag left those threads unrestricted. With the ruleset applied before the
-device was opened, the key's hidraw node opened read-write and answered CTAPHID
-INIT and getInfo.
-
-## memfd-secret
-
-**Checks** that `memfd_secret` works on the dev kernel (7.2) without boot
-parameters.
-
-**If it fails**, the `mlock` fallback becomes the normal path
-([Memory](../host/memory.md#secret-buffers)).
-
-**Result**, on the dev kernel (7.2.11), 2026-11-01: passed. `memfd_secret`
-worked without boot parameters: created, sized, mapped, written and read.
+The change: the token that created a credential could not delete it.
+`authenticatorCredentialManagement` answered `CTAP2_ERR_PIN_AUTH_INVALID`, and a
+fresh token with `cm` deleted it. This is CTAP 2.1's rule, which clears a
+token's permissions after a makeCredential or getAssertion with user presence;
+QEMU's CanoKey and the mock kept them, so nothing had found it. [User
+verification](../authenticator/user-verification.md#tokens) now obtains a fresh
+token for each later request, and the [mock](../engineering/conformance.md#the-mock)
+follows CTAP 2.1.
 
 ## mlockall
 
@@ -198,15 +101,20 @@ worked without boot parameters: created, sized, mapped, written and read.
 
 **Result so far**, 2026-11-01: worse than expected. A Go program with 2.5 MB
 resident already maps 1.2 GB of address space, so under the 8 MiB limit
-`mlockall` fails with `ENOMEM` even with `MCL_CURRENT` alone, at start. The
-plugin's own locked and resident memory during a decryption is still to
-measure.
+`mlockall` fails with `ENOMEM` even with `MCL_CURRENT` alone, at start.
+
+**Result**, on the dev key, 2026-11-02: as above. During a decryption the
+plugin peaked at 6.9 MB resident, mapping 1.26 GB, with 0 kB locked. With
+`AGE_FIDO2_RK_MLOCKALL=1` the figures were the same, because under the 8 MiB
+limit the plugin does not attempt `mlockall`. It stays opt-in.
 
 ## attestation-object
 
 **Checks** the dev key's attestation object: `packed` format, the certificate
 chain's shape under Yubico's current root, and the `hmac-secret-mc` output
-inside the signed authenticator data. The captured objects become test fixtures.
+inside the signed authenticator data. The captured objects stay out of every
+repository, since their authenticator data and leaf certificate carry the key's
+AAGUID; the tests use generated chains.
 
 **If it fails**, [Verification](../attestation/verification.md) changes.
 
