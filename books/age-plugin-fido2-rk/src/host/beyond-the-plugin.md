@@ -25,7 +25,7 @@ The recommendations, and what the dev machine showed when checked:
 | Concern | Recommended | Dev machine |
 |---|---|---|
 | Swap | encrypted swap (`randomEncryption.enable = true`, or LUKS swap if you hibernate), or zram only | an unencrypted swap partition |
-| Core dumps | `systemd.coredump.extraConfig = "Storage=none"` | stored on disk |
+| Core dumps | `systemd.coredump.settings.Coredump.Storage = "none"` | stored on disk |
 | Temporary files | `boot.tmp.useTmpfs = true` | `/tmp` is not tmpfs |
 | Editors | no swap, undo or backup files for secrets | — |
 

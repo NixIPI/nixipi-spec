@@ -26,7 +26,7 @@ zramSwap.enable = true;
 Keep no core dumps on disk:
 
 ```nix
-systemd.coredump.extraConfig = "Storage=none";
+systemd.coredump.settings.Coredump.Storage = "none";
 ```
 
 Keep `/tmp` in RAM, since `sops edit` writes the plaintext to `$TMPDIR` for your
