@@ -34,7 +34,8 @@ stale; the books are the specifications.
 - Named subsets of a book's requirements, such as a minimal Nihil.
 - CI, which is pending migration. The books' requirements about the pipeline,
   its runner, dependency updates and releases still describe the old host, and
-  are revised once it's decided where CI goes.
+  are revised once it's decided where CI goes. So are RK-eng-29881f and
+  RK-eng-85d2d8, which still describe the mirrors that the move removed.
 - The shared NixIPI infrastructure flake: once it exists, each repository takes
   its pipeline, Renovate configuration and release job from it.
 - The shared security policy on jaxxen.dev: once it is published, each book's
