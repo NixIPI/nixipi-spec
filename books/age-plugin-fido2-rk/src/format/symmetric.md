@@ -67,8 +67,11 @@ The flags byte's kind field tells a reader which recipient layout follows.
 `postquantum`.
 
 Nothing asymmetric protects a symmetric file, so it is as quantum-safe as the
-symmetric primitives. Labeling it `postquantum` lets it share a file with
-post-quantum recipients, and keeps it from sharing one with classic recipients.
+symmetric primitives, age's 16-byte file key among them. The wrapping key is 256
+bits, but the file key it seals is age's, so a symmetric file is capped at 128
+bits like every age file (see [Goals](../foundations/goals.md)). Labeling it
+`postquantum` lets it share a file with post-quantum recipients, and keeps it
+from sharing one with classic recipients.
 
 ## Derivation
 
