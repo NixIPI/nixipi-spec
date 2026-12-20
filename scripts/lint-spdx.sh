@@ -20,7 +20,7 @@ fi
 failures=0
 for file in "${files[@]}"; do
     case "$file" in
-        LICENSES/* | flake.lock | *.json) continue ;;
+        LICENSE | LICENSES/* | flake.lock | *.json) continue ;;
     esac
     head="$(head -n 5 "$file")"
     if ! grep -q 'SPDX-License-Identifier: CC0-1.0' <<< "$head" ||

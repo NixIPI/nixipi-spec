@@ -17,8 +17,7 @@ stale; the books are the specifications.
 4. [x] Acta drops its `toml` dependency and `acta migrate`, and its theme
        sources' notices take `&`.
 5. [x] The first commit, holding all three books (the user).
-6. [x] `nixipi/nixipi-spec` on GitLab; no pipeline until the NixIPI group
-       runner exists.
+6. [x] `nixipi/nixipi-spec` on GitHub; no pipeline until CI migrates.
 7. [x] Acta's repository, then Nihil's, drop their books and take the NixIPI
        spec as an input.
 8. [x] `age-plugin-fido2-rk-spec` removed, and `age-plugin-fido2-rk` recreated
@@ -33,14 +32,13 @@ stale; the books are the specifications.
   it pins.
 - A core shared between books, cited across them.
 - Named subsets of a book's requirements, such as a minimal Nihil.
-- The NixIPI group runner, and the pipeline rules restored.
+- CI, which is pending migration. The books' requirements about the pipeline,
+  its runner, dependency updates and releases still describe the old host, and
+  are revised once it's decided where CI goes.
 - The shared NixIPI infrastructure flake: once it exists, each repository takes
   its pipeline, Renovate configuration and release job from it.
 - The shared security policy on jaxxen.dev: once it is published, each book's
   `SECURITY.md` and disclosure chapter point to it.
-- The GitHub mirrors, none of which exist yet: `github.com/nixipi/nixipi-spec`,
-  `github.com/nixipi/acta` and `github.com/nixipi/nihil`, then the plugin's
-  once it is hosted. README.md and AGENTS.md name a mirror once it exists.
 - acta-mcp, the next iteration of Acta, and with it linked prose: every block
   of AI-written prose links to a statement Acta provides, paragraph by
   paragraph, even where it states no requirement, and no AI-written prose is
@@ -50,7 +48,7 @@ stale; the books are the specifications.
 - Where the site is published. Before the move, Nihil's pipeline deployed its
   book to Cloudflare Pages with `wrangler pages deploy`, taking
   `CF_PAGES_PROJECT`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as
-  GitLab CI variables, with the Cloudflare configuration to be managed as code
+  CI variables, with the Cloudflare configuration to be managed as code
   in the private `nixipi/dotdev` repository. Nihil's book is to be deployed at
   `nihil.nixipi.dev`, which is not set up yet.
 

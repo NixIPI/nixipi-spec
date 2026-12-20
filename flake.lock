@@ -11,13 +11,13 @@
         "narHash": "sha256-SqgFs1akPiJE/Fcr5a95FxwzYAyZBK0D2QT6JjaArA8=",
         "owner": "nixipi",
         "repo": "acta",
-        "rev": "21174a2bfa21698e93cfc1e2206464a15bf8126e",
-        "type": "gitlab"
+        "rev": "09d7b0db9a7ac67f885bf30860864486ad1299f6",
+        "type": "github"
       },
       "original": {
         "owner": "nixipi",
         "repo": "acta",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "nixpkgs": {

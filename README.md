@@ -40,13 +40,15 @@ do not resolve there.
 ## Security
 
 See [`SECURITY.md`](SECURITY.md). Please do not report vulnerabilities in public
-issues or on the GitHub mirror when it exists.
+issues.
 
 ## Contributing
 
 The canonical repository is
-[gitlab.com/nixipi/nixipi-spec](https://gitlab.com/nixipi/nixipi-spec).
+[github.com/nixipi/nixipi-spec](https://github.com/nixipi/nixipi-spec).
+
+This repository moved from GitLab to GitHub. CI is pending migration; when it migrates, this line and `.gitlab-ci.yml` will be removed.
 
 ## License
 
-CC0 1.0. See [`LICENSES/CC0-1.0.txt`](LICENSES/CC0-1.0.txt).
+CC0 1.0. See [`LICENSE`](LICENSE).

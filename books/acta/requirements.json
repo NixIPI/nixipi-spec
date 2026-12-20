@@ -370,8 +370,8 @@
     {
       "chapter": "engineering/repository.md",
       "check": null,
-      "id": "A-project-27a1a4",
-      "statement": "The canonical repository is `gitlab.com/nixipi/acta`, mirrored read-only to `github.com/nixipi/acta`. Contributions and reports go to GitLab."
+      "id": "A-project-7cd84f",
+      "statement": "The canonical repository is `github.com/nixipi/acta`. Contributions and reports go there."
     },
     {
       "chapter": "engineering/repository.md",
@@ -382,8 +382,8 @@
     {
       "chapter": "engineering/repository.md",
       "check": null,
-      "id": "A-project-9daac7",
-      "statement": "This book is in the NixIPI spec, `gitlab.com/nixipi/nixipi-spec`, at `books/acta/`, beside the other NixIPI books. Acta's repository holds its code."
+      "id": "A-project-263b92",
+      "statement": "This book is in the NixIPI spec, `github.com/nixipi/nixipi-spec`, at `books/acta/`, beside the other NixIPI books. Acta's repository holds its code."
     },
     {
       "chapter": "engineering/repository.md",

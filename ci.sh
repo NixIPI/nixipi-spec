@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC0-1.0
 # SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
 
-# Runs the jobs .gitlab-ci.yml defines, taken from that file, so the command
+# Runs the jobs the pipeline file defines, taken from that file, so the command
 # list lives in one place. A job runs here when its stage is lint, test or
 # build, it carries no rules, and every tag it needs is available locally.
 # The commands run unsandboxed as you, so a pipeline that differs from

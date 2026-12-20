@@ -4,7 +4,7 @@
 
 # Identifiers
 
-Every identifier in this book is checked by [Acta](https://gitlab.com/nixipi/acta),
+Every identifier in this book is checked by [Acta](https://github.com/nixipi/acta),
 and all of them draw from one pool of six hexadecimal digits.
 
 | Prefix | Names | Indexed by |

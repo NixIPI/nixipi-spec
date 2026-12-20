@@ -20,5 +20,4 @@ Every policy uses the same key. Verify its fingerprint before encrypting:
 | Fingerprint | `C399 8157 5038 63E7 D99C  5ECA D871 0AD2 EA39 E1B3` |
 | Encryption subkey | `6D72 1973 A40B EE90 9521  9069 3A21 F40F F3B3 84B8` |
 
-Please do not report vulnerabilities in public issues or on the GitHub mirror
-when it exists.
+Please do not report vulnerabilities in public issues.

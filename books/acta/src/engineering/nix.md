@@ -21,7 +21,7 @@ A book's flake uses Acta like this:
 
 ```nix
 {
-  inputs.acta.url = "gitlab:nixipi/acta";
+  inputs.acta.url = "github:nixipi/acta";
   inputs.acta.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = { self, nixpkgs, acta }: {

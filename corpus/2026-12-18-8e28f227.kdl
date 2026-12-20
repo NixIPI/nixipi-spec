@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: CC0-1.0
+ * SPDX-FileContributor: Jaxxen & NixIPI Spec contributors
+ */
+
+// Decisions the books quote from one conversation: a flake for the AWS CLI, and
+// NixIPI's move from GitLab to GitHub.
+// Written by `acta`; every entry is reproduced from its archive.
+
+entry "2026-12-19T21:59:18.935Z" {
+    text #"""
+        nixipi came at a point in time where i knew i needed better ci, didn't know everything on gitlab had a cost, and didn't have the ci platform idea. it will move to github.
+
+        given that self-hosted gitlab *also* has the paywall, if i were to self-host a forge, i'd do a custom forgejo or something, which i'm not worried about right now.
+
+        gitlab would make sense if i was building proprietary & commercial things, and i'm building the opposite.
+        """#
+    quote Q-aa9480 confidence=confirmed {
+        excerpt "nixipi came at a point in time where i knew i needed better ci, didn't know everything on gitlab had a cost, and didn't have the ci platform idea. it will move to github. [...]"
+    }
+}

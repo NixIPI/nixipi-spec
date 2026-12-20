@@ -19,7 +19,7 @@ does.
 Add the flake to the inputs of your system or home-manager configuration:
 
 ```nix
-inputs.age-plugin-fido2-rk.url = "gitlab:nixipi/age-plugin-fido2-rk";
+inputs.age-plugin-fido2-rk.url = "github:nixipi/age-plugin-fido2-rk";
 inputs.age-plugin-fido2-rk.inputs.nixpkgs.follows = "nixpkgs";
 ```
 

@@ -61,7 +61,7 @@ own.
 ## Shared infrastructure
 
 Every NixIPI repository needs the same machinery: a pipeline, dependency
-updates, a GitHub mirror, releases.
+updates, releases.
 
 {{#quote Q-2d82e0}}
 

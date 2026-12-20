@@ -11,7 +11,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"gitlab.com/nixipi/nixipi-spec/conformance/age-plugin-fido2-rk/mock"
+	"github.com/nixipi/nixipi-spec/conformance/age-plugin-fido2-rk/mock"
 )
 
 func main() {

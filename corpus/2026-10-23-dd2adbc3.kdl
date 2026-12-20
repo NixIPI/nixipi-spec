@@ -206,8 +206,12 @@ entry "2026-10-31T17:21:00.461Z" {
     option "Local only, for good" {
         description "GitLab runs no pipeline for Acta. `.gitlab-ci.yml` keeps every job only so that `./ci.sh` can run them locally."
     }
+    fix {
+        from "GitLab runs no pipeline"
+        to "[GitHub] runs no pipeline"
+    }
     selected O-84bfdd confidence=confirmed {
-        excerpt "GitLab runs no pipeline for Acta until the NixIPI group runner exists. `.gitlab-ci.yml` keeps every job, and `./ci.sh` runs them locally; once the runner exists, pipelines run on it again."
+        excerpt "[GitHub] runs no pipeline for Acta until the NixIPI group runner exists. `.gitlab-ci.yml` keeps every job, and `./ci.sh` runs them locally; once the runner exists, pipelines run on it again."
     }
 }
 
@@ -220,8 +224,12 @@ entry "2026-10-31T17:21:00.461Z" {
     option "GitLab setting" {
         description "You turn CI/CD off in the project's settings, and the pipeline file stays as it is."
     }
+    fix {
+        from "nothing in GitLab's settings"
+        to "nothing in [GitHub]'s settings"
+    }
     selected O-3bfb44 confidence=confirmed {
-        excerpt "The pipeline file's `workflow` rules create no pipeline, so the jobs stay in the repository and nothing in GitLab's settings changes."
+        excerpt "The pipeline file's `workflow` rules create no pipeline, so the jobs stay in the repository and nothing in [GitHub]'s settings changes."
     }
 }
 

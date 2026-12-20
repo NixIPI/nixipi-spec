@@ -35,7 +35,7 @@ that point at them.
 
 The prose in this book is AI-written; the decisions are the author's. Every
 requirement and commitment says where it came from, and
-[Acta](https://gitlab.com/nixipi/acta) checks that it does:
+[Acta](https://github.com/nixipi/acta) checks that it does:
 
 - **Stated**: the author's own words, quoted from the design conversation.
 - **Selected**: an option the author chose, quoted from the option's text, which

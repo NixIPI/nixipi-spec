@@ -8,8 +8,12 @@
 
 entry "2026-10-18T05:33:17.106Z" {
     text "We are going to create a new plugin for age: age-plugin-fido2-rk. This differs from age-plugin-fido2-hmac in that the credentials -rk creates will be residential keys on the fido2 device, and here we will test on both YubiKey 5 and keepassxc-provided fido2. Ideally, we should eliminate the need for keeping an identity file around (research and see if this is possible). We will use a Nix flake for the dev env, host the repo on gitlab.com, and mirror the repo to github.com. The repo will live under NixIPI/age-plugin-fido2-rk on both platforms."
+    fix {
+        from "host the repo on gitlab.com"
+        to "host the repo on [github.com]"
+    }
     quote Q-732ca5 confidence=confirmed {
-        excerpt "[...] We will use a Nix flake for the dev env, host the repo on gitlab.com, and mirror the repo to github.com. The repo will live under NixIPI/age-plugin-fido2-rk on both platforms."
+        excerpt "[...] We will use a Nix flake for the dev env, host the repo on [github.com] [...]. The repo will live under NixIPI/age-plugin-fido2-rk [...]."
     }
     quote Q-efe825 confidence=confirmed {
         excerpt "[...] the credentials -rk creates will be residential keys on the fido2 device[...]. Ideally, we should eliminate the need for keeping an identity file around [...]"
@@ -96,6 +100,10 @@ entry "2026-10-18T07:01:58.193Z" {
         * locally-runnable ci.sh that queries the gitlab ci yaml with `nix run --inputs-from . nixpkgs#yq-go -- ...` (yes) (see ~/nihil/ci.sh for a good example, and read the whole thing; just keep in mind that it uses yq not yq-go)
         * dependency vulnerability reports (yes) (including from nix via vulnix)
         """#
+    fix {
+        from "queries the gitlab ci yaml"
+        to "queries the [github] ci yaml"
+    }
     quote Q-315390 confidence=confirmed {
         excerpt #"""
             Reason through what CI should have. Things to consider:
@@ -103,26 +111,9 @@ entry "2026-10-18T07:01:58.193Z" {
             * Automatic dependency updates (yes)
             * SAST (yes)
             * DAST (maybe, depending on what the current automated-fido2 tooling space is)
-            * locally-runnable ci.sh that queries the gitlab ci yaml with `nix run --inputs-from . nixpkgs#yq-go -- ...` (yes) [...]
+            * locally-runnable ci.sh that queries the [github] ci yaml with `nix run --inputs-from . nixpkgs#yq-go -- ...` (yes) [...]
             * dependency vulnerability reports (yes) (including from nix via vulnix)
             """#
-    }
-}
-
-entry "2026-10-18T07:20:01.955Z" {
-    question "Which hosting and CI setup should the plan commit to?"
-    text "How dependable is gitlab-for-oss? Because unless it's pretty open, I'm not depending on it."
-    option "GitLab + OSS program" recommended=#true {
-        description "GitLab is primary and we apply to GitLab for Open Source (Ultimate + 50k min). KVM tests run on your own machine as a self-hosted runner. Switch to GitHub if the application is declined."
-    }
-    option "GitHub primary" {
-        description "GitHub Actions for CI (free, arm64 + KVM), with CodeQL and Dependabot. GitLab becomes the mirror."
-    }
-    option "GitLab Free + own runner" {
-        description "Stay on GitLab Free and run all CI on your own machine as a self-hosted runner. Costs nothing, but CI only runs while your machine is on."
-    }
-    quote Q-8ad24f confidence=confirmed {
-        excerpt "How dependable is gitlab-for-oss? Because unless it's pretty open, I'm not depending on it."
     }
 }
 
@@ -141,8 +132,12 @@ entry "2026-10-18T07:27:11.703Z" {
     option "GitLab + own machine" {
         description "$0. CI only runs while your machine is on."
     }
+    fix {
+        from "GitLab + own machine"
+        to "[GitHub] + own machine"
+    }
     quote Q-cf3a44 confidence=confirmed {
-        excerpt "I'll definitely do spot-hosted CI soon, but as for *right now*, GitLab + own machine is perfectly fine. [...]"
+        excerpt "I'll definitely do spot-hosted CI soon, but as for *right now*, [GitHub] + own machine is perfectly fine. [...]"
     }
 }
 
@@ -1149,11 +1144,15 @@ entry "2026-10-20T23:04:43.618Z" {
     option "NixIPI/c4, no git init yet" {
         description "Same hosting plan, but I leave ~/c4 un-initialized, as with the age repos. Flake commands then use path:."
     }
+    fix {
+        from "(GitLab primary"
+        to "([GitHub] primary"
+    }
     selected O-ca4d8d confidence=confirmed {
         excerpt #"""
             NixIPI/c4, git init now
 
-            Same hosting model as the others (GitLab primary, GitHub mirror; creating the remotes waits for your go-ahead). I run `git init` in ~/c4; you make every commit.
+            Same hosting model as the others ([GitHub] primary [...]; creating the remotes waits for your go-ahead). I run `git init` in ~/c4; you make every commit.
             """#
     }
 }

@@ -39,8 +39,7 @@ to use — carrying no details of the flaw itself.
 
 The plaintext message is first contact, not the report. Naming the flaw in it
 would defeat the reason the channel exists, so the process asks for a channel
-first and the details second. Nothing is filed unprompted on the GitHub mirror
-when it exists.
+first and the details second. Nothing is filed unprompted on GitHub.
 
 **C-669521** — The published key, its identity and both fingerprints are carried
 in `SECURITY.md`. A reporter verifies the fingerprint rather than the armored
@@ -92,7 +91,9 @@ either case the person holding the report should not be the one kept quiet.
 
 {{#option O-2111be}}
 
-**Every fixed flaw is recorded three times over:** a published GitLab security
+{{#quote Q-aa9480}}
+
+**Every fixed flaw is recorded three times over:** a published GitHub security
 advisory, a CVE requested from MITRE, and an entry in the
 [Changelog](../changelog/index.md). Nihil is meant to be packaged, and
 distribution security trackers key on CVEs rather than on repositories.

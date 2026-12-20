@@ -8,7 +8,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     acta = {
-      url = "gitlab:nixipi/acta";
+      url = "github:nixipi/acta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -130,6 +130,7 @@
           packages = [ (actaFor pkgs) ] ++ (with pkgs; [
             mdbook
             nixpkgs-fmt
+            reuse
             shellcheck
             ripgrep
             yq-go

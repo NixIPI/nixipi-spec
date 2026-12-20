@@ -20,10 +20,10 @@ default-theme = "ayu"
 preferred-dark-theme = "ayu"
 additional-css = ["theme/acta.css", "theme/fido2-rk.css"]
 additional-js = ["theme/acta.js", "theme/spikes.js"]
-git-repository-url = "https://gitlab.com/nixipi/nixipi-spec"
-# GitLab is a Font Awesome *brands* icon, so it needs the fab prefix.
-git-repository-icon = "fab-gitlab"
-edit-url-template = "https://gitlab.com/nixipi/nixipi-spec/-/edit/main/books/age-plugin-fido2-rk/{path}"
+git-repository-url = "https://github.com/nixipi/nixipi-spec"
+# GitHub is a Font Awesome *brands* icon, so it needs the fab prefix.
+git-repository-icon = "fab-github"
+edit-url-template = "https://github.com/nixipi/nixipi-spec/edit/main/books/age-plugin-fido2-rk/{path}"
 
 [output.html.search]
 enable = true

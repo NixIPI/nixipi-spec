@@ -21,7 +21,7 @@ import (
 	"syscall"
 	"time"
 
-	"gitlab.com/nixipi/nixipi-spec/conformance/age-plugin-fido2-rk/mock"
+	"github.com/nixipi/nixipi-spec/conformance/age-plugin-fido2-rk/mock"
 )
 
 const (

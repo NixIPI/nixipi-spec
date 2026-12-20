@@ -17,8 +17,8 @@ Infrastructure, with Nix.
 
 Its name is NixIPI Spec, and prose calls it the NixIPI spec; the name is never
 hyphenated. `nixipi-spec` is its slug, for paths, URLs and identifiers. Links
-and code name the GitLab group and the GitHub organization in lowercase:
-`gitlab.com/nixipi/nixipi-spec`, `gitlab:nixipi/acta`, `github.com/nixipi/acta`.
+and code name the GitHub organization in lowercase:
+`github.com/nixipi/nixipi-spec`, `github:nixipi/acta`.
 
 The book is the source. An implementation is compiled from it, and the
 executable from the implementation. Implementations live in their own
@@ -45,8 +45,8 @@ explicit OK. Until then, the working tree is not yours to edit.
 - `corpus/`: the decision corpus, shared by every book.
 - `site/index.html`: the site's root page, linking every book; the site's
   build fails if a book is missing from it.
-- `LICENSES/`, `flake.nix`, `ci.sh`, `.gitlab-ci.yml` and `scripts/` at the
-  root.
+- `LICENSE`, `LICENSES/`, `REUSE.toml`, `flake.nix`, `ci.sh`, the pipeline file
+  and `scripts/` at the root.
 
 ## The documentation model
 
@@ -109,7 +109,7 @@ Where the user's words name an archive's path, every quote cuts it. Run
 
 ## Commits
 
-**Never commit, push, tag, or open a merge request without an explicit OK from
+**Never commit, push, tag, or open a pull request without an explicit OK from
 the user. Never infer permission from context, from a plan, or from a prior
 OK.**
 
@@ -154,9 +154,10 @@ comment form, followed by one blank line:
 
 `<project>` is the book a file belongs to, or `NixIPI Spec` for a file outside
 every book. The notice carries no year. A shebang stays on line 1 with the block
-after it. `LICENSES/`, `flake.lock` and generated JSON are exempt;
-`scripts/lint-spdx.sh` checks the rest. Confirm with the user before adding or
-changing any notice.
+after it. `LICENSE`, `LICENSES/`, `flake.lock` and generated JSON are exempt;
+`scripts/lint-spdx.sh` checks the rest. `REUSE.toml` says the same of the whole
+repository for `reuse lint`, and `LICENSES/CC0-1.0.txt` links to `LICENSE`.
+Confirm with the user before adding or changing any notice.
 
 No AAGUID, and nothing that cannot be licensed, enters the repository: not in a
 book, the corpus, a conformance suite or its vectors. That excludes data from
@@ -167,15 +168,13 @@ string after the word `aaguid`.
 
 ## CI
 
-`./ci.sh` runs the jobs `.gitlab-ci.yml` defines, locally. The jobs are for the
-NixIPI group runner; until it exists, GitLab runs no pipeline.
+CI is pending migration, so no pipeline runs. Until it does, `./ci.sh` runs the
+jobs the pipeline file defines, locally.
 
 ## Hosting
 
-`gitlab.com/nixipi/nixipi-spec` is canonical. Its read-only GitHub mirror,
-`github.com/nixipi/nixipi-spec`, does not exist yet, and neither does any other
-NixIPI mirror on GitHub. Every hosting step is outward-facing and is confirmed
-with the user first.
+`github.com/nixipi/nixipi-spec` is canonical. Every hosting step is
+outward-facing and is confirmed with the user first.
 
 ## The books
 

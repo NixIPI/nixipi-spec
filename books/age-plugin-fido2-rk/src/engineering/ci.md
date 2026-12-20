@@ -25,8 +25,6 @@ coverage), so the data is there if the project ever moves to a paid tier.
 
 ## Runner
 
-{{#quote Q-8ad24f}}
-
 {{#quote Q-cf3a44}}
 
 <!-- provenance pending -->
@@ -36,9 +34,7 @@ machine (`services.gitlab-runner`), with the shell executor, as a dedicated
 `gitlab-runner` system user, tagged `nix` and `kvm`, with untagged jobs
 disabled.
 
-GitLab's free tier offers 400 compute minutes a month per group, shared with
-every NixIPI project; a Nix pipeline of this size uses several dozen minutes per
-run. The shell executor shares the machine's warm Nix store, so pipelines take
+The shell executor shares the machine's warm Nix store, so pipelines take
 minutes rather than tens of them.
 
 **RK-eng-c79298** — The runner user is not in `nix.settings.trusted-users` (a

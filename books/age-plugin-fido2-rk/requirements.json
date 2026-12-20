@@ -910,20 +910,14 @@
     {
       "chapter": "engineering/releases.md",
       "check": null,
-      "id": "RK-eng-0e98ab",
-      "statement": "Both repositories are canonical on gitlab.com under `nixipi`, public, with `main` protected. \"Pipelines must succeed\" is enabled once the NixIPI group runner exists."
+      "id": "RK-eng-2bdd1a",
+      "statement": "Both repositories are canonical on github.com under `nixipi`, public, with `main` protected. Merging requires a passing pipeline once CI runs."
     },
     {
       "chapter": "engineering/releases.md",
       "check": null,
-      "id": "RK-eng-d63138",
-      "statement": "Each has a push mirror of its protected branches on github.com under the same name. A mirror's description points to GitLab; issues, wiki and Actions are disabled; a pull-request template and the README direct contributors to GitLab; Dependabot alerts and private vulnerability reporting are enabled."
-    },
-    {
-      "chapter": "engineering/releases.md",
-      "check": null,
-      "id": "RK-eng-cdb16e",
-      "statement": "Each mirror pushes with a fine-grained GitHub token limited to that repository's contents. Token expiry dates are recorded in each repository's `AGENTS.md` until the shared infrastructure declares the mirrors (see Repositories)."
+      "id": "RK-eng-e3ff65",
+      "statement": "Dependabot alerts and private vulnerability reporting are enabled on each."
     },
     {
       "chapter": "engineering/releases.md",
@@ -1714,8 +1708,8 @@
     {
       "chapter": "integrations/installation.md",
       "check": null,
-      "id": "RK-integ-edad6d",
-      "statement": "The project ships no wrapper bundling age with the plugin. `nix shell gitlab:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk FILE` serves one-off use at the same cost."
+      "id": "RK-integ-5fe8ad",
+      "statement": "The project ships no wrapper bundling age with the plugin. `nix shell github:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk FILE` serves one-off use at the same cost."
     },
     {
       "chapter": "integrations/installation.md",
@@ -1726,8 +1720,8 @@
     {
       "chapter": "integrations/installation.md",
       "check": null,
-      "id": "RK-integ-fc317b",
-      "statement": "The README documents `GOEXPERIMENT=runtimesecret go install gitlab.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@<version>`, which needs only Go 1.26 or later and no system libraries."
+      "id": "RK-integ-d0eed1",
+      "statement": "The README documents `GOEXPERIMENT=runtimesecret go install github.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@<version>`, which needs only Go 1.26 or later and no system libraries."
     },
     {
       "chapter": "integrations/sops-nix.md",

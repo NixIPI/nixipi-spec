@@ -11,21 +11,21 @@ exactly what this project exists to prevent, and reports of one are wanted.
 
 ## Reporting a vulnerability
 
-**Please do not open a public issue, and do not file anything on the GitHub
-mirror when it exists.**
+**Please do not open a public issue.**
 
 1. **Encrypt your report to the key below** and send it to the address bound to
    that key. This is the route.
 2. **If you cannot use GPG**, send a plaintext message saying that you have a
    vulnerability to report, why GPG was not usable for you, and asking which
-   channel to use instead — the GitHub mirror's private vulnerability reporting
-   when it exists, a confidential GitLab issue, or whatever else works for you.
+   channel to use instead — GitHub's private vulnerability reporting, or
+   whatever else works for you.
    **Put no details of the flaw in that message.** It exists to arrange a
    channel, not to carry the report.
 
-A confidential GitLab issue is private to project members, which is a weaker
-guarantee than a message only the key holder can decrypt. That is why it is a
-channel to agree on rather than a channel to publish.
+A private report on GitHub can be read by its host and by everyone who maintains
+the repository, which is a weaker guarantee than a message only the key holder
+can decrypt. That is why it is a channel to agree on rather than a channel to
+publish.
 
 ## The key
 
@@ -57,7 +57,7 @@ QkKujL2XN8rqBSJBQpDD8jUB
 ```
 
 **Take the current key from the live repository**, not from a copy you saved
-earlier — <https://gitlab.com/nixipi/nixipi-spec>. Replacing this key is a
+earlier — <https://github.com/nixipi/nixipi-spec>. Replacing this key is a
 specification change, published in a commit signed with the author's SSH
 commit-signing key, as every commit in this repository is. If the key here has
 changed in a commit that is not signed that way, treat it as a reason for
@@ -83,7 +83,7 @@ fix is in. The clock binds the maintainer, not you.
 
 ## Credit and the record
 
-Every fixed flaw gets a published GitLab security advisory, a CVE requested from
+Every fixed flaw gets a published GitHub security advisory, a CVE requested from
 MITRE, and an entry in the project's changelog. The advisory and the changelog
 entry **name you**, unless you would rather they did not — say so and they will
 not.

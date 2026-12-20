@@ -39,11 +39,15 @@ entry "2026-09-18T01:43:53.237Z" {
     option "Advisory always, CVE on request" {
         description #"A published advisory and a Changelog entry for every fixed flaw, and a CVE only where a reporter or a packager asks for one. Keeps the record accurate without per-flaw paperwork — and "on request" means the identifier arrives after the people who needed it already had to decide without it."#
     }
+    fix {
+        from "published GitLab security advisory"
+        to "published [GitHub] security advisory"
+    }
     selected O-8774d9 confidence=confirmed {
         excerpt #"""
             Advisory, CVE, and Changelog
 
-            Every fixed flaw gets a published GitLab security advisory, a CVE requested from MITRE, and an entry in the Changelog chapter. [...]
+            Every fixed flaw gets a published [GitHub] security advisory, a CVE requested from MITRE, and an entry in the Changelog chapter. [...]
             """#
     }
 }

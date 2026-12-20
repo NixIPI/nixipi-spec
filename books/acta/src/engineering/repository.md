@@ -27,9 +27,12 @@ under CC0 1.0 so that a book may carry them under any terms.
 
 {{#option O-e5e4e0}}
 
-**A-project-27a1a4** — The canonical repository is `gitlab.com/nixipi/acta`,
-mirrored read-only to `github.com/nixipi/acta`. Contributions and reports go to
-GitLab.
+{{#quote Q-aa9480}}
+
+**A-project-7cd84f** — The canonical repository is `github.com/nixipi/acta`.
+Contributions and reports go there.
+
+The repositories moved there in December 2026, and have no mirrors.
 
 {{#option O-ca4d8d}}
 
@@ -46,8 +49,8 @@ assistant proposes commits and never creates them.
 
 {{#quote Q-c5c306}}
 
-**A-project-9daac7** — This book is in the NixIPI spec,
-`gitlab.com/nixipi/nixipi-spec`, at `books/acta/`, beside the other NixIPI
+**A-project-263b92** — This book is in the NixIPI spec,
+`github.com/nixipi/nixipi-spec`, at `books/acta/`, beside the other NixIPI
 books. Acta's repository holds its code.
 
 **A-project-796d49** — This book is CC0 1.0, as every file in the NixIPI spec

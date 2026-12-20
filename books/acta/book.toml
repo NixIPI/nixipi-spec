@@ -20,9 +20,9 @@ default-theme = "ayu"
 preferred-dark-theme = "ayu"
 additional-css = ["theme/acta.css"]
 additional-js = ["theme/acta.js"]
-git-repository-url = "https://gitlab.com/nixipi/nixipi-spec"
-git-repository-icon = "fab-gitlab"
-edit-url-template = "https://gitlab.com/nixipi/nixipi-spec/-/edit/main/books/acta/{path}"
+git-repository-url = "https://github.com/nixipi/nixipi-spec"
+git-repository-icon = "fab-github"
+edit-url-template = "https://github.com/nixipi/nixipi-spec/edit/main/books/acta/{path}"
 
 [output.html.search]
 enable = true

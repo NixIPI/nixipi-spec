@@ -23,7 +23,7 @@ there.
 dependencies, which includes no reference to the Nix store but its own path.
 
 ```nix
-inputs.age-plugin-fido2-rk.url = "gitlab:nixipi/age-plugin-fido2-rk";
+inputs.age-plugin-fido2-rk.url = "github:nixipi/age-plugin-fido2-rk";
 inputs.age-plugin-fido2-rk.inputs.nixpkgs.follows = "nixpkgs";
 ```
 
@@ -35,8 +35,10 @@ inputs.age-plugin-fido2-rk.inputs.nixpkgs.follows = "nixpkgs";
 | `home.packages` (home-manager, on NixOS or another distribution) | yes |
 | `environment.systemPackages` | yes |
 
-**RK-integ-edad6d** — The project ships no wrapper bundling age with the plugin.
-`nix shell gitlab:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk
+{{#quote Q-aa9480}}
+
+**RK-integ-5fe8ad** — The project ships no wrapper bundling age with the plugin.
+`nix shell github:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk
 FILE` serves one-off use at the same cost.
 
 ## Release binaries
@@ -61,9 +63,9 @@ Nix and compare its hash.
 
 <!-- provenance pending -->
 
-**RK-integ-fc317b** — The README documents `GOEXPERIMENT=runtimesecret go
+**RK-integ-d0eed1** — The README documents `GOEXPERIMENT=runtimesecret go
 install
-gitlab.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@<version>`, which
+github.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@<version>`, which
 needs only Go 1.26 or later and no system libraries.
 
 A build without the environment variable still works, but says so on every run

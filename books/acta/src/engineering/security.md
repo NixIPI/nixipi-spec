@@ -49,7 +49,9 @@ version.
 ships, whichever comes first. After that the reporter may publish regardless of
 the state of the fix.
 
-**CM-a6822d** — Every fixed flaw is recorded in a published GitLab security
+{{#quote Q-aa9480}}
+
+**CM-00d155** — Every fixed flaw is recorded in a published GitHub security
 advisory and an entry in `CHANGELOG.md`, and no CVE is requested: Acta is a
 documentation tool with no users outside its author's projects. The advisory and
 the changelog entry name the reporter, unless the reporter asks not to be named.

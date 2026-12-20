@@ -73,7 +73,7 @@ the state of the fix.
 
 <!-- provenance pending -->
 
-**C-e17f2d** — Every fixed flaw is recorded in a published GitLab security
+**C-c42c8e** — Every fixed flaw is recorded in a published GitHub security
 advisory, a CVE requested from MITRE, and an entry in `CHANGELOG.md`. The
 advisory and the changelog entry name the reporter, unless the reporter asks not
 to be named.
